@@ -1,0 +1,74 @@
+Rattib License (All Rights Reserved)
+
+Copyright (c) 2026 MalekHasan (https://github.com/MalekHasan). All rights reserved.
+
+This repository holds the source code of Rattib (the "Software"). The Software
+is NOT open source. Unless the copyright holder has given you permission in
+writing, you have only the rights stated below.
+
+1. Using the app
+
+   You may download the official builds published on this repository's
+   releases page (https://github.com/MalekHasan/Rattib/releases), install them
+   and use them free of charge, for personal or business purposes, on any
+   computer you own or control. To share the app with others, share a link to
+   that page.
+
+2. Reading the code
+
+   You may view and read the source code to understand how the Software works
+   and to check its security, build it unchanged for your own use on computers
+   you own or control, and report problems and suggest changes through this
+   repository's issues.
+
+3. What you may NOT do without written permission
+
+   a. modify the Software or create works based on it;
+   b. copy, publish, host, distribute, sublicense or sell the Software, its
+      builds or its source code, in whole or in part, changed or not;
+   c. use any part of the source code in another program;
+   d. remove or change copyright notices, or the update signing keys and the
+      update checks;
+   e. use the name "Rattib" or its icon for another product, or present a
+      changed build as Rattib.
+
+   GitHub's Terms of Service let users fork public repositories on GitHub. A
+   fork of this repository may be used only to read the code and to propose
+   changes to this repository through pull requests; it gives no other right.
+
+4. Contributions
+
+   Only collaborators approved by the copyright holder may change this
+   repository. Pull requests from anyone else are reviewed, accepted or
+   declined at the copyright holder's sole discretion (see CONTRIBUTING.md).
+
+   By submitting a contribution (code, documentation, translations or anything
+   else) you confirm that you have the right to submit it, and you grant the
+   copyright holder a perpetual, worldwide, non-exclusive, royalty-free and
+   irrevocable license to use, change, sublicense and distribute it as part of
+   the Software or otherwise, under any terms.
+
+5. Third-party components
+
+   The Software includes third-party components, such as the DejaVu fonts in
+   res/fonts and the Rust libraries listed in Cargo.lock, that remain under
+   their own licenses. This license does not take away any right those
+   licenses give you over those components.
+
+6. Termination
+
+   If you break these terms, your rights under this license end
+   automatically.
+
+7. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+   WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+   IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+To ask for permission, open an issue at
+https://github.com/MalekHasan/Rattib/issues.

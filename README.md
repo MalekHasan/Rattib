@@ -32,6 +32,25 @@ A native desktop app written in Rust with a Slint UI (no browser, no WebView). I
 
 Not sure which Mac you have? Apple menu → **About This Mac**: "Chip: Apple M…" means Apple silicon, "Processor: Intel" means Intel. All files, older versions and the remote-control server (`rattib-server-linux-x64`) are on the [releases page](https://github.com/MalekHasan/Rattib/releases/latest).
 
+## Getting started (Windows)
+
+1. Unzip and run `rattib.exe`. If Windows shows "Windows protected your PC", click **More info → Run anyway** (the app isn't code-signed).
+2. Click **Start scan**. Most PCs take one to three minutes.
+3. Click **Install** (bottom of the sidebar) to add Desktop and Start-menu shortcuts.
+
+The two buttons at the bottom of the sidebar switch the **language** (عربي / English) and the **theme** (dark / light). Your choice is saved in `%LOCALAPPDATA%\Rattib\settings.json`.
+
+Some features (Windows Update files, component cleanup, health of some drives) need **administrator** rights: use the in-app "Restart as admin" button.
+
+Works on Windows 10 and 11 (64-bit).
+
+## Linux and macOS
+
+- **Linux (x86-64, glibc 2.28+, X11 or Wayland):** unpack `rattib-linux-x64.tar.gz` and run `rattib`; **Install** in the sidebar adds it to the applications menu. Folder and file choosers use `zenity` or `kdialog`. The Trash is the system's own; Quick clean covers app, browser and developer caches in your home folder; Installed programs lists apt, Flatpak and Snap (rpm and pacman too). You can control any computer; to let someone control *this* one you need an **X11 (Xorg)** session — on Wayland the app says so. The system service (UAC / lock screen) is Windows-only.
+- **macOS (11 or later):** download `rattib-macos-arm64.dmg` for Apple silicon (M1 and later) or `rattib-macos-x86_64.dmg` for Intel from [Download](#download), open it and drag Rattib to Applications. Open it the first time with right-click → Open (it isn't notarised). To build it yourself on a Mac: `cargo build --release && packaging/macos-bundle.sh target/release/rattib`. Being controlled needs the **Screen Recording** and **Accessibility** permissions. The Mac code type-checks but has **not been run on a real Mac yet** — treat it as experimental.
+- There is no tray icon on Linux and macOS: with unattended access on, closing the window keeps Rattib running minimized; "Quit Rattib" is in Access settings.
+- The window adapts to any screen size and display scaling (the sidebar collapses to icons, cards stack). If Rattib ever closes because of an error it says so and writes `crash.log` in its data folder (`%LOCALAPPDATA%\Rattib`, `~/.local/share/rattib`, `~/Library/Application Support/Rattib`).
+
 ## Remote control (like TeamViewer)
 
 See and control another computer that runs Rattib, as long as both are online.
@@ -70,16 +89,17 @@ The **SSH** page is a real terminal (colours, `top`, `vim`, `htop`, copy and pas
 From 3.9 Rattib checks for a new version by itself (shortly after it opens, then every 6 hours) and shows a **New version** card in the sidebar. **Update** shows what is new; **Update now** downloads it, verifies it, replaces itself and opens again. The service (if installed) is updated too, with one administrator prompt on Windows. Nothing is updated without your click, and automatic checks can be switched off from **Check for updates** under the sidebar.
 
 - Every release is **signed** (Ed25519). Rattib only installs it if the signature is valid for the key built into it, the version is newer than yours, and the downloaded file has exactly the size and SHA-256 written in the signed list; otherwise the file is deleted and nothing changes.
-- Updates come from the project's GitHub Releases (`MalekHasan/rattib`). Windows and Linux replace the program file; on macOS the new dmg is opened for you.
+- Updates come from the project's [GitHub Releases](https://github.com/MalekHasan/Rattib/releases). Windows and Linux replace the program file; on macOS the new dmg is opened for you.
 - 3.8 and older don't have this: install 3.9 by hand once, and it updates itself from then on.
 
-**GitHub setup (once, for the project owner):**
+**Publishing a release (for the project owner):**
 
-1. Create a **public** repository `MalekHasan/rattib` (updates read the releases without signing in, so it must be public; to keep the code private, make a public releases-only repository and change `REPO` in `src/update.rs`).
-2. Push the code to it.
-3. In the repository: **Settings → Secrets and variables → Actions → New repository secret**, name `RATTIB_SIGN_KEY`, value the secret signing key (64 hex characters) you were sent separately. Keep a copy somewhere safe off the computer: if it is lost you cannot sign releases that existing installations accept (each would need a new build installed by hand). Never put it in the code or send it to anyone.
-4. Tag and push: `git tag v3.9.0 && git push origin v3.9.0`. The workflow builds Windows, Linux and macOS, writes `rattib-update.json` and its signature `rattib-update.json.sig`, and attaches them to the release.
-5. Next releases: bump the version in `Cargo.toml`, add notes to `res/notes.json`, and push a new tag.
+1. Once: in the repository, **Settings → Secrets and variables → Actions → New repository secret**, name `RATTIB_SIGN_KEY`, value the secret signing key (64 hex characters). Keep a copy somewhere safe off the computer: if it is lost you cannot sign releases that existing installations accept. Never put it in the code or send it to anyone.
+2. Bump `version` in `Cargo.toml`, add the release notes to `res/notes.json` (Arabic and English), and push the commit to `main`.
+3. Tag and push, for example `git tag v3.9.1 && git push origin v3.9.1`. The workflow builds Windows, Linux and macOS (Apple silicon and Intel), writes `rattib-update.json` and its signature `rattib-update.json.sig`, and publishes them with the files as a release. If `RATTIB_SIGN_KEY` is not set it stops before publishing anything.
+4. The [Download](#download) buttons always point at the newest release, and installed copies offer it within six hours (or right away from **Check for updates**).
+
+This repository stores its history with SHA-256 object IDs, which `actions/checkout` cannot fetch, so the workflow checks the code out with plain `git` commands.
 
 To test without GitHub, `RATTIB_UPDATE_URL=<folder URL with rattib-update.json and .sig>` makes Rattib look there instead (the signature must still be valid); `rattib --update-check` prints the result as JSON.
 
@@ -115,21 +135,10 @@ def call(name, args):                                                           
 
 For developers: MCP over stdio, both the stateless revision (2026-07-28, `server/discover`) and the handshake versions (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05). `python3 tools/mcp_check.py <path to rattib>` exercises everything on a temporary folder without touching your files (and checks that a removal nobody approved on screen removes nothing).
 
-## Linux and macOS
+## Contributing
 
-- **Linux (x86-64, glibc 2.28+, X11 or Wayland):** unpack `rattib-linux-x64.tar.gz` and run `rattib`; **Install** in the sidebar adds it to the applications menu. Folder and file choosers use `zenity` or `kdialog`. The Trash is the system's own; Quick clean covers app, browser and developer caches in your home folder; Installed programs lists apt, Flatpak and Snap (rpm and pacman too). You can control any computer; to let someone control *this* one you need an **X11 (Xorg)** session — on Wayland the app says so. The system service (UAC / lock screen) is Windows-only.
-- **macOS:** has to be built on a Mac. Push the source to GitHub and `.github/workflows/build.yml` builds `rattib-macos-arm64.dmg` and `rattib-macos-x86_64.dmg` for you (Actions tab), or run `cargo build --release && packaging/macos-bundle.sh target/release/rattib` on a Mac. Open it the first time with right-click → Open (it isn't notarised). Being controlled needs the **Screen Recording** and **Accessibility** permissions. The Mac code type-checks but has **not been run on a real Mac yet** — treat it as experimental.
-- There is no tray icon on Linux and macOS: with unattended access on, closing the window keeps Rattib running minimized; "Quit Rattib" is in Access settings.
-- The window adapts to any screen size and display scaling (the sidebar collapses to icons, cards stack). If Rattib ever closes because of an error it says so and writes `crash.log` in its data folder (`%LOCALAPPDATA%\Rattib`, `~/.local/share/rattib`, `~/Library/Application Support/Rattib`).
+Rattib is not open source, but anyone can read the code and [open an issue](https://github.com/MalekHasan/Rattib/issues). Only collaborators the owner invites can push, and changes reach `main` only after the owner approves them. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Getting started (Windows)
+## License
 
-1. Unzip and run `rattib.exe`. If Windows shows "Windows protected your PC", click **More info → Run anyway** (the app isn't code-signed).
-2. Click **Start scan**. Most PCs take one to three minutes.
-3. Click **Install** (bottom of the sidebar) to add Desktop and Start-menu shortcuts.
-
-The two buttons at the bottom of the sidebar switch the **language** (عربي / English) and the **theme** (dark / light). Your choice is saved in `%LOCALAPPDATA%\Rattib\settings.json`.
-
-Some features (Windows Update files, component cleanup, health of some drives) need **administrator** rights: use the in-app "Restart as admin" button.
-
-Works on Windows 10 and 11 (64-bit).
+Copyright (c) 2026 MalekHasan. All rights reserved. You may download and use the official releases for free, read the code and build it unchanged for yourself; you may not modify it, redistribute it or reuse it in other programs without written permission. Third-party parts (fonts, Rust libraries) keep their own licenses. Full terms: [LICENSE](LICENSE).

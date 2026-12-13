@@ -42,7 +42,7 @@ jobs:
         run: |
           New-Item -ItemType Directory dist | Out-Null
           Copy-Item target/release/rattib.exe dist/
-          Copy-Item README-AR.md dist/README-AR.txt; Copy-Item README.md dist/README-EN.txt
+          Copy-Item README-AR.md dist/README-AR.txt; Copy-Item README.md dist/README-EN.txt; Copy-Item LICENSE dist/LICENSE.txt
           Compress-Archive -Path dist/* -DestinationPath rattib-windows-x64.zip
           # (the bare program too: that is what an update downloads)
           Copy-Item target/release/rattib.exe rattib-windows-x64.exe
@@ -77,7 +77,7 @@ jobs:
       - run: python3 tools/mcp_check.py target/release/rattib
       - run: |
           mkdir -p dist/rattib-linux
-          cp target/release/rattib README.md README-AR.md res/rattib.png dist/rattib-linux/
+          cp target/release/rattib README.md README-AR.md LICENSE res/rattib.png dist/rattib-linux/
           tar -C dist -czf rattib-linux-x64.tar.gz rattib-linux
           cp target/release/rattib-server rattib-server-linux-x64
           cp target/release/rattib rattib-linux-x64
