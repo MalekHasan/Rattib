@@ -1457,6 +1457,9 @@ mod tests {
 
     /// Host and viewer in one process over loopback: password check, approval,
     /// H.264 frames, monitor switch, input, clipboard and files both ways.
+    /// (Not on Windows: it needs the made-up screen and the recorded input of the
+    /// other systems, and `input::test_log` exists only there.)
+    #[cfg(not(windows))]
     #[test]
     fn end_to_end_local() {
         std::env::set_var("RATTIB_RC_LOCAL", "1");
