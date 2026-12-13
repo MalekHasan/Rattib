@@ -2147,7 +2147,8 @@ mod tests {
     fn nothing_is_removed_unless_the_person_ticks_it() {
         let (e, d) = engine("approve", true);
         let s = |p: &Path| p.to_str().unwrap().to_string();
-        let (notes, mp4, copy) = (d.join("notes.txt"), d.join("media/holiday.mp4"), d.join("media/copy of holiday.mp4"));
+        // (one part at a time: "media/x" would keep its "/" on Windows, and the answer says "media\x")
+        let (notes, mp4, copy) = (d.join("notes.txt"), d.join("media").join("holiday.mp4"), d.join("media").join("copy of holiday.mp4"));
         let all = json!({"paths": [s(&notes), s(&mp4), s(&copy)]});
         let there = || (notes.exists(), mp4.exists(), copy.exists());
 

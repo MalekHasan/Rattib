@@ -114,7 +114,8 @@ jobs:
       - run: cargo build --release
         env: { MACOSX_DEPLOYMENT_TARGET: "11.0" }
       - run: python3 tools/mcp_check.py target/release/rattib
-      - run: packaging/macos-bundle.sh target/release/rattib ${{ matrix.arch }}
+      # (through bash: the script may lose its executable bit when the code comes from Windows)
+      - run: bash packaging/macos-bundle.sh target/release/rattib ${{ matrix.arch }}
       - uses: actions/upload-artifact@v4
         with: { name: "rattib-macos-${{ matrix.arch }}", path: "dist/rattib-macos-${{ matrix.arch }}.dmg" }
 
