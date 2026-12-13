@@ -76,11 +76,11 @@ class Peer:
                 return r, notes
             notes.append(r)
 
-    def call(self, id, tool, args=None, meta=None):
+    def call(self, id, tool, args=None, meta=None, timeout=120):
         params = {"name": tool, "arguments": args or {}}
         if meta:
             params["_meta"] = meta
-        r, notes = self.ask(id, "tools/call", params)
+        r, notes = self.ask(id, "tools/call", params, timeout)
         assert "result" in r, r
         text = r["result"]["content"][0]["text"]
         return r["result"], (json.loads(text) if not r["result"].get("isError") else text), notes
@@ -149,7 +149,9 @@ def main():
     assert "suggestions" in b, b
     _, b, _ = s.call(10, "system_info")
     assert "cpu" in b and "memory" in b, b
-    _, b, _ = s.call(11, "installed_programs", {"limit": 5})
+    # (on macOS this measures every app in /Applications: on GitHub's runners, with their
+    # several copies of Xcode, that alone takes about two minutes)
+    _, b, _ = s.call(11, "installed_programs", {"limit": 5}, timeout=600)
     assert "programs" in b, b
     ok("handshake (2025-11-25) and every read tool")
     _, b, notes = s.call(12, "rescan", {}, meta={"progressToken": "p"})
