@@ -1,324 +1,135 @@
-# رتّب (Rattib) — بحث فوري وتنظيف للديسك (ويندوز، لينكس، ماك)
+<p align="center">
+  <a href="README.md"><img alt="English" src=".github/readme/lang-en-on.svg"></a>
+  <a href="README-AR.md"><img alt="العربية" src=".github/readme/lang-ar-off.svg"></a>
+</p>
 
-برنامج سطح مكتب أصلي مكتوب بالكامل بلغة Rust، والواجهة مبنية بـ **Slint**: ما في متصفح ولا WebView. ملف واحد حجمه حوالي 30 MB، وبيشتغل على ويندوز 10 و11، لينكس، وماك. بيفحص الديسك مرة وحدة، وبيحفظ فهرس لأسماء كل الملفات، فالبحث بعدها بصير فوري. وبيورجيك شو ماكل المساحة وشو فيك تحذف بأمان.
+# Rattib — instant file search and disk cleanup (Windows, Linux, macOS)
 
-## طريقة التشغيل (ويندوز)
+A native desktop app written in Rust with a Slint UI (no browser, no WebView). It scans your disk once, keeps an index of every file name, and then lets you:
 
-1. فك ضغط الملف وشغّل `rattib.exe` (دبل كليك).
-2. إذا طلعتلك رسالة «Windows protected your PC»، اضغط **More info** وبعدين **Run anyway**. الرسالة بتطلع لأن البرنامج مش موقّع رقمياً.
-3. البرنامج بيفتح بنافذة خاصة فيه.
-4. أول مرة: اضغط **ابدأ الفحص**. على أغلب الأجهزة بياخد من دقيقة لثلاث دقائق.
-5. إذا بدك يضل عندك، اضغط **ثبّت** تحت يمين النافذة. بينسخ البرنامج لمجلد `%LOCALAPPDATA%\Programs\Rattib`، وبيعمل اختصار على سطح المكتب وبقائمة ابدأ.
+- **Search** any file or folder instantly (`*.pdf`, several words, Arabic letter variants).
+- See **where your space went**: a space map, largest files, forgotten files, duplicates.
+- **Clean up safely**: temp files, browser and app caches, Recycle Bin, Windows updates — nothing is deleted until you confirm.
+- Work on your servers over **SSH** like Termius: tabbed terminal, saved hosts, keys, tunnels, SFTP files, snippets, split view, encrypted sync (below).
+- **Update itself** with one click; releases are signed (below).
+- Watch **performance** like Task Manager (CPU, memory, each disk, network, each GPU), read the **full device specs**, and check **disk health** (e.g. 92% healthy, 8% worn or faulty).
 
-> نصيحة: إذا بدك تنظف ملفات ويندوز وتحديثاته كمان، اعمل كليك يمين على `rattib.exe` واختار **Run as administrator**. وفيك كمان تضغط زر «أعد التشغيل كمسؤول» من جوّا البرنامج.
+## Download
 
-## على لينكس
+<p align="center">
+  <a href="https://github.com/MalekHasan/Rattib/releases/latest/download/rattib-windows-x64.zip"><img alt="Download for Windows" src="https://img.shields.io/badge/Windows-Download-2ea44f?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMSAzaDJ2MTAuMTdsMy41OS0zLjU4TDE4IDExbC02IDYtNi02IDEuNDEtMS40MUwxMSAxMy4xN3pNNSAxOWgxNHYySDV6Ii8%2BPC9zdmc%2B"></a>
+  <a href="https://github.com/MalekHasan/Rattib/releases/latest/download/rattib-macos-arm64.dmg"><img alt="Download for macOS (Apple silicon)" src="https://img.shields.io/badge/macOS_(Apple_silicon)-Download-2ea44f?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMSAzaDJ2MTAuMTdsMy41OS0zLjU4TDE4IDExbC02IDYtNi02IDEuNDEtMS40MUwxMSAxMy4xN3pNNSAxOWgxNHYySDV6Ii8%2BPC9zdmc%2B"></a>
+  <a href="https://github.com/MalekHasan/Rattib/releases/latest/download/rattib-macos-x86_64.dmg"><img alt="Download for macOS (Intel)" src="https://img.shields.io/badge/macOS_(Intel)-Download-2ea44f?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMSAzaDJ2MTAuMTdsMy41OS0zLjU4TDE4IDExbC02IDYtNi02IDEuNDEtMS40MUwxMSAxMy4xN3pNNSAxOWgxNHYySDV6Ii8%2BPC9zdmc%2B"></a>
+  <a href="https://github.com/MalekHasan/Rattib/releases/latest/download/rattib-linux-x64.tar.gz"><img alt="Download for Linux" src="https://img.shields.io/badge/Linux-Download-2ea44f?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMSAzaDJ2MTAuMTdsMy41OS0zLjU4TDE4IDExbC02IDYtNi02IDEuNDEtMS40MUwxMSAxMy4xN3pNNSAxOWgxNHYySDV6Ii8%2BPC9zdmc%2B"></a>
+</p>
 
-1. فك ضغط `rattib-linux-x64.tar.gz` وشغّل الملف `rattib` (من مدير الملفات، أو من الطرفية: `./rattib`).
-2. اضغط **ثبّت** تحت بالقائمة الجانبية إذا بدك يصير بقائمة البرامج (بينسخ حاله لـ `~/.local/bin/rattib`).
+| System | File | Needs |
+|---|---|---|
+| Windows | `rattib-windows-x64.zip` | Windows 10 or 11, 64-bit |
+| macOS, Apple silicon (M1 and later) | `rattib-macos-arm64.dmg` | macOS 11 or later |
+| macOS, Intel | `rattib-macos-x86_64.dmg` | macOS 11 or later |
+| Linux | `rattib-linux-x64.tar.gz` | 64-bit, glibc 2.28 or later |
 
-- بيشتغل على أي توزيعة 64-بت فيها glibc 2.28 أو أحدث (أوبنتو 20.04+، ديبيان 10+، فيدورا، مينت، أرتش…). اتجرّب على X11؛ على Wayland النافذة المفروض تشتغل بس ما انجرّبت.
-- **اختيار المجلدات والملفات** بيستخدم `zenity` أو `kdialog` (واحد منهم موجود على أغلب التوزيعات). إذا ما في، اكتب المسار بإيدك.
-- **سلة المحذوفات** هي سلة النظام نفسها. **التنظيف السريع** بينظف كاش البرامج والمتصفحات وأدوات البرمجة بمجلدك الشخصي. حزم التحديثات وتقارير الأعطال بدها تشغيل كـ root.
-- **البرامج المثبتة**: بتعرض برامج apt و Flatpak و Snap (وكمان rpm و pacman)، والإزالة بتطلب كلمة سر المسؤول من النظام.
-- **التحكم عن بعد**: بتتصل بأي جهاز عادي. عشان حدا يتحكم بجهازك إنت لازم جلسة **X11 (Xorg)**؛ على Wayland البرنامج بيقلك إنها مش مدعومة هلق. خدمة النظام (شاشة UAC والقفل) لويندوز بس.
-- ما في أيقونة جنب الساعة على لينكس وماك: إذا فعّلت «الدخول بدون موافقة» وسكّرت النافذة، «رتّب» بيضل شغّال مصغّر، وبتطلع منه نهائياً من زر **اطلع من رتّب** بإعدادات الوصول.
+Not sure which Mac you have? Apple menu → **About This Mac**: "Chip: Apple M…" means Apple silicon, "Processor: Intel" means Intel. All files, older versions and the remote-control server (`rattib-server-linux-x64`) are on the [releases page](https://github.com/MalekHasan/Rattib/releases/latest).
 
-## على ماك
+## Remote control (like TeamViewer)
 
-نسخة الماك لازم تنبني على جهاز ماك، فأنا ما بقدر أسلّمك ملفها جاهز. في طريقتين:
+See and control another computer that runs Rattib, as long as both are online.
 
-- **بدون ماك عندك (الأسهل):** ارفع مجلد الكود على مستودع GitHub. ملف `.github/workflows/build.yml` بيبني لحاله نسخة لكل نظام، ومنها `rattib-macos-arm64.dmg` (Apple Silicon) و `rattib-macos-x86_64.dmg` (Intel). بتلاقيهم بصفحة **Actions** بالمستودع.
-- **على ماك:** `cargo build --release` وبعدها `packaging/macos-bundle.sh target/release/rattib` بيعملك `Rattib.app` وملف `.dmg`.
+- **On the computer that needs help:** open **Remote control**, click **Copy connection info** and send it to the helper. When they connect you are asked to **Allow** or **Decline**; a red bar shows while someone is connected, with a **Disconnect** button.
+- **On the helper's computer:** open **Remote control**, paste the message into "Connect to another computer" and click **Connect**.
+- End-to-end encrypted (iroh). The device ID is the encryption key, so it can't be impersonated. A password *and* approval are required; the password changes after every session; 5 wrong passwords pause incoming connections for 5 minutes.
+- Direct connection when possible, otherwise through an encrypted relay (iroh's free public relays by default, or your own server — see below).
+- In a session: switch between the other computer's **screens**, a two-way **shared clipboard** (text), and **Send files** in both directions (saved in Downloads → Rattib). Video is H.264, typically 1–5 Mbit/s; on a slower link frames are dropped instead of lagging.
+- **Your own server, short numbers:** run `rattib-server` on any machine with a public address (`./rattib-server-linux --public <IP>`, open UDP 21116 and TCP 21117; or `--domain <name> --email <address>` for HTTPS with a free Let's Encrypt certificate, TCP 443 + UDP 7842). Paste the `rattib://…` code it prints into **Remote control → Access settings → Your own server** on each computer. Computers then get 9-digit numbers like `482 913 557`, and all traffic goes through your server, which only sees encrypted data. "Copy connection info" adds the server code to the message, so the helper just pastes it. A systemd unit is in `server/rattib-server.service`.
+- **Unattended access:** set a permanent password (8+ characters, kept only as a PBKDF2 hash) to get into your own computer from anywhere without anyone approving. "Start Rattib with Windows" keeps it running hidden next to the clock; closing the window then leaves it in the tray.
+- **UAC prompt and lock screen:** **Install the service** (asks for admin once). Rattib copies itself to `C:\Program Files\Rattib` and adds the **Rattib Remote Control** service, which runs an agent as SYSTEM in your session: it can see and use the UAC prompt, the lock screen and the sign-in screen, and keeps the computer reachable after a restart (use the permanent password then). If the window is closed when someone connects with the one-time password, a Windows message box asks Yes/No. Its settings live in `C:\ProgramData\Rattib` (SYSTEM and admins only). Ctrl+Alt+Del isn't supported.
+- **Picture and speed (3.8):** the screen is sent as H.264 at exactly the size of your window (no blurry scaling), lighter while things move and sharpened as soon as they stop, up to 30 pictures a second, adapting to the link. When the other screen is larger than your window it has to shrink to fit, and shrunken text is always a little soft: **Actual size 1:1** above the picture shows it pixel for pixel instead and pans when the pointer nears an edge (like TeamViewer's "Original"); it is remembered. On Windows the controlled computer's wallpaper is replaced by black during a session, as TeamViewer does (roughly a third fewer bits while windows move), and put back afterwards; switch it off in Access settings.
+- **Connection security:** everything between the two computers is end-to-end encrypted (QUIC with TLS 1.3, each device has its own key); relay servers, public or your own, only pass ciphertext. The password is never sent to anyone: each side proves it knows it (SPAKE2, bound to both device keys), so an impostor or a machine in the middle learns nothing and Rattib disconnects. Five wrong passwords pause incoming connections for five minutes, and the one-time password still needs a yes on the screen. Device key and settings are readable by your account only. Without HTTPS on your own server the session is still end-to-end encrypted, but the server token crosses the network in the clear: use `--domain` on networks you do not trust.
+- 3.8 changed how computers connect (for security and speed): **both computers need 3.8**; an older one is told the versions differ. If the **Rattib service** is installed on a computer it has its own copy of the program: after updating, open 3.8 → Access settings → **Remove the service**, then install it again.
 
-أول مرة: اسحب «Rattib» لمجلد Applications، وافتحه بكليك يمين ← **Open** (لأنه مش موقّع من Apple).
+## SSH (like Termius)
 
-- عشان حدا يتحكم بالماك، النظام بيطلب إذنين: **Screen Recording** و **Accessibility** (إعدادات النظام ← الخصوصية والأمان). «رتّب» بيقلك أي واحد ناقص.
-- مفتاح Ctrl من الجهاز اللي بيتحكم بيصير Command على الماك، فـ Ctrl+C و Ctrl+V بيشتغلوا متل ما متوقع.
-- **تنبيه:** كود الماك انفحص إنه بيتبنى صح، بس ما انجرّب على جهاز ماك حقيقي. اعتبره تجريبي، خصوصاً مشاركة شاشة الماك.
+The **SSH** page is a real terminal (colours, `top`, `vim`, `htop`, copy and paste, scrollback) in tabs, with what you need to manage servers:
 
-## اللغة والمظهر
+- **Hosts:** save a server once (name, address, port, user, group, tags, key or password, and a snippet to run after connecting) and connect with one click; hosts are shown in groups. Or type `user@server:22` in the box at the top and press Enter for a quick connection. **Import from ~/.ssh/config** brings in the servers you already have.
+- **First connection:** Rattib shows the server's SHA256 fingerprint for you to check and remembers it. If it ever changes you are stopped with a red warning before anything is sent, since someone may be sitting in the middle.
+- **Sign-in:** the chosen key, otherwise the keys in your `~/.ssh`, otherwise the password (saved, or asked — 3 tries), and keyboard-interactive servers too.
+- **Keys:** **New key** makes an Ed25519 key and copies its public text for `~/.ssh/authorized_keys` on the server. Or paste an existing key (OpenSSH or PEM, with its passphrase if it has one).
+- **Tunnels (port forwarding):** local (a port here reaches something behind the server, e.g. a database), remote (a port on the server reaches something here), and SOCKS5 (internet goes out through the server). Start and stop with one click and see how many connections are open. A listen address other than 127.0.0.1 gets a warning that the tunnel opens to the whole network.
+- **Files (SFTP):** **Files** next to a host (or above the terminal) opens a two-pane tab: this computer and the server. Upload and download files and whole folders with progress and a **Stop** button, make folders, rename, and delete (after a confirmation — there is no recycle bin on the server). Downloads go to a temporary file first, so stopping leaves no half file, and nothing overwrites an existing file (it gets a name like `file (2).txt`).
+- **Snippets:** save a command or a few lines and run it from **Snippets** above the terminal, in the current session or in **all open sessions** at once. A snippet can also run by itself when you connect to a chosen host.
+- **Split view:** **Split** opens a second session to the same server next to the first. Keys go to the half you clicked (green frame).
+- **Copy and paste:** select with the mouse (double-click for a word, triple-click for a line); Ctrl+Shift+C / Ctrl+Shift+V (Cmd on a Mac, or Shift+Insert); right-click copies the selection, or pastes when nothing is selected. Programs that use the mouse (`htop`, `mc`) get the clicks.
+- **Sync between your computers:** hosts, keys, saved passwords, snippets, tunnels and fingerprints sync **end-to-end encrypted** (ChaCha20-Poly1305) through your own `rattib-server` (version 1.1 or newer). On the first computer: SSH → Sync → **Turn on sync**, copy the code (`rattib-sync:…`), and on each other computer paste it and click **Join**. The server only sees ciphertext and never has the key. The code is a secret: whoever has it can see your servers and their passwords. Sync runs after every change and every 10 minutes; if two computers change the same host the newest change wins, and deletions reach everyone.
+- **Where it is kept:** `ssh.json` in Rattib's data folder, readable by your account only. Passwords and private keys are sealed with DPAPI on Windows (they only open under your account on that computer); on Linux and macOS they are protected by the file's permissions (your account only), not yet by the system keychain.
+- **Not there yet:** Telnet, serial ports, Mosh, and jump hosts (ProxyJump). They come in a later phase.
 
-النافذة بتتأقلم مع أي حجم شاشة: على الشاشات الصغيرة (أو مع تكبير 125% و150%) القائمة الجانبية بتصير أيقونات، والبطاقات بتنزل تحت بعض بدل ما تنقص.
+## Updates
 
+From 3.9 Rattib checks for a new version by itself (shortly after it opens, then every 6 hours) and shows a **New version** card in the sidebar. **Update** shows what is new; **Update now** downloads it, verifies it, replaces itself and opens again. The service (if installed) is updated too, with one administrator prompt on Windows. Nothing is updated without your click, and automatic checks can be switched off from **Check for updates** under the sidebar.
 
-تحت القائمة على الجنب في زرّين:
-- **English / عربي**: بيبدّل لغة البرنامج كله فوراً. بالإنجليزي الواجهة كلها بتنقلب من اليسار لليمين.
-- **الوضع الداكن / الوضع الفاتح**: بيبدّل الألوان. أول مرة البرنامج بيمشي على مظهر ويندوز.
+- Every release is **signed** (Ed25519). Rattib only installs it if the signature is valid for the key built into it, the version is newer than yours, and the downloaded file has exactly the size and SHA-256 written in the signed list; otherwise the file is deleted and nothing changes.
+- Updates come from the project's GitHub Releases (`MalekHasan/rattib`). Windows and Linux replace the program file; on macOS the new dmg is opened for you.
+- 3.8 and older don't have this: install 3.9 by hand once, and it updates itself from then on.
 
-البرنامج بيتذكّر اختيارك (محفوظ بملف `settings.json` بمجلد بيانات البرنامج: `%LOCALAPPDATA%\Rattib` على ويندوز، `~/.local/share/rattib` على لينكس، `~/Library/Application Support/Rattib` على ماك).
+**GitHub setup (once, for the project owner):**
 
-إذا البرنامج سكّر لحاله بسبب خطأ، بتطلعلك رسالة، والتفاصيل بتنحفظ بملف `crash.log` بنفس المجلد. ابعته للمطوّر.
+1. Create a **public** repository `MalekHasan/rattib` (updates read the releases without signing in, so it must be public; to keep the code private, make a public releases-only repository and change `REPO` in `src/update.rs`).
+2. Push the code to it.
+3. In the repository: **Settings → Secrets and variables → Actions → New repository secret**, name `RATTIB_SIGN_KEY`, value the secret signing key (64 hex characters) you were sent separately. Keep a copy somewhere safe off the computer: if it is lost you cannot sign releases that existing installations accept (each would need a new build installed by hand). Never put it in the code or send it to anyone.
+4. Tag and push: `git tag v3.9.0 && git push origin v3.9.0`. The workflow builds Windows, Linux and macOS, writes `rattib-update.json` and its signature `rattib-update.json.sig`, and attaches them to the release.
+5. Next releases: bump the version in `Cargo.toml`, add notes to `res/notes.json`, and push a new tag.
 
-## شو فيه
+To test without GitHub, `RATTIB_UPDATE_URL=<folder URL with rattib-update.json and .sig>` makes Rattib look there instead (the signature must still be valid); `rattib --update-check` prints the result as JSON.
 
-| الصفحة | شو بتعمل |
-|---|---|
-| **الرئيسية** | فوق: مؤشر دائري لنسبة الاستخدام وشريط للقرص (آمن تماماً، قرارك إنت، ملفات ثانية، فاضي) والمساحة اللي رح تصير فاضية بعد التنظيف. تحتها «خريطة المساحة»: كل مربع على قد حجمه، وفيه نقاط وشارة إذا إله مكان بالخطة. اكبس على أي نوع تحت الخريطة (مثلاً «ألعاب») لتشوف بس هالنوع، واكبس عليه كمان مرة أو على ✕ لترجع تشوف الكل. وجنبها «خطة التنظيف»: حدّد اللي بدك واضغط «نظّف» أو «انسخ السكربت» |
-| **أداء الجهاز** | مثل «مدير المهام»: رسم مباشر لآخر 60 ثانية للمعالج والذاكرة وكل ديسك والشبكة وكل كرت شاشة. وتبويب «مواصفات الجهاز» فيه كل شي: نظام التشغيل، الشركة والموديل واللوحة الأم والـBIOS، المعالج (الأنوية، السرعة، الكاش)، الرام (كل شريحة ونوعها وسرعتها)، كرت الشاشة (الذاكرة المخصصة VRAM، التعريف وتاريخه)، الشاشة، والأقراص. وزر «انسخ المواصفات» بينسخ كل شي كنص |
-| **صحة الديسك** | جوّا «أداء الجهاز»: نسبة سليم/مستهلك لكل ديسك (مثلاً 92% سليم و8% مستهلك أو فيه أعطال)، مع الحرارة وساعات التشغيل وكم انكتب عليه والقطاعات التالفة. أقراص NVMe بتعطي النسبة مباشرة، وأقراص SATA من قراءة SMART. بعض الأقراص بتحتاج «شغّل كمسؤول» |
-| **Dashboard** | المساحة الفاضية بكل قرص، أنواع الملفات اللي ماكلة المساحة، أكثر الامتدادات حجماً، وملاحظات عن ملفات مثل hiberfil.sys وWindows.old ومجلد التنزيلات |
-| **بحث سريع** | بحث بأسماء كل الملفات والمجلدات خلال أجزاء من الثانية. بيفهم `*.pdf` والبحث بأكثر من كلمة، وما بيفرّق بين أ/ا/إ ولا بين ة/ه. وفيك تفلتر حسب النوع (صور، فيديو…) والحجم |
-| **وين راحت المساحة؟** | المجلدات مرتبة من الأكبر للأصغر مع نسبة كل واحد. بتنزل جوّا المجلد لحد ما تلاقي السبب |
-| **أكبر الملفات** | أكبر 300 ملف على الجهاز، وفيك تفلترهم حسب النوع |
-| **ملفات منسية** | ملفات كبيرة ما انعدّلت من سنة، سنتين، أو أكثر |
-| **ملفات مكررة** | بيقارن **محتوى** الملفات نفسه، مش بس الاسم، وزر واحد بيحدّد كل النسخ الزايدة |
-| **تنظيف سريع** | الملفات المؤقتة، كاش المتصفحات، سلة المحذوفات، تحديثات ويندوز، تقارير الأعطال، كاش التطبيقات |
-| **التحكم عن بعد** | شوف شاشة جهاز ثاني عليه «رتّب» وتحكّم فيه، أو خلّي حدا يساعدك على جهازك (التفاصيل تحت) |
-| **SSH** | تيرمنال SSH بتبويبات مثل Termius: سيرفرات محفوظة بمجموعات، مفاتيح، أنفاق، ملفات SFTP، أوامر محفوظة، شاشة مقسومة، ومزامنة مشفّرة بين أجهزتك (التفاصيل تحت) |
-| **الذكاء الاصطناعي** | بتربط «رتّب» مع Claude Code أو أي نموذج ذكاء اصطناعي، وبتسأله بالحكي العادي: «وين ملف الفاتورة؟»، «شو آكل المساحة؟» (التفاصيل تحت) |
-| **البرامج المثبتة** | البرامج مرتبة حسب حجمها، ومنها بتلغي تثبيت أي برنامج |
+## Use it from Claude Code or any LLM
 
-## التحكم عن بعد (مثل TeamViewer)
+Rattib is also a **tool for language models**: the model asks Rattib, and Rattib answers from its saved index in milliseconds instead of the model crawling the disk file by file. It is the same `rattib` / `rattib.exe` file; the window does not need to be open. The **Connect to AI** page in the app shows every line below with your own path and a copy button.
 
-بتقدر تشوف شاشة جهاز ثاني عليه «رتّب» وتتحكم فيه بالماوس والكيبورد، طالما الجهازين متصلين بالإنترنت.
-
-**على الجهاز اللي بدو مساعدة:**
-1. افتح «رتّب» ← **التحكم عن بعد**. بيطلعلك **رقم جهازك** و**كلمة سر** من 6 أرقام.
-2. اكبس **انسخ معلومات الاتصال** وابعتها (واتساب مثلاً) للي بدو يساعدك.
-3. لما يتصل بيطلعلك سؤال: **اسمح** أو **ارفض**. ما في شي بيصير قبل ما توافق.
-4. طول ما هو متصل في شريط أحمر فوق، ومنه بتقطع بأي لحظة.
-
-**على الجهاز اللي بدو يساعد:**
-1. افتح «رتّب» ← **التحكم عن بعد** ← «اتصل بجهاز ثاني».
-2. الصق الرسالة اللي وصلتك (الرقم وكلمة السر بينقروا لحالهم) واكبس **اتصل**.
-3. بعد الموافقة بتشوف الشاشة. فيك تكبس **ملء الشاشة**، و**اقطع الاتصال** لما تخلص.
-
-**جوّا الجلسة:**
-- **أكثر من شاشة:** إذا الجهاز الثاني إله أكثر من شاشة بيطلع فوق «الشاشة 1»، «الشاشة 2»… وبتبدّل بينهم بكبسة.
-- **الحافظة المشتركة:** أي نص بتنسخه على جهاز بتقدر تلصقه على الثاني (بالاتجاهين). فيك توقفها من زر «الحافظة المشتركة».
-- **نقل الملفات:** زر **أرسل ملفات** بيبعت ملفات للجهاز الثاني، والجهاز الثاني بيقدر يبعتلك من زر **أرسل ملف** بالشريط الأحمر. الملفات بتنحفظ بمجلد **التنزيلات ← Rattib**، وزر «الملفات اللي وصلتك» بصفحة التحكم عن بعد بيفتحه.
-- **الصورة** بتنضغط كفيديو H.264 على قياس نافذتك بالزبط (ما في تكبير ولا تصغير بيغبّش الخط). وقت الحركة بتنبعت صورة أخف لتضل سريعة، وأول ما الشاشة توقف بتتحسّن لحد ما الخط يصير واضح. السرعة بتتظبّط لحالها على قد خط النت: لحد 30 صورة بالثانية، وإذا النت ضعيف بتنقص الدقة والإطارات بدل ما تتأخر الصورة.
-- **الحجم الأصلي 1:1:** إذا شاشة الجهاز الثاني أكبر من نافذتك، الصورة لازم تصغر لتساع، والخط المصغّر دايماً بيطلع أنعم شوي. كبسة **الحجم الأصلي 1:1** فوق الصورة بتعرض الشاشة بكسل ببكسل متل ما هي، وبتتحرك لحالها لما تقرّب الماوس من طرف الصورة (متل «Original» بـ TeamViewer). بتنحفظ لآخر مرة.
-- **خلفية سوداء وقت الجلسة (ويندوز):** متل TeamViewer، «رتّب» بيشيل صورة خلفية سطح المكتب عند الجهاز اللي عم تتحكم فيه طول الجلسة وبيرجّعها لما تخلص. هيك الصورة بتنبعت أسرع (الخلفيات الملوّنة بتاكل نص البيانات وقت تحريك النوافذ). بتطفيها من **إعدادات الوصول**.
-
-**أمان الاتصال:**
-- كل شي بين الجهازين **مشفّر من طرف لطرف** (QUIC مع TLS 1.3، وكل جهاز إله مفتاح خاص فيه). السيرفر الوسيط، سواء العام أو سيرفرك، بيمرّق بيانات مشفّرة بس: ما بيقدر يشوف الشاشة ولا الكيبورد ولا الملفات ولا كلمة السر. وفوق الصورة بتشوف كلمة «مشفّر» ونوع الاتصال (مباشر أو عبر السيرفر).
-- **كلمة السر ما بتنبعت أبداً**، لا للسيرفر ولا حتى للجهاز الثاني: كل طرف بيثبت للثاني إنه بيعرفها (بروتوكول SPAKE2) ومربوطة بمفاتيح الجهازين. يعني إذا حدا انتحل رقم جهازك أو وقف بالنص، ما بيطلع بإيده شي، و«رتّب» بيقطع الاتصال وبيقلّك.
-- 5 محاولات غلط بكلمة السر بيوقفوا الاستقبال 5 دقايق، وكلمة السر المؤقتة بتحتاج كمان موافقتك على الشاشة.
-- مفتاح الجهاز والإعدادات محفوظين بملفات ما بيقراها غير حسابك.
-- من الإصدار 3.8 طريقة الاتصال تغيّرت (للأمان والسرعة)، فلازم **الجهازين يكونوا 3.8**. إذا واحد منهم أقدم بيطلعلك إنه الإصدار مختلف. وإذا مركّب **خدمة رتّب** على جهاز، فالخدمة عندها نسختها من البرنامج: بعد التحديث افتح 3.8 ← إعدادات الوصول ← **شيل الخدمة** وبعدها **ركّب الخدمة** من جديد.
-
-### سيرفرك الخاص وأرقام قصيرة
-
-بدون إعدادات، «رتّب» بيستخدم سيرفرات iroh العامة المجانية، ورقم الجهاز طويل (52 حرف ورقم). مع سيرفر خاص فيك بيصير رقم كل جهاز **9 أرقام بس** (مثل `482 913 557`)، وكل الاتصال بيمرق من عندك.
-
-1. على أي سيرفر لينكس عنده IP ثابت (VPS): نزّل `rattib-server-linux` وشغّله:
-   ```bash
-   chmod +x rattib-server-linux
-   ./rattib-server-linux --public 203.0.113.7      # حط IP سيرفرك
-   ```
-2. افتح بالجدار الناري تبع السيرفر: **UDP 21116** و **TCP 21117**.
-3. السيرفر بيطبعلك **رمز السيرفر**: سطر بيبلش بـ `rattib://` (وبيحفظه كمان بملف `rattib-data/server-code.txt`).
-4. على كل جهاز: «رتّب» ← **التحكم عن بعد** ← **إعدادات الوصول** ← **سيرفرك الخاص** ← الصق الرمز واكبس **احفظ**.
-5. لما تكبس **انسخ معلومات الاتصال**، رمز السيرفر بينضاف للرسالة. يعني اللي بيساعدك ما بيحتاج يضيف السيرفر عنده، بيلصق الرسالة وخلص.
-
-تفاصيل:
-- **HTTPS (اختياري):** إذا عندك اسم دومين بيأشّر على السيرفر: `./rattib-server-linux --domain relay.example.com --email you@example.com`. بياخد شهادة مجانية من Let's Encrypt لحاله، وبيحتاج **TCP 443** و **UDP 7842**. هيك الاتصال بيزبط أحسن بالشبكات اللي بتسكّر المنافذ الغريبة، والأجهزة بتعرف تتصل مباشرة أكثر.
-- **تشغيل دائم:** في ملف `server/rattib-server.service` جاهز لـ systemd (التعليمات جوّاه).
-- **على ويندوز:** `rattib-server.exe --public <IP>` بيشتغل كمان على جهاز ويندوز، بس لازم تفتح المنافذ بالراوتر (port forwarding).
-- **الأمان:** السيرفر بيشوف حركة مشفّرة بس، ما بيقدر يشوف الشاشة ولا كلمات السر. الرمز فيه «توكن» سرّي، ومين ما معه الرمز ما بيقدر يستخدم سيرفرك. إذا بدك تلغي كل الرموز القديمة: `--new-token`. بدون HTTPS الجلسة نفسها بتضل مشفّرة من طرف لطرف، بس التوكن بيمرق مكشوف على الشبكة، فالأحسن تشغّل السيرفر بـ `--domain` (HTTPS) إذا بتستخدمه من شبكات ما بتثق فيها.
-- رقم كل جهاز ثابت (محسوب من مفتاح الجهاز)، فحتى لو ضاعت بيانات السيرفر، الأجهزة بترجع تاخد نفس الأرقام.
-
-### الدخول بدون موافقة (لأجهزتك إنت)
-
-- **إعدادات الوصول ← الدخول بدون موافقة**: حط **كلمة سر ثابتة** (8 حروف أو أكثر، وفيها حروف مش أرقام بس). بعدها بتقدر تدخل على هالجهاز من أي مكان بالرقم وهالكلمة، بدون ما حدا يكون قاعد عليه يوافق.
-- كلمة السر الثابتة ما بتنحفظ نفسها: بينحفظ منها بصمة مشفّرة (PBKDF2) بس. لا تعطيها لحدا. للمساعدة العادية ضل استعمل كلمة السر المؤقتة (6 أرقام) والموافقة.
-- **شغّل «رتّب» مع ويندوز**: «رتّب» بيشتغل لحاله مخفي جنب الساعة، وجهازك بيضل جاهز للاتصال.
-- لما تكون كلمة السر الثابتة مفعّلة وتسكّر النافذة، «رتّب» بيضل شغّال جنب الساعة. منها بترجع تفتحه، أو بتطلع منه نهائياً (كليك يمين ← **اطلع من رتّب**).
-
-### شاشة المسؤول (UAC) وشاشة القفل: خدمة رتّب
-
-ويندوز بيعرض شاشة صلاحيات المسؤول وشاشة القفل وشاشة تسجيل الدخول على «سطح مكتب آمن»، وأي برنامج عادي ما بيقدر يشوفه. عشان هيك في **خدمة رتّب**:
-
-- **إعدادات الوصول ← ركّب الخدمة**. ويندوز بيطلب صلاحية المسؤول مرة وحدة. «رتّب» بينسخ حاله لـ `C:\Program Files\Rattib`، وبيركّب خدمة اسمها **Rattib Remote Control** بتشتغل بصلاحية النظام.
-- الخدمة بتشغّل «وكيل» بجلستك، وهو اللي بيشارك جهازك: بيشوف شاشة UAC وشاشة القفل وبيتحكم فيهن. رقم جهازك بيضل نفسه.
-- جهازك بيصير متاح حتى بعد إعادة التشغيل، وقبل ما حدا يسجّل دخول. هون ما في حدا يوافق، فبتدخل بكلمة السر الثابتة.
-- إذا حدا اتصل بكلمة السر المؤقتة ونافذة «رتّب» مسكّرة، بيطلعلك سؤال ويندوز عادي: **Yes** للسماح أو **No** للرفض.
-- لفتح شاشة القفل: كبسة ماوس أو أي زر، وبعدين اكتب كلمة سر ويندوز. Ctrl+Alt+Del مش مدعوم (وما بتحتاجه بويندوز 10 و11 عادةً).
-- إعدادات الخدمة ومفتاحها محفوظين بـ `C:\ProgramData\Rattib`، ومسموح للنظام والمسؤولين بس يقروهم. لشيل الخدمة: **شيل الخدمة** من نفس المكان.
-
-**الأمان:**
-- الاتصال مشفّر من الطرفين، ورقم الجهاز هو مفتاح التشفير نفسه، فما حدا بيقدر ينتحل شخصية جهازك.
-- لازم كلمة السر المؤقتة **و** موافقتك، أو كلمة السر الثابتة اللي إنت حطيتها. كلمة السر المؤقتة بتتغيّر بعد كل جلسة.
-- بعد 5 محاولات بكلمة سر غلط، الاستقبال بيوقف 5 دقايق.
-- بدون كلمة سر ثابتة وبدون الخدمة، الاستقبال بيشتغل بس لما تفتح صفحة «التحكم عن بعد»، وفيك توقفه من المفتاح اللي بالصفحة.
-- طول ما حدا متصل، في شريط أحمر فوق، ومنه بتقطع بأي لحظة.
-
-**ملاحظات:**
-- أول مرة ممكن يسألك جدار الحماية تبع ويندوز إذا بتسمح لـ«رتّب» يتصل بالشبكة: اختار **Allow**.
-- بنلاقي الجهاز وبنفتح الاتصال عن طريق مكتبة iroh. الجهازين بيتصلوا مباشرة لما يقدروا، وإذا ما زبط الاتصال بيمرق عبر سيرفر وسيط مشفّر ما بيقدر يقرأ شي.
-- الحافظة بتنقل **نصوص** بس (مش صور أو ملفات منسوخة).
-- Alt+Tab وزر ويندوز بيروحوا لجهازك إنت، مش للجهاز الثاني.
-- الاتصال العادي بيشتغل بين 3.4 و3.5. السيرفر الخاص والأرقام القصيرة والدخول بدون موافقة بدهم 3.5 على الجهازين.
-- إذا بدك تتحكم ببرامج شغّالة كمسؤول على الجهاز الثاني، بدك يا الخدمة، يا «رتّب» يكون شغّال كمسؤول عليه.
-
-## SSH (مثل Termius)
-
-صفحة **SSH** فيها تيرمنال حقيقي (ألوان، `top` و`vim` و`htop`، نسخ ولصق، تمرير) بتبويبات، وكل شي بتحتاجه لتدير سيرفراتك:
-
-- **السيرفرات**: ضيف سيرفر مرة وحدة (الاسم، العنوان، المنفذ، المستخدم، المجموعة، وسوم، مفتاح أو كلمة سر، وأمر يشتغل لحاله بعد الاتصال)، وبعدها بتتصل بكبسة. السيرفرات بتنعرض بمجموعات. أو اكتب `user@server:22` بالخانة فوق واكبس Enter لاتصال سريع. وزر «استورد من ~/.ssh/config» بيجيب السيرفرات اللي عندك أصلاً.
-- **أول اتصال**: «رتّب» بيوريك بصمة السيرفر (SHA256) لتتأكد منها، وبيتذكّرها. إذا تغيّرت بأي يوم بيوقّفك بتحذير أحمر قبل ما يبعت أي شي، لأنه ممكن حدا عم يحاول يوقف بالنص.
-- **الدخول**: بالمفتاح المختار، وإلا مفاتيح `~/.ssh` اللي على جهازك، وإلا كلمة السر (المحفوظة أو بيسألك، 3 محاولات)، وكمان السيرفرات اللي بتسأل أسئلة (keyboard-interactive).
-- **المفاتيح**: «مفتاح جديد» بيعمل مفتاح Ed25519 وبينسخ نصّه العام لتحطه بـ `~/.ssh/authorized_keys` عالسيرفر. أو الصق مفتاح موجود (OpenSSH أو PEM، ومع كلمة سر إذا محمي).
-- **الأنفاق (Port forwarding)**: محلي (منفذ عندك بيوصل لشي ورا السيرفر، مثلاً قاعدة بيانات)، بعيد (منفذ عالسيرفر بيوصل لشي عندك)، وبروكسي SOCKS5 (النت بيطلع من السيرفر). بتشغّلها وبتوقّفها بكبسة، وبتشوف كم اتصال ماشي فيها. إذا كتبت عنوان استماع غير 127.0.0.1 بينبهك إنه هيك النفق بينفتح لكل الشبكة.
-- **الملفات (SFTP)**: زر «ملفات» جنب أي سيرفر (أو «الملفات» فوق التيرمنال) بيفتح تبويب بنصّين: جهازك وجنبه السيرفر. ارفع ونزّل ملفات ومجلدات كاملة مع شريط تقدّم وزر «وقّف»، واعمل مجلد، غيّر اسم، وامسح (بعد تأكيد، لأنه ما في سلة محذوفات عالسيرفر). التنزيل بيروح لملف مؤقت أول، فإذا وقّفته ما بيضل نص ملف، وما في شي بيكتب فوق ملف موجود (بياخد اسم متل `ملف (2).txt`).
-- **أوامر محفوظة**: احفظ أمر أو كذا سطر وشغّله من زر «أوامر» فوق التيرمنال، على الجلسة الحالية أو على **كل الجلسات المفتوحة** مع بعض. وبتقدر تخلّي أمر يشتغل لحاله أول ما تتصل بسيرفر معيّن.
-- **شاشة مقسومة**: «قسّم» بيفتح جلسة ثانية لنفس السيرفر جنب الأولى. الكيبورد بيروح للنص اللي كبست عليه (عليه إطار أخضر).
-- **نسخ ولصق**: حدّد بالماوس (دبل كليك لكلمة، تريبل كليك لسطر)، وCtrl+Shift+C / Ctrl+Shift+V (أو Cmd على ماك، أو Shift+Insert). الكليك اليمين بينسخ التحديد، وإذا ما في تحديد بيلصق. والبرامج اللي بتستخدم الماوس (مثل `htop` و`mc`) بتوصلها الكبسات.
-- **المزامنة بين أجهزتك**: السيرفرات والمفاتيح وكلمات السر المحفوظة والأوامر والأنفاق والبصمات بتتزامن بين أجهزتك **مشفّرة من طرف لطرف** (ChaCha20-Poly1305) عبر `rattib-server` تبعك (لازم نسخة 1.1 أو أحدث). على أول جهاز: SSH ← المزامنة ← «شغّل المزامنة»، انسخ الرمز (`rattib-sync:…`)، وعلى كل جهاز ثاني الصقه واكبس «انضم». السيرفر بيشوف بيانات مشفّرة بس وما معه المفتاح. الرمز سر: مين معه بيقدر يشوف سيرفراتك وكلمات سرها. المزامنة بتصير لحالها بعد كل تغيير وكل 10 دقايق، وإذا جهازين غيّروا نفس السيرفر بيربح التغيير الأحدث، والمسح بيوصل للكل.
-- **وين بتنحفظ**: بملف `ssh.json` بمجلد بيانات «رتّب»، مقفول لحسابك بس. كلمات السر والمفاتيح الخاصة مقفولة بـ DPAPI على ويندوز (بتنفتح بس بحسابك على هالجهاز). على لينكس وماك محمية بصلاحيات الملف (لحسابك بس) ومش بسلسلة مفاتيح النظام لسا.
-- **لسا مش موجود**: Telnet، المنفذ التسلسلي (Serial)، Mosh، والسيرفر الوسيط (jump host / ProxyJump). جايين بمرحلة جاية.
-
-## الربط مع الذكاء الاصطناعي (Claude Code وأي LLM)
-
-«رتّب» بيشتغل كمان كـ**أداة** للنماذج اللغوية: النموذج بيسأل «رتّب»، و«رتّب» بيجاوب من الفهرس المحفوظ بأجزاء من الثانية، بدل ما النموذج يفتّش الديسك ملف ملف. نفس الملف `rattib` (أو `rattib.exe`)، وما في شي تاني تنزّله. وما في داعي تكون نافذة «رتّب» مفتوحة.
-
-أسهل طريقة: افتح صفحة **الذكاء الاصطناعي** جوّا البرنامج، فيها كل الأسطر جاهزة بمسار البرنامج عندك وزر نسخ لكل واحد.
-
-**1) Claude Code** — سطر واحد بالترمينال، مرة وحدة:
-
-```
-claude mcp add --scope user rattib -- "C:\Users\اسمك\AppData\Local\Programs\Rattib\rattib.exe" --mcp
-```
-
-(على لينكس وماك: نفس السطر بمسار `rattib` عندك.) للتأكد: `claude mcp list` لازم يطلّع `rattib` وجنبها Connected. بعدها اسأل Claude عادي: «شو أكبر 10 ملفات عندي؟»، «دوّرلي على عقد الإيجار»، «ليش الديسك معبّى؟ اقترح شو أنظّف».
-
-**2) أي برنامج بيدعم MCP** (Claude Desktop، Cursor، VS Code، Windsurf…): ضيف هالجزء على ملف إعدادات MCP تبع البرنامج:
-
-```json
-{
-  "mcpServers": {
-    "rattib": {
-      "command": "C:\\Users\\اسمك\\AppData\\Local\\Programs\\Rattib\\rattib.exe",
-      "args": ["--mcp"]
-    }
-  }
-}
-```
-
-**3) أي نموذج تاني بيدعم الأدوات (function calling)** — OpenAI، Gemini، Ollama، نماذج محلية… بدون MCP:
-
-```
-rattib --tools                                   ← تعريف الأدوات JSON (صيغة OpenAI)
-rattib --tools anthropic                         ← نفسها بصيغة Anthropic
-rattib --call search_files "query=*.pdf" limit=5 ← بينفّذ أداة وبيطبع النتيجة JSON
-rattib --call list_folder -                      ← بيقرأ المدخلات كـJSON من stdin (للبرامج)
-```
-
-مثال بايثون بيشتغل مع أي مكتبة:
+- **Claude Code** (once, in a terminal): `claude mcp add --scope user rattib -- "<path to rattib>" --mcp`, then check with `claude mcp list` (rattib … Connected). Now just ask: "what are my 10 biggest files?", "find my rental contract", "why is the disk full, and what can I clean?".
+- **Any MCP client** (Claude Desktop, Cursor, VS Code, Windsurf…): add `{"mcpServers": {"rattib": {"command": "<path to rattib>", "args": ["--mcp"]}}}` to the client's MCP settings file.
+- **Any other model with function calling** (OpenAI, Gemini, Ollama, local models…), no MCP needed: `rattib --tools` prints the tool definitions as JSON (OpenAI format; `--tools anthropic` or `--tools mcp` for the others), and `rattib --call <tool> "query=*.pdf" limit=5` runs one tool and prints its result as JSON. Arguments are `name=value` pairs (repeat a name for a list: `paths=a paths=b`), one JSON object, or `-` to read JSON from stdin (best from a program). Exit code 0 = result, 1 = the tool reported an error (`{"error": "…"}`), 2 = wrong usage.
 
 ```python
 import json, subprocess
-RATTIB = r"C:\Users\اسمك\AppData\Local\Programs\Rattib\rattib.exe"
+RATTIB = "/path/to/rattib"
+tools = json.loads(subprocess.run([RATTIB, "--tools"], capture_output=True).stdout)   # pass to the model
 
-tools = json.loads(subprocess.run([RATTIB, "--tools"], capture_output=True).stdout)
-
-def call(name, args):          # لما النموذج يطلب أداة
+def call(name, args):                                                                 # when it asks for a tool
     r = subprocess.run([RATTIB, "--call", name, "-"], input=json.dumps(args).encode(), capture_output=True)
-    return r.stdout.decode("utf-8")   # JSON: رجّعه للنموذج كنتيجة الأداة
+    return r.stdout.decode("utf-8")
 ```
 
-المدخلات بتنكتب `اسم=قيمة` (وإذا كرّرت الاسم بتصير قائمة: `paths=a paths=b`)، أو JSON واحد، أو `-` لقراءة JSON من stdin. `--call` بيرجّع كود خروج 0 إذا في نتيجة، و1 إذا الأداة رجّعت خطأ (`{"error": "…"}`)، و2 إذا الاستخدام غلط.
+**Tools:** `status` (drives, last scan, whether changes are allowed), `search_files` (instant name search: patterns, several words, kind, size, inside a folder), `list_folder` (contents biggest first, with sub-folder totals), `largest_files`, `file_types`, `cleanup_plan` (suggestions with sizes, "safe" or "review"), `find_duplicates` (by content), `installed_programs`, `system_info` (hardware, disk health and temperature, current load), `rescan`, `show_in_file_manager`, and — only when allowed — `move_to_trash` and `clean_up`.
 
-### الأدوات
+**Permissions and privacy**
 
-| الأداة | شو بتعمل |
-|---|---|
-| `status` | الأقراص والمساحة الفاضية، إيمتى آخر فحص، وهل التعديل مسموح |
-| `search_files` | بحث فوري بأسماء الملفات والمجلدات (`*.pdf`، أكثر من كلمة، نوع، حجم، داخل مجلد) |
-| `list_folder` | شو جوّا مجلد، من الأكبر للأصغر، مع حجم كل مجلد فرعي |
-| `largest_files` | أكبر الملفات (كلها أو نوع معيّن أو اللي ما انعدّلت من سنين) |
-| `file_types` | المساحة حسب نوع الملف والامتداد |
-| `cleanup_plan` | اقتراحات التنظيف مع حجم كل واحد: «آمن» (كاش ومؤقت) أو «راجعه أول» |
-| `find_duplicates` | الملفات المكررة بمقارنة المحتوى |
-| `installed_programs` | البرامج المثبتة وأحجامها |
-| `system_info` | مواصفات الجهاز، صحة الأقراص وحرارتها، والحِمل الحالي |
-| `rescan` | يعيد فحص الديسك (قراءة بس) |
-| `show_in_file_manager` | يفتحلك المجلد على الملف المطلوب |
-| `move_to_trash` ⚠ | يطلب منك نقل ملفات أو مجلدات **لسلة المحذوفات** — ما بينتقل إلا اللي بتعلّم عليه وبتوافق |
-| `clean_up` ⚠ | يطلب منك تفضاية بنود «آمن» من خطة التنظيف (حذف نهائي للكاش والمؤقت) — نفس الشي، بموافقتك بس |
+- **Read-only by default.** `move_to_trash` and `clean_up` are not even listed unless you switch on **Let the AI make changes** on the Connect to AI page (or start the server with `--allow-changes`); `--read-only` forces it off.
+- **No model can remove anything by itself, even when allowed.** Every `move_to_trash` / `clean_up` call opens a window of Rattib's own (not the AI program's) on your screen, listing each item with its name, place and size and a tick box that is **not ticked**. Only what you tick and approve is removed, and the model is told what you approved and what you did not. Refusing, closing the window, not answering for five minutes, or having no screen to show it on all mean nothing is removed. No flag or command skips the window (`--allow-changes` does not), and after a refusal the model cannot pop it up again straight away.
+- Even with your approval: your files only ever go to the Recycle Bin / Trash, system files, programs and your main folders (home, Desktop, Documents…) are refused, and uninstalling programs and remote control are not exposed at all. `clean_up` permanently empties only the "safe" suggestions (caches, temporary files).
+- The link is a local pipe on your computer (stdin/stdout between the two programs). Rattib opens no network port for it, so nothing outside the computer can reach it.
+- The model only ever gets file **names**, paths, sizes and dates, never file contents (finding duplicates reads files on your computer to compare them; nothing of their contents leaves it). Rattib itself sends nothing anywhere. But whatever the model asks for (names, paths, sizes) goes to the AI program you connected, which passes it to the model's provider. Use a local model if nothing may leave the computer.
+- If the model runs `rescan` while Rattib's window is open, the window keeps showing its older scan until you rescan there or reopen it. If you move the Rattib file, connect again (the path changed) — best click **Install** first.
+- **Updating while Claude is open:** **Install** in the new version works even while Claude is using Rattib, but Claude keeps running the old version until you quit it completely (also from next to the clock) and open it again. A pre-3.8 copy that is still running cannot remove anything once the new version has run once: the permission to make changes is now saved under a new name it does not know.
 
-### الصلاحيات والخصوصية
+For developers: MCP over stdio, both the stateless revision (2026-07-28, `server/discover`) and the handshake versions (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05). `python3 tools/mcp_check.py <path to rattib>` exercises everything on a temporary folder without touching your files (and checks that a removal nobody approved on screen removes nothing).
 
-- **الوضع الأساسي قراءة بس.** الأداتين ⚠ ما بيظهروا للنموذج أصلاً إلا إذا شغّلت «اسمح للذكاء الاصطناعي يعدّل» بصفحة «الذكاء الاصطناعي» (أو شغّلت السيرفر بـ `--allow-changes`). و`--read-only` بيمنع التعديل حتى لو الزر مشغّل.
-- **ما في نموذج بيقدر يحذف شي لحاله، حتى مع السماح.** كل طلب حذف بيفتح عندك شبّاك من «رتّب» نفسه (مش من برنامج الذكاء الاصطناعي) فيه كل ملف لحاله: اسمه، مكانه، حجمه، وجنبه مربّع **مش معلَّم**. اللي بتعلّم عليه وبتكبس موافق هو بس اللي بينحذف، والنموذج بيوصله شو وافقت عليه وشو لأ. إذا رفضت، سكّرت الشبّاك، ما جاوبت خلال 5 دقايق، أو ما في شاشة ينعرض عليها: ما بينحذف شي. وما في أي خيار أو أمر بيتخطّى هالشبّاك، لا `--allow-changes` ولا غيره. وإذا رفضت، النموذج ما بيقدر يرجع يفتحلك الشبّاك فوراً.
-- حتى مع موافقتك: ما في حذف نهائي لملفاتك (بس سلة المحذوفات)، وملفات النظام والبرامج والمجلدات الأساسية (المنزل، سطح المكتب، المستندات…) مرفوضة، وما في إزالة برامج ولا تحكم عن بعد من هالباب.
-- الربط شغّال عبر قناة محلية على جهازك (stdin/stdout بين البرنامجين). «رتّب» ما بيفتح أي منفذ شبكة لهالشي، فما حدا من برّا الجهاز بيقدر يوصله.
-- النموذج بيوصله **أسماء** الملفات ومساراتها وأحجامها وتواريخها بس، ومحتوى الملفات ما بيوصله أبداً. (البحث عن المكررات بيقرأ الملفات على جهازك ليقارنها، وما بيطلع من محتواها شي.)
-- «رتّب» نفسه ما بيبعت شي لأي مكان. بس انتبه: اللي بيطلبه النموذج (أسماء ملفات، مسارات، أحجام) بيوصل لبرنامج الذكاء الاصطناعي اللي ربطته، وهو بيبعته لمزوّد النموذج. إذا بدك كل شي يضل على جهازك، استخدم نموذج محلي.
-- إذا النموذج عمل `rescan` ونافذة «رتّب» مفتوحة، النافذة بتضل على الفحص القديم لحد ما تعيد الفحص منها أو تسكّرها وتفتحها.
-- إذا نقلت ملف «رتّب» لمكان تاني، أعد خطوة الربط (المسار تغيّر). لهيك الأحسن تضغط **ثبّت** أول.
-- **التحديث وClaude مفتوح:** بتقدر تكبس **ثبّت** من النسخة الجديدة حتى لو Claude عم يستخدم «رتّب». بس Claude بيضل شغّال على النسخة القديمة لحد ما تسكّره بالكامل (كمان من جنب الساعة) وترجع تفتحه. والنسخة القديمة (قبل 3.8) ما بتقدر تحذف شي بعد ما تفتح النسخة الجديدة مرة، لأنه إذن التعديل صار محفوظ باسم جديد ما بتعرفه.
+## Linux and macOS
 
-للمطوّرين: السيرفر بيحكي MCP على stdio بالإصدار الجديد بدون handshake ‏(2026-07-28، `server/discover`) وبالإصدارات الأقدم (2025-11-25، 2025-06-18، 2025-03-26، 2024-11-05). `python3 tools/mcp_check.py <مسار rattib>` بيجرّب كل شي على مجلد مؤقت بدون ما يلمس ملفاتك (وبيتأكد إنه طلب الحذف بدون موافقة على الشاشة ما بيحذف شي).
+- **Linux (x86-64, glibc 2.28+, X11 or Wayland):** unpack `rattib-linux-x64.tar.gz` and run `rattib`; **Install** in the sidebar adds it to the applications menu. Folder and file choosers use `zenity` or `kdialog`. The Trash is the system's own; Quick clean covers app, browser and developer caches in your home folder; Installed programs lists apt, Flatpak and Snap (rpm and pacman too). You can control any computer; to let someone control *this* one you need an **X11 (Xorg)** session — on Wayland the app says so. The system service (UAC / lock screen) is Windows-only.
+- **macOS:** has to be built on a Mac. Push the source to GitHub and `.github/workflows/build.yml` builds `rattib-macos-arm64.dmg` and `rattib-macos-x86_64.dmg` for you (Actions tab), or run `cargo build --release && packaging/macos-bundle.sh target/release/rattib` on a Mac. Open it the first time with right-click → Open (it isn't notarised). Being controlled needs the **Screen Recording** and **Accessibility** permissions. The Mac code type-checks but has **not been run on a real Mac yet** — treat it as experimental.
+- There is no tray icon on Linux and macOS: with unattended access on, closing the window keeps Rattib running minimized; "Quit Rattib" is in Access settings.
+- The window adapts to any screen size and display scaling (the sidebar collapses to icons, cards stack). If Rattib ever closes because of an error it says so and writes `crash.log` in its data folder (`%LOCALAPPDATA%\Rattib`, `~/.local/share/rattib`, `~/Library/Application Support/Rattib`).
 
-## التحديثات
+## Getting started (Windows)
 
-من 3.9 «رتّب» بيتطلّع لحاله إذا في نسخة جديدة (بعد ما يفتح بشوي، وبعدين كل 6 ساعات)، وإذا لقى وحدة بيطلع كرت «في نسخة جديدة» بالقائمة الجانبية. بتكبس «حدّث» بتشوف شو الجديد، وبتكبس «حدّث هلق»: بينزّل، بيتأكد، بيبدّل نفسه وبيرجع يفتح. الخدمة (إذا مثبتة) بتتحدّث كمان، وويندوز بيطلب موافقة المسؤول مرة. ما في شي بيتحدّث بدون ما تكبس إنت. بتقدر توقّف الفحص التلقائي من شبّاك «تحقق من التحديثات» تحت القائمة.
+1. Unzip and run `rattib.exe`. If Windows shows "Windows protected your PC", click **More info → Run anyway** (the app isn't code-signed).
+2. Click **Start scan**. Most PCs take one to three minutes.
+3. Click **Install** (bottom of the sidebar) to add Desktop and Start-menu shortcuts.
 
-- كل نسخة **موقّعة** (Ed25519). «رتّب» ما بيركّب إلا إذا التوقيع صحيح بمفتاح محفور جوّاه، والنسخة أحدث من اللي عندك، والملف اللي نزل نفس الحجم ونفس SHA-256 المكتوب بالقائمة الموقّعة. إذا شي ما طابق بيمسح الملف وما بيغيّر شي.
-- التحديثات بتيجي من GitHub Releases تبع المشروع (`MalekHasan/rattib`). على ويندوز ولينكس بيبدّل الملف نفسه، وعلى ماك بيفتحلك ملف الـ dmg الجديد.
-- 3.8 وأقدم ما فيها هالخاصية: نزّل 3.9 بإيدك مرة، وبعدها بتتحدّث لحالها.
+The two buttons at the bottom of the sidebar switch the **language** (عربي / English) and the **theme** (dark / light). Your choice is saved in `%LOCALAPPDATA%\Rattib\settings.json`.
 
-### تجهيز GitHub (مرة وحدة، لصاحب المشروع)
+Some features (Windows Update files, component cleanup, health of some drives) need **administrator** rights: use the in-app "Restart as admin" button.
 
-1. اعمل مستودع **عام** على GitHub باسم `MalekHasan/rattib` (التحديث بيقرأ الإصدارات بدون تسجيل دخول، فلازم يكون عام. إذا بدك الكود يضل خاص، اعمل مستودع عام للإصدارات بس وغيّر `REPO` بملف `src/update.rs`).
-2. ارفع الكود عليه (`git push`).
-3. بالمستودع: **Settings ← Secrets and variables ← Actions ← New repository secret**، الاسم `RATTIB_SIGN_KEY`، والقيمة هي مفتاح التوقيع السري (64 حرف hex) اللي انبعتلك لحاله. احتفظ بنسخة منه بمكان آمن برّا الكمبيوتر: إذا ضاع ما بتقدر توقّع نسخ جديدة تقبلها الأجهزة اللي عليها «رتّب» (بدك ترجع تنزّل نسخة بمفتاح جديد بإيدك على كل جهاز). وما تحطه بالكود ولا تبعته لحدا.
-4. اعمل tag وارفعه: `git tag v3.9.0 && git push origin v3.9.0`. الـ workflow بيبني ويندوز ولينكس وماك، وبيعمل `rattib-update.json` وتوقيعه `rattib-update.json.sig`، وبيرفعهم مع الملفات على صفحة الإصدار.
-5. للنسخ الجاية: غيّر الرقم بـ `Cargo.toml`، ضيف ملاحظات النسخة بـ `res/notes.json`، واعمل tag جديد.
-
-للتجربة بدون GitHub: `RATTIB_UPDATE_URL=<رابط مجلد فيه rattib-update.json و.sig>` بيخلّي «رتّب» يتطلّع هناك بدل GitHub (التوقيع لازم يكون صحيح برضو). و `rattib --update-check` بيطبع النتيجة كـ JSON.
-
-## ترتيب مقترح إذا الديسك معبّى
-
-1. **الرئيسية**: خلّي «آمن تماماً» محددة واضغط زر «نظّف» الأخضر. بعدين راجع «قرارك إنت» وحدة وحدة.
-2. **Dashboard ← ملاحظات**: إذا في `Windows.old` احذفه من إعدادات التخزين. وإذا ما بتستخدم وضع السبات، أوقفه وبترجعلك مساحة قد حجم الرام.
-3. **وين راحت المساحة؟**: ابدأ بمجلد التنزيلات وسطح المكتب ومجلد الفيديو.
-4. **ملفات مكررة**: اضغط «حدّد النسخ الزايدة» وبعدين «احذف نهائياً».
-5. **البرامج المثبتة**: ألغِ تثبيت الألعاب والبرامج اللي ما بتستخدمها.
-
-### كيف بنحسب صحة الديسك؟
-
-- **NVMe SSD**: الديسك نفسه بيقول كم «استهلك» من عمر الكتابة اللي بتضمنه الشركة (Percentage Used). مثلاً 8% مستهلك = 92% سليم. الجزء المستهلك مش ملفات خربانة، هو عمر انصرف.
-- **SATA SSD**: من قراءة SMART للعمر المتبقي (حسب الشركة المصنعة).
-- **الأقراص الميكانيكية (HDD)**: ما في قراءة مباشرة للعمر، فالنسبة تقدير من عدد القطاعات التالفة والمشكوك فيها. 100% يعني ما في ولا قطاع تالف.
-- **خطر** = الديسك نفسه عم يحذّر أو النسبة نزلت كثير: خذ نسخة احتياطية لملفاتك المهمة فوراً.
-
-## الأمان
-
-- ما بينحذف أي شي بدون ما تأكّد.
-- عند الحذف في خيارين:
-  - **سلة المحذوفات**: بترجّع الملفات إذا بدك، بس المساحة ما بترجع إلا لما تفرّغ السلة.
-  - **حذف نهائي**: بيرجّع المساحة فوراً.
-- البرنامج بيرفض يحذف ملفات ويندوز، وملفات البرامج المثبتة، والمجلدات الأساسية (مثل جذر القرص و `C:\Users`).
-- الفحص والفهرس والتنظيف كلهم على جهازك. البرنامج ما بيتصل بالإنترنت إلا لما تستخدم التحكم عن بعد أو SSH أو المزامنة، ولما يتطلّع على التحديثات (بيقرأ قائمة الإصدارات من GitHub بس، وبتقدر توقّفه).
-- التحديثات موقّعة وبتنفحص قبل ما تتركّب (التفاصيل بقسم التحديثات).
-- SSH: «رتّب» بيتأكد من بصمة كل سيرفر، وكلمات السر والمفاتيح محفوظة مقفولة على جهازك، والمزامنة مشفّرة من طرف لطرف (التفاصيل بقسم SSH).
-- الربط مع الذكاء الاصطناعي قراءة بس إلا إذا سمحت إنت بالتعديل من صفحة «الذكاء الاصطناعي»، وحتى وقتها ما بينحذف شي إلا اللي بتعلّم عليه وبتوافق عليه بشبّاك «رتّب» (التفاصيل فوق).
-- التحكم عن بعد مشفّر من طرف لطرف، وكلمة السر ما بتنبعت لحدا (التفاصيل بقسم التحكم عن بعد).
-- الفهرس محفوظ في `%LOCALAPPDATA%\Rattib\index.bin`. إذا صار عمره أكثر من 12 ساعة، البرنامج بيحدّثه لحاله بالخلفية.
-
-## البناء من المصدر (اختياري)
-
-```powershell
-# 1) نزّل Rust من https://rustup.rs
-# 2) داخل مجلد المشروع:
-cargo build --release
-# الملف الناتج:
-target\release\rattib.exe
-```
-
-ملاحظات للمطوّرين:
-- الواجهة موجودة بمجلد `ui/` (ملفات `.slint`)، وبترسمها Slint بالـ software renderer تبعها. ما بتحتاج كرت شاشة ولا WebView.
-- ملف `src/gui.rs` بيربط الواجهة بقلب البرنامج (الفحص، الفهرس، البحث، التنظيف). الشغل التقيل بيصير بخيوط بالخلفية، فالنافذة ما بتعلّق.
-- العربي بيطلع مضبوط من اليمين لليسار لأن Slint بيستخدم مكتبة parley للنصوص.
-- للمطوّرين: الأمر `cargo run --features shots` مع `RATTIB_SHOTS=<مجلد>` بيرسم كل الشاشات كصور PNG بدون ما يفتح نافذة.
-- **اللغات**: النصوص الأصلية بالعربي. كل لغة ثانية إلها ملف ترجمة `lang/<code>/LC_MESSAGES/rattib.po` (صيغة gettext). نفس الملف بيترجم نصوص الواجهة (`@tr(...)` بملفات `.slint`) والنصوص اللي بتنبني بالكود (`tx(...)` و `tr!(...)`).
-- **إضافة لغة جديدة**: انسخ `lang/en` لمجلد باسم اللغة (مثلاً `lang/fr`)، ترجم أسطر `msgstr`، وضيف سطر للغة بـ `LANGS` بملف `src/i18n.rs`. الأمر `python3 tools/i18n.py check fr` بيورجيك أي نص لسا مش مترجم، و `python3 tools/i18n.py pot` بيطلّع قالب فيه كل النصوص.
-- **من اليمين لليسار ومن اليسار لليمين**: الواجهة مكتوبة من اليمين لليسار، ووقت البناء الملف `build/mirror.rs` بيطلّع نسخة معكوسة من كل شاشة للغات اللي بتنكتب من اليسار لليمين.
-
-## إزالة البرنامج
-
-احذف المجلد `%LOCALAPPDATA%\Programs\Rattib` (إذا ثبّته)، والمجلد `%LOCALAPPDATA%\Rattib` (فيه الفهرس)، والاختصار «رتّب» من سطح المكتب ومن قائمة ابدأ.
+Works on Windows 10 and 11 (64-bit).
