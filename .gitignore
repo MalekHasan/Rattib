@@ -1,0 +1,12 @@
+target/
+__pycache__/
+
+# Local release files and secrets: never commit these
+*SECRET*
+*.key
+*.pem
+*.zip
+*.tar.gz
+rattib-server-linux-x64
+rattib-linux-x64
+rattib-windows-x64.exe

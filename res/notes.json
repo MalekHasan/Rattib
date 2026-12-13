@@ -1,0 +1,6 @@
+{
+  "3.9.0": {
+    "ar": "• «رتّب» صار يتطلّع لحاله على النسخ الجديدة ويحدّث نفسه بكبسة (النسخ موقّعة).\n• قسم SSH جديد: تيرمنال بتبويبات، سيرفرات محفوظة، مفاتيح، أنفاق، ملفات SFTP، أوامر محفوظة، شاشة مقسومة، ومزامنة مشفّرة بين أجهزتك.",
+    "en": "• Rattib now looks for new versions by itself and updates with one click (releases are signed).\n• New SSH section: tabbed terminal, saved hosts, keys, tunnels, SFTP files, snippets, split view, and encrypted sync between your devices."
+  }
+}

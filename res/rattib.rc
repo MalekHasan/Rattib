@@ -1,0 +1,22 @@
+1 ICON "rattib.ico"
+1 24 "rattib.manifest"
+1 VERSIONINFO
+FILEVERSION 3,9,0,0
+PRODUCTVERSION 3,9,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "Rattib - disk search and cleanup"
+      VALUE "ProductName", "Rattib"
+      VALUE "FileVersion", "3.9.0"
+      VALUE "ProductVersion", "3.9.0"
+      VALUE "OriginalFilename", "rattib.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

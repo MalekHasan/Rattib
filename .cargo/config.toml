@@ -1,0 +1,4 @@
+# OpenH264 is C++. On windows-gnu, stop cc from asking for the C++ runtime
+# (it would link libstdc++-6.dll); build.rs links libstdc++.a statically instead.
+[env]
+CXXSTDLIB_x86_64_pc_windows_gnu = ""

@@ -1,0 +1,5 @@
+# Rattib release signing keys (Ed25519 public keys, hex), one per line.
+# An update is installed only if its rattib-update.json is signed by one of these.
+# To change keys: add the new key here, ship a release signed with the old one,
+# then sign later releases with the new key and remove the old line.
+254d03459c9ec53b64a3264f3a0549e3a16cc28056b514bc77ffc9f0687111a4

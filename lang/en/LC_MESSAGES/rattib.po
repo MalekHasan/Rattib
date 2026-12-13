@@ -1,0 +1,3576 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+#: ui/app.slint
+msgid "نظّف المحدد"
+msgstr "Clean selected"
+
+#: ui/app.slint
+msgid "محمي"
+msgstr "Protected"
+
+#: ui/app.slint
+msgid "ما في نتائج"
+msgstr "No results"
+
+#: ui/app.slint
+msgid "رتّب"
+msgstr "Rattib"
+
+#: ui/app.slint
+msgid "منظّف ومستكشف الديسك"
+msgstr "Disk cleaner & explorer"
+
+#: ui/app.slint
+msgid "الرئيسية"
+msgstr "Home"
+
+#: ui/app.slint
+msgid "أداء الجهاز"
+msgstr "Performance"
+
+#: ui/app.slint
+msgid "التحكم عن بعد"
+msgstr "Remote control"
+
+#: ui/app.slint
+msgid "بحث سريع"
+msgstr "Quick search"
+
+#: ui/app.slint
+msgid "وين راحت المساحة؟"
+msgstr "Where did my space go?"
+
+#: ui/app.slint
+msgid "أكبر الملفات"
+msgstr "Largest files"
+
+#: ui/app.slint
+msgid "ملفات منسية"
+msgstr "Forgotten files"
+
+#: ui/app.slint
+msgid "ملفات مكررة"
+msgstr "Duplicate files"
+
+#: ui/app.slint
+msgid "تنظيف سريع"
+msgstr "Quick clean"
+
+#: ui/app.slint
+msgid "البرامج المثبتة"
+msgstr "Installed programs"
+
+#: ui/app.slint
+msgid "الوضع الفاتح"
+msgstr "Light mode"
+
+#: ui/app.slint
+msgid "الوضع الداكن"
+msgstr "Dark mode"
+
+#: ui/app.slint
+msgid "مسؤول"
+msgstr "Admin"
+
+#: ui/app.slint
+msgid "أعد الفحص"
+msgstr "Rescan"
+
+#: ui/app.slint
+msgid "افحص هلق"
+msgstr "Scan now"
+
+#: ui/app.slint
+msgid "ثبّت «رتّب» على جهازك: اختصار على سطح المكتب وبقائمة ابدأ."
+msgstr "Install Rattib on this PC: a shortcut on the desktop and in the Start menu."
+
+#: ui/app.slint
+msgid "ثبّت"
+msgstr "Install"
+
+#: ui/app.slint
+msgid "خطوة وحدة وبتخلص: افحص الديسك"
+msgstr "One step and you’re done: scan your disk"
+
+#: ui/app.slint
+msgid "بنقرأ أسماء وأحجام كل الملفات مرة وحدة (ما بنفتح محتواها)، وبنحفظ فهرس عشان البحث يصير فوري حتى بعد ما تسكّر البرنامج."
+msgstr "We read the names and sizes of all files once (without opening them) and save an index, so search stays instant even after you close the app."
+
+#: ui/app.slint
+msgid "ابدأ الفحص"
+msgstr "Start scan"
+
+#: ui/app.slint
+msgid "اختار مجلد…"
+msgstr "Choose folder…"
+
+#: ui/app.slint
+msgid "أو اكتب مسار مجلد معيّن، مثلاً C:\\Users"
+msgstr "Or type a folder path, e.g. C:\\Users"
+
+#: ui/app.slint
+msgid "وقّف"
+msgstr "Stop"
+
+#: ui/app.slint
+msgid "الوقت"
+msgstr "Time"
+
+#: ui/app.slint
+msgid "ملف/ثانية"
+msgstr "files/s"
+
+#: ui/app.slint
+msgid "مجلد"
+msgstr "folders"
+
+#: ui/app.slint
+msgid "ملف"
+msgstr "files"
+
+#: ui/app.slint
+msgid "أهلين 👋"
+msgstr "Welcome 👋"
+
+#: ui/app.slint
+msgid "هاد البرنامج بساعدك تلاقي أي ملف بلحظة، وتعرف شو ماكل المساحة وشو فيك تحذف بأمان."
+msgstr "Rattib finds any file in an instant, shows what is eating your space, and what you can safely delete."
+
+#: ui/app.slint
+msgid "مستخدم"
+msgstr "used"
+
+#: ui/app.slint
+msgid "فاضي هلق"
+msgstr "Free now"
+
+#: ui/app.slint
+msgid "آمن تماماً"
+msgstr "Totally safe"
+
+#: ui/app.slint
+msgid "قرارك إنت"
+msgstr "Your call"
+
+#: ui/app.slint
+msgid "ملفات ثانية"
+msgstr "Other files"
+
+#: ui/app.slint
+msgid "بعد ما تنظّف المحدد"
+msgstr "After cleaning the selection"
+
+#: ui/app.slint
+msgid "ما في «{}» بهالمجلد"
+msgstr "No “{}” in this folder"
+
+#: ui/app.slint
+msgid "افتح إعدادات التخزين"
+msgstr "Open storage settings"
+
+#: ui/app.slint
+msgid "بحتاج تشغيل كمسؤول"
+msgstr "Needs admin"
+
+#: ui/app.slint
+msgid "خطة التنظيف"
+msgstr "Cleanup plan"
+
+#: ui/app.slint
+msgid "اختار شو بدك نشيل. ما بنحذف شي قبل ما تأكّد."
+msgstr "Pick what to remove. Nothing is deleted until you confirm."
+
+#: ui/app.slint
+msgid "عم نجهّز الخطة…"
+msgstr "Preparing the plan…"
+
+#: ui/app.slint
+msgid "ما في شي واضح للتنظيف 👌"
+msgstr "Nothing obvious to clean 👌"
+
+#: ui/app.slint
+msgid "انسخ السكربت"
+msgstr "Copy script"
+
+#: ui/app.slint
+msgid "حدّد الآمن"
+msgstr "Select safe"
+
+#: ui/app.slint
+msgid "بس {}"
+msgstr "Only {}"
+
+#: ui/app.slint
+msgid "خريطة المساحة"
+msgstr "Space map"
+
+#: ui/app.slint
+msgid "كل مربع على قد حجمه. اضغط عليه لتفوت جوّاته."
+msgstr "Each box is sized by its contents. Click one to open it."
+
+#: ui/app.slint
+msgid "حسب التنظيف"
+msgstr "By cleanup"
+
+#: ui/app.slint
+msgid "حسب النوع"
+msgstr "By type"
+
+#: ui/app.slint
+msgid "لوّن:"
+msgstr "Color:"
+
+#: ui/app.slint
+msgid "شبه معبّى"
+msgstr "Almost full"
+
+#: ui/app.slint
+msgid "قرب يتعبّى"
+msgstr "Filling up"
+
+#: ui/app.slint
+msgid "تمام"
+msgstr "OK"
+
+#: ui/app.slint
+msgid "صورة سريعة عن جهازك: المساحة بكل قرص، شو نوع الملفات اللي ماكلتها، وملاحظات مهمة."
+msgstr "A quick overview: space on each drive, which file types use it, and notes worth knowing."
+
+#: ui/app.slint
+msgid "فحص جديد"
+msgstr "New scan"
+
+#: ui/app.slint
+msgid "ملفات مكررة ومنسية"
+msgstr "Duplicate & forgotten files"
+
+#: ui/app.slint
+msgid "نسخ مكررة من نفس الصور والفيديوهات، وملفات كبيرة ما حدا لمسها من سنين."
+msgstr "Identical copies of the same photos and videos, and big files nobody has touched in years."
+
+#: ui/app.slint
+msgid "المكرر"
+msgstr "Duplicates"
+
+#: ui/app.slint
+msgid "المنسي"
+msgstr "Forgotten"
+
+#: ui/app.slint
+msgid "شو ماكل المساحة؟"
+msgstr "What is using the space?"
+
+#: ui/app.slint
+msgid "تصفّح المجلدات مرتبة من الأكبر للأصغر وانزل لحد ما تلاقي السبب."
+msgstr "Browse folders from largest to smallest and drill down until you find the culprit."
+
+#: ui/app.slint
+msgid "افتح"
+msgstr "Open"
+
+#: ui/app.slint
+msgid "تنظيف سريع وآمن"
+msgstr "Quick, safe cleanup"
+
+#: ui/app.slint
+msgid "ملفات مؤقتة، كاش متصفحات، سلة المحذوفات وتحديثات ويندوز القديمة."
+msgstr "Temporary files, browser caches, the Recycle Bin and old Windows updates."
+
+#: ui/app.slint
+msgid "افتح التنظيف"
+msgstr "Open cleanup"
+
+#: ui/app.slint
+msgid "أكثر الامتدادات حجماً"
+msgstr "Largest file extensions"
+
+#: ui/app.slint
+msgid "شو نوع الملفات اللي ماكلة المساحة؟"
+msgstr "Which file types use the space?"
+
+#: ui/app.slint
+msgid "أكبرها"
+msgstr "Largest"
+
+#: ui/app.slint
+msgid "ملاحظات عن جهازك"
+msgstr "Notes about your PC"
+
+#: ui/app.slint
+msgid "عم نحسب…"
+msgstr "Calculating…"
+
+#: ui/app.slint
+msgid "اكتب بالأعلى. البحث بأسماء كل الملفات والمجلدات، وبيفهم *.jpg وأكثر من كلمة، وما بيفرّق بين أ/ا/إ ولا بين ة/ه."
+msgstr "Type above. Searches the names of all files and folders, understands *.jpg and multiple words, and ignores Arabic letter variants (أ/ا/إ, ة/ه)."
+
+#: ui/app.slint
+msgid "الأنسب"
+msgstr "Best match"
+
+#: ui/app.slint
+msgid "الأكبر"
+msgstr "Largest"
+
+#: ui/app.slint
+msgid "الأحدث"
+msgstr "Newest"
+
+#: ui/app.slint
+msgid "بالاسم"
+msgstr "Name"
+
+#: ui/app.slint
+msgid "أي حجم"
+msgstr "Any size"
+
+#: ui/app.slint
+msgid "أكبر من 1 MB"
+msgstr "Over 1 MB"
+
+#: ui/app.slint
+msgid "أكبر من 100 MB"
+msgstr "Over 100 MB"
+
+#: ui/app.slint
+msgid "أكبر من 1 GB"
+msgstr "Over 1 GB"
+
+#: ui/app.slint
+msgid "اكتب اسم ملف أو جزء منه بمربع البحث فوق — أو اختار نوع (صور، فيديو…)"
+msgstr "Type a file name (or part of it) in the search box above — or pick a type (photos, video…)"
+
+#: ui/app.slint
+msgid "ما لقينا شي بهالاسم. جرّب جزء من الاسم أو كلمة ثانية."
+msgstr "Nothing found with that name. Try part of the name or another word."
+
+#: ui/app.slint
+msgid "المجلدات مرتبة من الأكبر. اضغط على أي مجلد لتنزل جوّاته، وحدّد اللي بدك تحذفه."
+msgstr "Folders sorted by size. Click a folder to open it, and select what you want to delete."
+
+#: ui/app.slint
+msgid "ما قدرنا نقرأ هالمجلد — جرّب تشغيل البرنامج كمسؤول"
+msgstr "Couldn’t read this folder — try running Rattib as administrator"
+
+#: ui/app.slint
+msgid "أكبر الملفات هون"
+msgstr "Largest files here"
+
+#: ui/app.slint
+msgid "افتح بمستكشف ويندوز"
+msgstr "Open in File Explorer"
+
+#: ui/app.slint
+msgid "للأعلى"
+msgstr "Up"
+
+#: ui/app.slint
+msgid "المجلد فاضي"
+msgstr "This folder is empty"
+
+#: ui/app.slint
+msgid "داخل المجلد المختار فقط. أكبر ملفات على جهازك (بدون الملفات اللي على السحابة بس)."
+msgstr "Inside the selected folder only. The largest files on your PC (excluding cloud-only files)."
+
+#: ui/app.slint
+msgid "أكبر ملفات على جهازك (بدون الملفات اللي على السحابة بس)."
+msgstr "The largest files on your PC (excluding cloud-only files)."
+
+#: ui/app.slint
+msgid "اعرض من كل الجهاز"
+msgstr "Show whole PC"
+
+#: ui/app.slint
+msgid "ملفات كبيرة ما انعدّلت من زمان. غالباً نسخ قديمة، فيديوهات، أو برامج تثبيت ما عاد إلها لزوم. راجعها قبل الحذف."
+msgstr "Big files that haven’t changed in a long time — usually old copies, videos or installers you no longer need. Review before deleting."
+
+#: ui/app.slint
+msgid "وحجمها أكبر من"
+msgstr "and larger than"
+
+#: ui/app.slint
+msgid "سنة"
+msgstr "1 year"
+
+#: ui/app.slint
+msgid "سنتين"
+msgstr "2 years"
+
+#: ui/app.slint
+msgid "3 سنين"
+msgstr "3 years"
+
+#: ui/app.slint
+msgid "5 سنين"
+msgstr "5 years"
+
+#: ui/app.slint
+msgid "ما انعدّلت من"
+msgstr "Not modified for"
+
+#: ui/app.slint
+msgid "عدد الملفات"
+msgstr "Files"
+
+#: ui/app.slint
+msgid "المجموع"
+msgstr "Total"
+
+#: ui/app.slint
+msgid "ما في ملفات بهالشروط 👌"
+msgstr "No files match 👌"
+
+#: ui/app.slint
+msgid "بنقارن المحتوى الفعلي للملفات (مش بس الاسم) لنلاقي النسخ المتطابقة تماماً."
+msgstr "We compare the actual contents (not just names) to find exact copies."
+
+#: ui/app.slint
+msgid "حدّد النسخ الزايدة (خلّي الأقدم)"
+msgstr "Select extra copies (keep the oldest)"
+
+#: ui/app.slint
+msgid "دوّر على المكرر"
+msgstr "Find duplicates"
+
+#: ui/app.slint
+msgid "قارن الملفات الأكبر من"
+msgstr "Compare files larger than"
+
+#: ui/app.slint
+msgid "مجموعات"
+msgstr "Groups"
+
+#: ui/app.slint
+msgid "مساحة ضايعة على النسخ"
+msgstr "Space wasted on copies"
+
+#: ui/app.slint
+msgid "أشياء آمنة للحذف وما بتأثر على ملفاتك أو برامجك."
+msgstr "Things that are safe to delete and won’t affect your files or programs."
+
+#: ui/app.slint
+msgid "أعد التشغيل كمسؤول"
+msgstr "Restart as admin"
+
+#: ui/app.slint
+msgid "البرنامج شغال بدون صلاحيات المسؤول، فبعض الأشياء (ملفات ويندوز والتحديثات) ما رح تنظف."
+msgstr "Rattib is running without admin rights, so some items (Windows files and updates) won’t be cleaned."
+
+#: ui/app.slint
+msgid "عم نحسب الأحجام…"
+msgstr "Calculating sizes…"
+
+#: ui/app.slint
+msgid "احسب من جديد"
+msgstr "Recalculate"
+
+#: ui/app.slint
+msgid "أدوات ويندوز المفيدة"
+msgstr "Useful Windows tools"
+
+#: ui/app.slint
+msgid "نقاط الاستعادة"
+msgstr "Restore points"
+
+#: ui/app.slint
+msgid "قلّل المساحة اللي بياخدها «حماية النظام»."
+msgstr "Reduce the space used by “System Protection”."
+
+#: ui/app.slint
+msgid "تنظيف مكوّنات ويندوز"
+msgstr "Windows component cleanup"
+
+#: ui/app.slint
+msgid "بيشغّل DISM ليحذف نسخ التحديثات القديمة. بياخد عدة دقائق."
+msgstr "Runs DISM to remove superseded updates. Takes a few minutes."
+
+#: ui/app.slint
+msgid "شغّل (مسؤول)"
+msgstr "Run (admin)"
+
+#: ui/app.slint
+msgid "تنظيف القرص"
+msgstr "Disk Cleanup"
+
+#: ui/app.slint
+msgid "أداة ويندوز الكلاسيكية. اضغط فيها «تنظيف ملفات النظام»."
+msgstr "The classic Windows tool. Click “Clean up system files” in it."
+
+#: ui/app.slint
+msgid "إعدادات التخزين"
+msgstr "Storage settings"
+
+#: ui/app.slint
+msgid "منها بتحذف «تثبيت Windows السابق» وبتشغّل التنظيف التلقائي."
+msgstr "Delete “Previous Windows installation” and turn on Storage Sense from there."
+
+#: ui/app.slint
+msgid "مرتبة حسب الحجم. إذا في برنامج ما بتستخدمه، إلغاء تثبيته أنظف بكثير من حذف مجلده."
+msgstr "Sorted by size. If you don’t use a program, uninstalling it is much cleaner than deleting its folder."
+
+#: ui/app.slint
+msgid "تطبيقات المتجر (الإعدادات)"
+msgstr "Store apps (Settings)"
+
+#: ui/app.slint
+msgid "فلتر بالاسم…"
+msgstr "Filter by name…"
+
+#: ui/app.slint
+msgid "عم نقرأ قائمة البرامج…"
+msgstr "Reading installed programs…"
+
+#: ui/app.slint
+msgid "ما في برامج"
+msgstr "No programs"
+
+#: ui/app.slint
+msgid "إلغاء التثبيت"
+msgstr "Uninstall"
+
+#: ui/app.slint
+msgid "صحة الديسك"
+msgstr "Disk health"
+
+#: ui/app.slint
+msgid "سليم"
+msgstr "healthy"
+
+#: ui/app.slint
+msgid "شغّل كمسؤول وشوف الصحة"
+msgstr "Run as admin to read health"
+
+#: ui/app.slint
+msgid "الآن"
+msgstr "Now"
+
+#: ui/app.slint
+msgid "قبل 60 ثانية"
+msgstr "60 seconds ago"
+
+#: ui/app.slint
+msgid "توزيع الذاكرة"
+msgstr "Memory composition"
+
+#: ui/app.slint
+msgid "انسخ المواصفات"
+msgstr "Copy specs"
+
+#: ui/app.slint
+msgid "حدّث"
+msgstr "Refresh"
+
+#: ui/app.slint
+msgid "مواصفات الجهاز"
+msgstr "Device specs"
+
+#: ui/app.slint
+msgid "الأداء المباشر"
+msgstr "Live performance"
+
+#: ui/app.slint
+msgid "عم نقرأ مواصفات الجهاز…"
+msgstr "Reading device specs…"
+
+#: ui/app.slint
+msgid "شوف شاشة جهاز ثاني وتحكّم فيه، أو خلّي حدا بتثق فيه يساعدك على جهازك. الاتصال مشفّر من الطرفين."
+msgstr "See and control another computer, or let someone you trust help you on yours. The connection is end-to-end encrypted."
+
+#: ui/app.slint
+msgid "اتصل بجهاز ثاني"
+msgstr "Connect to another computer"
+
+#: ui/app.slint
+msgid "اكتب رقم الجهاز وكلمة السر اللي بتطلع عنده — أو الصق الرسالة اللي وصلتك كاملة."
+msgstr "Enter the device ID and password shown on it — or paste the whole message you received."
+
+#: ui/app.slint
+msgid "رقم الجهاز"
+msgstr "Device ID"
+
+#: ui/app.slint
+msgid "كلمة السر"
+msgstr "Password"
+
+#: ui/app.slint
+msgid "إلغاء"
+msgstr "Cancel"
+
+#: ui/app.slint
+msgid "اتصل"
+msgstr "Connect"
+
+#: ui/app.slint
+msgid "خلّي حدا يتحكم بجهازك"
+msgstr "Let someone control this PC"
+
+#: ui/app.slint
+msgid "أعطِ هالرقم وكلمة السر للشخص اللي بدك يساعدك. ما حدا بيقدر يدخل إلا لما توافق إنت."
+msgstr "Give this ID and password to the person helping you. Nobody gets in until you approve."
+
+#: ui/app.slint
+msgid "رقم جهازك"
+msgstr "Your device ID"
+
+#: ui/app.slint
+msgid "كلمة سر جديدة"
+msgstr "New password"
+
+#: ui/app.slint
+msgid "الملفات اللي وصلتك"
+msgstr "Received files"
+
+#: ui/app.slint
+msgid "انسخ معلومات الاتصال"
+msgstr "Copy connection info"
+
+#: ui/app.slint
+msgid "كيف بيشتغل؟"
+msgstr "How it works"
+
+#: ui/app.slint
+msgid "الشخص اللي بدو يساعدك بيفتح «رتّب» على جهازه وبيكتب رقم جهازك وكلمة السر."
+msgstr "The person helping you opens Rattib on their computer and enters your device ID and password."
+
+#: ui/app.slint
+msgid "بيطلعلك سؤال إذا بتسمح له — ما في شي بيصير قبل ما توافق."
+msgstr "You are asked whether to allow it — nothing happens until you approve."
+
+#: ui/app.slint
+msgid "بيشوف شاشتك وبيتحكم بالماوس والكيبورد. فوق بيضل في شريط بيقلك مين متصل، وفيك تقطع بأي لحظة."
+msgstr "They see your screen and control the mouse and keyboard. A bar at the top shows who is connected, and you can disconnect at any time."
+
+#: ui/app.slint
+msgid "عم نستنى أول صورة من الشاشة…"
+msgstr "Waiting for the first picture of the screen…"
+
+#: ui/app.slint
+msgid "اقطع الاتصال"
+msgstr "Disconnect"
+
+#: ui/app.slint
+msgid "اطلع من ملء الشاشة"
+msgstr "Exit full screen"
+
+#: ui/app.slint
+msgid "ملء الشاشة"
+msgstr "Full screen"
+
+#: ui/app.slint
+msgid "أرسل ملفات"
+msgstr "Send files"
+
+#: ui/app.slint
+msgid "الحافظة المشتركة"
+msgstr "Shared clipboard"
+
+#: ui/app.slint
+msgid "اقطع"
+msgstr "Disconnect"
+
+#: ui/app.slint
+msgid "أرسل ملف"
+msgstr "Send a file"
+
+#: ui/app.slint
+msgid "«{}» متصل بجهازك ويقدر يتحكم فيه"
+msgstr "“{}” is connected and can control this PC"
+
+#: ui/app.slint
+msgid "احذف نهائياً"
+msgstr "Delete permanently"
+
+#: ui/app.slint
+msgid "انقل لسلة المحذوفات"
+msgstr "Move to Recycle Bin"
+
+#: ui/app.slint
+msgid "إلغاء التحديد"
+msgstr "Clear selection"
+
+#: ui/app.slint
+msgid "دوّر على أي ملف، صورة أو مجلد…   (مثال: عرس  ·  ⁦*.pdf⁩  ·  فاتورة 2024)"
+msgstr "Search any file, photo or folder…   (e.g. wedding  ·  *.pdf  ·  invoice 2024)"
+
+#: ui/app.slint
+msgid "عم نحمّل الفهرس المحفوظ…"
+msgstr "Loading the saved index…"
+
+#: ui/app.slint
+msgid "رتّب — منظّف ومستكشف الديسك"
+msgstr "Rattib — disk cleaner & explorer"
+
+#: src/gui.rs
+msgid "هلق"
+msgstr "just now"
+
+#: src/gui.rs
+msgid "قبل {} دقيقة"
+msgstr "{} min ago"
+
+#: src/gui.rs
+msgid "قبل {} ساعة"
+msgstr "{} h ago"
+
+#: src/gui.rs
+msgid "قبل {} يوم"
+msgstr "{} d ago"
+
+#: src/gui.rs
+msgid "قبل {} شهر"
+msgstr "{} mo ago"
+
+#: src/gui.rs
+msgid "قبل {} سنة"
+msgstr "{} y ago"
+
+#: src/gui.rs
+msgid "الكل"
+msgstr "All"
+
+#: src/gui.rs
+msgid "مجلدات"
+msgstr "Folders"
+
+#: src/gui.rs
+msgid "صور"
+msgstr "Photos"
+
+#: src/gui.rs
+msgid "فيديو"
+msgstr "Video"
+
+#: src/gui.rs
+msgid "صوت"
+msgstr "Audio"
+
+#: src/gui.rs
+msgid "مستندات"
+msgstr "Documents"
+
+#: src/gui.rs
+msgid "مضغوط وصور أقراص"
+msgstr "Archives & disk images"
+
+#: src/gui.rs
+msgid "برامج تثبيت"
+msgstr "Installers"
+
+#: src/gui.rs
+msgid "غير ذلك"
+msgstr "Other"
+
+#: src/gui.rs
+msgid "لازم تفحص الديسك أول مرة — من الصفحة الرئيسية."
+msgstr "Scan your disk first — from the Home page."
+
+#: src/gui.rs
+msgid "الفهرس تغيّر بعد فحص جديد. حدّثنا الصفحة."
+msgstr "The index changed after a new scan. We refreshed the page."
+
+#: src/gui.rs
+msgid "في عملية شغالة هلق، استنى لحظة وجرّب كمان مرة."
+msgstr "Another operation is running. Wait a moment and try again."
+
+#: src/gui.rs
+msgid "الفحص شغال أصلاً."
+msgstr "A scan is already running."
+
+#: src/gui.rs
+msgid "انلغت العملية."
+msgstr "Cancelled."
+
+#: src/gui.rs
+msgid "حدّد شي أول."
+msgstr "Select something first."
+
+#: src/gui.rs
+msgid "المسار مش موجود: {}"
+msgstr "Path not found: {}"
+
+#: src/gui.rs
+msgid "جذر القرص — ممنوع حذفه"
+msgstr "Drive root — can’t be deleted"
+
+#: src/gui.rs
+msgid "ملفات نظام ويندوز — الحذف اليدوي بخرب الجهاز"
+msgstr "Windows system files — deleting them by hand breaks Windows"
+
+#: src/gui.rs
+msgid "ملفات برنامج مثبت — احذفه من «البرامج المثبتة»"
+msgstr "Files of an installed program — remove it from “Installed programs”"
+
+#: src/gui.rs
+msgid "ملف أو مجلد أساسي للنظام"
+msgstr "Essential system file or folder"
+
+#: src/gui.rs
+msgid "مجلد أساسي للمستخدم — احذف اللي جواته مش المجلد نفسه"
+msgstr "Main user folder — delete what’s inside, not the folder itself"
+
+#: src/gui.rs
+msgid "انحذف قسم منه بس (في ملفات مفتوحة أو محمية)"
+msgstr "Only partly deleted (some files are open or protected)"
+
+#: src/gui.rs
+msgid "ما انحذف (يمكن مفتوح ببرنامج أو بدو صلاحيات)"
+msgstr "Not deleted (maybe open in a program or needs permissions)"
+
+#: src/gui.rs
+msgid "{} ملف"
+msgstr "{} files"
+
+#: src/gui.rs
+msgid "على السحابة"
+msgstr "In the cloud"
+
+#: src/gui.rs
+msgid "محدد {} · {}"
+msgstr "{} selected · {}"
+
+#: src/gui.rs
+msgid "تراجع"
+msgstr "Cancel"
+
+#: src/gui.rs
+msgid "عم نفحص…"
+msgstr "Scanning…"
+
+#: src/gui.rs
+msgid "عم نحمّل الفهرس…"
+msgstr "Loading the index…"
+
+#: src/gui.rs
+msgid "{} ملف مفهرس"
+msgstr "{} files indexed"
+
+#: src/gui.rs
+msgid "آخر فحص: {}"
+msgstr "Last scan: {}"
+
+#: src/gui.rs
+msgid "ما في فهرس لسا"
+msgstr "No index yet"
+
+#: src/gui.rs
+msgid "افحص الديسك أول مرة."
+msgstr "Scan your disk to get started."
+
+#: src/gui.rs
+msgid "عم نفحص {}{}"
+msgstr "Scanning {}{}"
+
+#: src/gui.rs
+msgid "، "
+msgstr ", "
+
+#: src/gui.rs
+msgid "من {}"
+msgstr "of {}"
+
+#: src/gui.rs
+msgid "حجم"
+msgstr "Size"
+
+#: src/gui.rs
+msgid "قرص خارجي"
+msgstr "External drive"
+
+#: src/gui.rs
+msgid "قرص محلي"
+msgstr "Local disk"
+
+#: src/gui.rs
+msgid " · خارجي"
+msgstr " · external"
+
+#: src/gui.rs
+msgid " · شبكة"
+msgstr " · network"
+
+#: src/gui.rs
+msgid "فاضي {}"
+msgstr "{} free"
+
+#: src/gui.rs
+msgid "عم نقارن المحتوى كامل…"
+msgstr "Comparing full contents…"
+
+#: src/gui.rs
+msgid "عم نقارن بداية الملفات…"
+msgstr "Comparing file beginnings…"
+
+#: src/gui.rs
+msgid "{} من {}"
+msgstr "{} of {}"
+
+#: src/gui.rs
+msgid "خلص الفحص: {} ملف خلال {} ثانية ✓"
+msgstr "Scan finished: {} files in {} s ✓"
+
+#: src/gui.rs
+msgid "قرصك شبه معبّى — خلّينا نفضّيه"
+msgstr "Your disk is almost full — let’s free it up"
+
+#: src/gui.rs
+msgid "قرصك قرب يتعبّى"
+msgstr "Your disk is filling up"
+
+#: src/gui.rs
+msgid "قرصك بخير"
+msgstr "Your disk is in good shape"
+
+#: src/gui.rs
+msgid "الحجم الكلي {}"
+msgstr "Total size {}"
+
+#: src/gui.rs
+msgid "+{} من خطة التنظيف"
+msgstr "+{} from the plan"
+
+#: src/gui.rs
+msgid "حدّد شي من الخطة"
+msgstr "Select something from the plan"
+
+#: src/gui.rs
+msgid "{} ما قدرنا نشوفها (ملفات نظام وبرامج محمية)"
+msgstr "{} we couldn’t see (protected system and program files)"
+
+#: src/gui.rs
+msgid "{} عناصر بالخطة"
+msgstr "{} items in the plan"
+
+#: src/gui.rs
+msgid "نظّف {}"
+msgstr "Clean {}"
+
+#: src/gui.rs
+msgid "ما في شي محدد"
+msgstr "Nothing selected"
+
+#: src/gui.rs
+msgid "{} عنصر صغير"
+msgstr "{} small items"
+
+#: src/gui.rs
+msgid " من «{}»"
+msgstr " of “{}”"
+
+#: src/gui.rs
+msgid " · {} ملف"
+msgstr " · {} files"
+
+#: src/gui.rs
+msgid " · آمن للحذف"
+msgstr " · safe to delete"
+
+#: src/gui.rs
+msgid " · بدها مراجعة"
+msgstr " · needs review"
+
+#: src/gui.rs
+msgid "~ المجلد الشخصي"
+msgstr "~ Home folder"
+
+#: src/gui.rs
+msgid "هذا الكمبيوتر"
+msgstr "This PC"
+
+#: src/gui.rs
+msgid "باقي الملفات"
+msgstr "Other files"
+
+#: src/gui.rs
+msgid "# رتّب — سكربت تنظيف. راجعه قبل ما تشغّله في PowerShell."
+msgstr "# Rattib — cleanup script. Review it before running it in PowerShell."
+
+#: src/gui.rs
+msgid "powercfg /hibernate off   # بحتاج PowerShell كمسؤول"
+msgstr "powercfg /hibernate off   # needs PowerShell as administrator"
+
+#: src/gui.rs
+msgid "# … و {} ملف كمان (نظّفهم من البرنامج)"
+msgstr "# … and {} more files (clean them from the app)"
+
+#: src/gui.rs
+msgid "انتسخ السكربت ✓ الصقه بـ PowerShell وراجعه قبل التشغيل"
+msgstr "Script copied ✓ Paste it into PowerShell and review it before running"
+
+#: src/gui.rs
+msgid "حفظنا السكربت هون: {}"
+msgstr "Script saved to: {}"
+
+#: src/gui.rs
+msgid "تنظيف {} عناصر — {}"
+msgstr "Clean {} items — {}"
+
+#: src/gui.rs
+msgid "الحذف هون نهائي وبيرجّع المساحة فوراً. الملفات المفتوحة ببرامج ثانية بنتخطاها."
+msgstr "Deletion here is permanent and frees the space right away. Files open in other programs are skipped."
+
+#: src/gui.rs
+msgid "في {} عناصر من «راجع أول»: {}. تأكد إنك ما بدك إياهم."
+msgstr "{} items are from “Your call”: {}. Make sure you don’t need them."
+
+#: src/gui.rs
+msgid "نظّف"
+msgstr "Clean"
+
+#: src/gui.rs
+msgid "عم ننظّف… لا تسكّر البرنامج"
+msgstr "Cleaning… don’t close the app"
+
+#: src/gui.rs
+msgid "تمام! رجعلك {} ✓{}"
+msgstr "Done! You got back {} ✓{}"
+
+#: src/gui.rs
+msgid " (تخطّينا {} ملف مستخدم أو محمي)"
+msgstr " (skipped {} files in use or protected)"
+
+#: src/gui.rs
+msgid "ملف السبات (hiberfil.sys)"
+msgstr "Hibernation file (hiberfil.sys)"
+
+#: src/gui.rs
+msgid "حجمه قد حجم الرام تقريباً. إذا ما بتستخدم «السبات» فيك توقفه وترجعلك المساحة كلها."
+msgstr "Roughly the size of your RAM. If you don’t use hibernation, turn it off and get all of it back."
+
+#: src/gui.rs
+msgid "الذاكرة الافتراضية (pagefile.sys)"
+msgstr "Virtual memory (pagefile.sys)"
+
+#: src/gui.rs
+msgid "ويندوز بيستخدمه لما الرام تتعبى. لا تحذفه — ويندوز بيدير حجمه لحاله."
+msgstr "Windows uses it when RAM is full. Don’t delete it — Windows manages its size."
+
+#: src/gui.rs
+msgid "ملف نظام صغير. اتركه."
+msgstr "A small system file. Leave it."
+
+#: src/gui.rs
+msgid "نسخة ويندوز القديمة (Windows.old)"
+msgstr "Previous Windows (Windows.old)"
+
+#: src/gui.rs
+msgid "بتنعمل بعد كل ترقية كبيرة. إذا كل شي شغال تمام، احذفها من إعدادات التخزين ← الملفات المؤقتة."
+msgstr "Created after every major upgrade. If everything works, remove it from Storage settings → Temporary files."
+
+#: src/gui.rs
+msgid "سلة المحذوفات"
+msgstr "Recycle Bin"
+
+#: src/gui.rs
+msgid "كل شي فيها لسا حاجز مساحة. فرّغها من «تنظيف سريع»."
+msgstr "Everything in it still takes up space. Empty it from “Quick clean”."
+
+#: src/gui.rs
+msgid "نسخ احتياطية للنظام. فيك تقلّل المساحة المخصصة إلها من إعدادات «حماية النظام»."
+msgstr "System backups. You can reduce their space in “System Protection” settings."
+
+#: src/gui.rs
+msgid "مكوّنات ويندوز (WinSxS)"
+msgstr "Windows components (WinSxS)"
+
+#: src/gui.rs
+msgid "حجمها الحقيقي أقل من المعروض. لا تحذف منها شي بإيدك — استخدم زر تنظيف المكوّنات."
+msgstr "Its real size is smaller than shown. Never delete from it by hand — use the component cleanup button."
+
+#: src/gui.rs
+msgid "ملفات ضرورية لتحديث وإزالة البرامج. لا تحذفها بإيدك."
+msgstr "Needed to update and uninstall programs. Don’t delete them by hand."
+
+#: src/gui.rs
+msgid "تحديثات ويندوز"
+msgstr "Windows Update"
+
+#: src/gui.rs
+msgid "ملفات التحديثات المنزّلة. نظّفها من «تنظيف سريع» (بدها صلاحيات مسؤول)."
+msgstr "Downloaded update files. Clean them from “Quick clean” (needs admin)."
+
+#: src/gui.rs
+msgid "ملفات مؤقتة للنظام. نظّفها من «تنظيف سريع»."
+msgstr "System temporary files. Clean them from “Quick clean”."
+
+#: src/gui.rs
+msgid "التنزيلات"
+msgstr "Downloads"
+
+#: src/gui.rs
+msgid "عادةً مليانة ملفات تثبيت وملفات نزّلتها ونسيتها. أول مكان يستاهل ترتّبه."
+msgstr "Usually full of installers and files you downloaded and forgot. The first place worth tidying."
+
+#: src/gui.rs
+msgid "سطح المكتب"
+msgstr "Desktop"
+
+#: src/gui.rs
+msgid "المستندات"
+msgstr "Documents"
+
+#: src/gui.rs
+msgid "الصور"
+msgstr "Pictures"
+
+#: src/gui.rs
+msgid "الفيديوهات"
+msgstr "Videos"
+
+#: src/gui.rs
+msgid "الموسيقى"
+msgstr "Music"
+
+#: src/gui.rs
+msgid "الملفات اللي على السحابة بس ما بتاخد مساحة."
+msgstr "Cloud-only files don’t take up space."
+
+#: src/gui.rs
+msgid "بيانات البرامج (AppData\\Local)"
+msgstr "Program data (AppData\\Local)"
+
+#: src/gui.rs
+msgid "هون البرامج بتخزن الكاش والإعدادات. انتبه: حذف مجلد برنامج بيمسح إعداداته."
+msgstr "Programs keep caches and settings here. Careful: deleting a program’s folder erases its settings."
+
+#: src/gui.rs
+msgid "بيانات البرامج (AppData\\Roaming)"
+msgstr "Program data (AppData\\Roaming)"
+
+#: src/gui.rs
+msgid "إعدادات وبيانات البرامج. افتحها وشوف مين الأكبر."
+msgstr "Program settings and data. Open it to see which is largest."
+
+#: src/gui.rs
+msgid "بيانات تطبيقات المتجر"
+msgstr "Store app data"
+
+#: src/gui.rs
+msgid "غالباً واتساب أو تيمز أو ألعاب. نظّف الوسائط من داخل التطبيق نفسه أحسن."
+msgstr "Usually WhatsApp, Teams or games. Better to clear media from inside the app itself."
+
+#: src/gui.rs
+msgid "الملفات المؤقتة (Temp)"
+msgstr "Temporary files (Temp)"
+
+#: src/gui.rs
+msgid "آمنة للحذف. نظّفها من «تنظيف سريع»."
+msgstr "Safe to delete. Clean them from “Quick clean”."
+
+#: src/gui.rs
+msgid "بدون امتداد"
+msgstr "No extension"
+
+#: src/gui.rs
+msgid "اعرض جوّاته"
+msgstr "Show contents"
+
+#: src/gui.rs
+msgid "أوقف السبات"
+msgstr "Turn off hibernation"
+
+#: src/gui.rs
+msgid "إعدادات حماية النظام"
+msgstr "System Protection settings"
+
+#: src/gui.rs
+msgid "نظّف المكوّنات (DISM)"
+msgstr "Clean components (DISM)"
+
+#: src/gui.rs
+msgid "{} نتيجة · {}{}"
+msgstr "{} results · {}{}"
+
+#: src/gui.rs
+msgid " · بنعرض أول {}"
+msgstr " · showing the first {}"
+
+#: src/gui.rs
+msgid "بنعرض الأكبر بس: {} من {} مجلد و {} من {} ملف"
+msgstr "Showing the largest only: {} of {} folders and {} of {} files"
+
+#: src/gui.rs
+msgid "بنعرض أكبر {} ملف"
+msgstr "Showing the {} largest files"
+
+#: src/gui.rs
+msgid "اضغط «دوّر على المكرر». بياخد شوي وقت حسب عدد الملفات."
+msgstr "Click “Find duplicates”. It takes a while depending on how many files you have."
+
+#: src/gui.rs
+msgid "ما في ملفات مكررة بهالحجم 👌"
+msgstr "No duplicates of that size 👌"
+
+#: src/gui.rs
+msgid "{} نسخ بحجم {}"
+msgstr "{} copies of {}"
+
+#: src/gui.rs
+msgid "بتوفّر {}"
+msgstr "saves {}"
+
+#: src/gui.rs
+msgid "الملفات اللي حذفتها لسا هون وحاجزة مساحة. بعد التفريغ ما فيك ترجّعها."
+msgstr "Files you deleted are still here taking up space. Once emptied, they can’t be restored."
+
+#: src/gui.rs
+msgid "الملفات المؤقتة للبرامج"
+msgstr "Program temporary files"
+
+#: src/gui.rs
+msgid "ملفات بتعملها البرامج وبتنساها. آمنة للحذف، والملفات المستخدمة هلق بنتخطاها."
+msgstr "Files programs create and forget. Safe to delete; files in use are skipped."
+
+#: src/gui.rs
+msgid "ملفات ويندوز المؤقتة"
+msgstr "Windows temporary files"
+
+#: src/gui.rs
+msgid "ملفات مؤقتة للنظام نفسه."
+msgstr "Temporary files of Windows itself."
+
+#: src/gui.rs
+msgid "كاش المتصفحات"
+msgstr "Browser caches"
+
+#: src/gui.rs
+msgid "Chrome وEdge وBrave وFirefox وOpera. ما بيمسح كلمات السر ولا السجل ولا تسجيل الدخول."
+msgstr "Chrome, Edge, Brave, Firefox and Opera. Doesn’t touch passwords, history or logins."
+
+#: src/gui.rs
+msgid "ملفات تحديثات ويندوز المنزّلة"
+msgstr "Downloaded Windows Update files"
+
+#: src/gui.rs
+msgid "تحديثات تنزّلت وتثبّتت. ويندوز بينزّلها من جديد إذا احتاجها."
+msgstr "Updates that were downloaded and installed. Windows downloads them again if needed."
+
+#: src/gui.rs
+msgid "تقارير الأعطال"
+msgstr "Crash reports"
+
+#: src/gui.rs
+msgid "ملفات بتنعمل لما برنامج أو النظام يعلّق. ما إلها فايدة للمستخدم العادي."
+msgstr "Created when a program or Windows crashes. Not useful to most people."
+
+#: src/gui.rs
+msgid "كاش التطبيقات"
+msgstr "App caches"
+
+#: src/gui.rs
+msgid "Spotify وDiscord وTeams وSlack وVS Code وكاش كرت الشاشة. بيرجع ينبني لحاله."
+msgstr "Spotify, Discord, Teams, Slack, VS Code and the graphics shader cache. They rebuild themselves."
+
+#: src/gui.rs
+msgid "كاش أدوات البرمجة"
+msgstr "Developer tool caches"
+
+#: src/gui.rs
+msgid "npm وpip وyarn وNuGet وGradle وCargo. بينزل من جديد وقت الحاجة."
+msgstr "npm, pip, yarn, NuGet, Gradle and Cargo. Downloaded again when needed."
+
+#: src/gui.rs
+msgid "فاضي"
+msgstr "Empty"
+
+#: src/gui.rs
+msgid "المحدد: {}"
+msgstr "Selected: {}"
+
+#: src/gui.rs
+msgid "غير معروف"
+msgstr "Unknown"
+
+#: src/gui.rs
+msgid "و {} غيرهم…"
+msgstr "and {} more…"
+
+#: src/gui.rs
+msgid "{} — {} عنصر ({})"
+msgstr "{} — {} items ({})"
+
+#: src/gui.rs
+msgid "حذف نهائي"
+msgstr "Delete permanently"
+
+#: src/gui.rs
+msgid "نقل لسلة المحذوفات"
+msgstr "Move to Recycle Bin"
+
+#: src/gui.rs
+msgid "الحذف النهائي بيحرر المساحة فوراً، بس ما فيك ترجّع الملفات بعدين."
+msgstr "Permanent deletion frees the space right away, but the files can’t be restored afterwards."
+
+#: src/gui.rs
+msgid "الملفات بتضل بسلة المحذوفات وفيك ترجّعها. المساحة ما بترجع إلا لما تفرّغ السلة (من «تنظيف سريع»)."
+msgstr "Files stay in the Recycle Bin and can be restored. The space only comes back when you empty it (from “Quick clean”)."
+
+#: src/gui.rs
+msgid "بعض العناصر داخل AppData — هاي بيانات برامج. حذفها ممكن يمسح إعدادات أو ملفات البرنامج."
+msgstr "Some items are inside AppData — that’s program data. Deleting it may erase a program’s settings or files."
+
+#: src/gui.rs
+msgid "انقل للسلة"
+msgstr "Move to bin"
+
+#: src/gui.rs
+msgid "عم نحذف {} عنصر…"
+msgstr "Deleting {} items…"
+
+#: src/gui.rs
+msgid "انحذف {} عنصر ورجعلك {}"
+msgstr "Deleted {} items and freed {}"
+
+#: src/gui.rs
+msgid "انتقل {} عنصر لسلة المحذوفات ({}). فرّغ السلة لترجع المساحة."
+msgstr "Moved {} items to the Recycle Bin ({}). Empty the bin to get the space back."
+
+#: src/gui.rs
+msgid "هدول ما انحذفوا:"
+msgstr "These weren’t deleted:"
+
+#: src/gui.rs
+msgid "هاي العملية بدها صلاحيات المسؤول"
+msgstr "This needs administrator rights"
+
+#: src/gui.rs
+msgid "بنعيد تشغيل البرنامج كمسؤول (ويندوز رح يسألك موافقة)، وبعدها جرّب كمان مرة."
+msgstr "We’ll restart Rattib as administrator (Windows will ask you to confirm). Then try again."
+
+#: src/gui.rs
+msgid "إيقاف وضع السبات؟"
+msgstr "Turn off hibernation?"
+
+#: src/gui.rs
+msgid "بينحذف ملف hiberfil.sys وبترجع مساحته. بيختفي خيار «السبات» وبيتوقف «التشغيل السريع» — الجهاز بيشتغل عادي. فيك ترجّعه بأي وقت بالأمر powercfg /h on."
+msgstr "hiberfil.sys is deleted and its space comes back. The “Hibernate” option and “Fast startup” go away — your PC works normally. Turn it back on any time with powercfg /h on."
+
+#: src/gui.rs
+msgid "أوقفه"
+msgstr "Turn it off"
+
+#: src/gui.rs
+msgid "عم نعيد التشغيل كمسؤول…"
+msgstr "Restarting as administrator…"
+
+#: src/gui.rs
+msgid "رح تنفتح نافذة البرنامج من جديد بعد ثواني."
+msgstr "The app window will reopen in a few seconds."
+
+#: src/gui.rs
+msgid "تم إيقاف السبات ✓ أعد الفحص لتشوف المساحة الجديدة"
+msgstr "Hibernation is off ✓ Rescan to see the new free space"
+
+#: src/gui.rs
+msgid "فتحنا نافذة DISM — خليها لحد ما تخلص (عدة دقائق)"
+msgstr "DISM is running in its own window — let it finish (a few minutes)"
+
+#: src/gui.rs
+msgid "تمام! صار في اختصار لـ«رتّب» على سطح المكتب وبقائمة ابدأ ✓"
+msgstr "Done! Rattib now has a shortcut on the desktop and in the Start menu ✓"
+
+#: src/gui.rs
+msgid "اختار قرص واحد على الأقل"
+msgstr "Choose at least one drive"
+
+#: src/gui.rs
+msgid "حدّد شي أول"
+msgstr "Select something first"
+
+#: src/gui.rs
+msgid "تنظيف {} أقسام — {}"
+msgstr "Clean {} categories — {}"
+
+#: src/gui.rs
+msgid "الملفات المؤقتة والكاش بينحذفوا نهائياً. اللي مستخدم هلق بنتخطاه."
+msgstr "Temporary files and caches are deleted permanently. Anything in use is skipped."
+
+#: src/gui.rs
+msgid "فتحنا برنامج إزالة «{}». كمّل من نافذته."
+msgstr "Opened the uninstaller for “{}”. Continue in its window."
+
+#: src/gui.rs
+msgid "ما قدرنا نفتح النافذة: {}"
+msgstr "Couldn’t open the window: {}"
+
+#: src/gui.rs
+msgid "تمام! رجعلك 13.4 GB ✓"
+msgstr "Done! You got back 13.4 GB ✓"
+
+#: src/gui.rs
+msgid "مستندات ووسائط"
+msgstr "Documents & media"
+
+#: src/gui.rs
+msgid "مشاريع برمجة"
+msgstr "Code projects"
+
+#: src/gui.rs
+msgid "أدوات برمجة"
+msgstr "Dev tools"
+
+#: src/gui.rs
+msgid "ذكاء اصطناعي"
+msgstr "AI"
+
+#: src/gui.rs
+msgid "كاش ومؤقت"
+msgstr "Cache & temp"
+
+#: src/gui.rs
+msgid "ألعاب"
+msgstr "Games"
+
+#: src/gui.rs
+msgid "تثبيت ومضغوط"
+msgstr "Installers & archives"
+
+#: src/gui_perf.rs
+msgid "عم نعيد قراءة مواصفات الجهاز…"
+msgstr "Re-reading device specs…"
+
+#: src/gui_perf.rs
+msgid "مواصفات الجهاز — من برنامج «رتّب»\n"
+msgstr "Device specs — from Rattib\n"
+
+#: src/gui_perf.rs
+msgid "صحة الديسك: {}% ({})"
+msgstr "Disk health: {}% ({})"
+
+#: src/gui_perf.rs
+msgid "نسخنا كل المواصفات ✓ الصقها وين ما بدك (Ctrl+V)"
+msgstr "All specs copied ✓ Paste them anywhere (Ctrl+V)"
+
+#: src/gui_perf.rs
+msgid "الديسك {}"
+msgstr "Disk {}"
+
+#: src/gui_perf.rs
+msgid "ويندوز بيطلب صلاحيات المسؤول لقراءة صحة بعض الأقراص."
+msgstr "Windows needs administrator rights to read the health of some drives."
+
+#: src/gui_perf.rs
+msgid "هالديسك ما بيعطي معلومات عن صحته (بعض أقراص USB ووحدات RAID ما بتدعمها)."
+msgstr "This drive doesn’t report its health (some USB drives and RAID controllers don’t)."
+
+#: src/gui_perf.rs
+msgid "سليم {}"
+msgstr "Healthy {}"
+
+#: src/gui_perf.rs
+msgid "مستهلك أو فيه أعطال {}"
+msgstr "Worn or faulty {}"
+
+#: src/gui_perf.rs
+msgid "خطر — خذ نسخة احتياطية"
+msgstr "At risk — back up now"
+
+#: src/gui_perf.rs
+msgid "انتبه"
+msgstr "Caution"
+
+#: src/gui_perf.rs
+msgid "ممتاز"
+msgstr "Excellent"
+
+#: src/gui_perf.rs
+msgid "النسبة من قراءة الديسك نفسه (NVMe). الجزء «المستهلك» هو اللي انصرف من عمر الكتابة اللي بتضمنه الشركة، مش ملفات خربانة."
+msgstr "Reported by the drive itself (NVMe). The “worn” part is the share of the rated write endurance already used — not broken files."
+
+#: src/gui_perf.rs
+msgid "النسبة من قراءة SMART: كم بقي من عمر الديسك حسب الشركة المصنعة."
+msgstr "From SMART: the remaining life as rated by the manufacturer."
+
+#: src/gui_perf.rs
+msgid "النسبة تقدير من عدد القطاعات التالفة بقراءة SMART. 100% يعني ما في ولا قطاع تالف."
+msgstr "Estimated from the number of bad sectors in SMART. 100% means no bad sectors at all."
+
+#: src/gui_perf.rs
+msgid " في {} قطاع تالف — الأفضل تاخد نسخة احتياطية لملفاتك المهمة."
+msgstr " {} bad sectors — back up your important files."
+
+#: src/gui_perf.rs
+msgid "الحرارة"
+msgstr "Temperature"
+
+#: src/gui_perf.rs
+msgid "ساعات التشغيل"
+msgstr "Power-on hours"
+
+#: src/gui_perf.rs
+msgid "{} ساعة"
+msgstr "{} h"
+
+#: src/gui_perf.rs
+msgid "بيانات انكتبت عليه"
+msgstr "Data written"
+
+#: src/gui_perf.rs
+msgid "بيانات انقرأت منه"
+msgstr "Data read"
+
+#: src/gui_perf.rs
+msgid "المساحة الاحتياطية"
+msgstr "Available spare"
+
+#: src/gui_perf.rs
+msgid "قطاعات تالفة (مستبدلة)"
+msgstr "Bad sectors (reallocated)"
+
+#: src/gui_perf.rs
+msgid "قطاعات مشكوك فيها"
+msgstr "Pending sectors"
+
+#: src/gui_perf.rs
+msgid "أخطاء قراءة/كتابة"
+msgstr "Read/write errors"
+
+#: src/gui_perf.rs
+msgid "مرات انطفى فجأة"
+msgstr "Unsafe shutdowns"
+
+#: src/gui_perf.rs
+msgid "المعالج"
+msgstr "CPU"
+
+#: src/gui_perf.rs
+msgid "الذاكرة"
+msgstr "Memory"
+
+#: src/gui_perf.rs
+msgid "{}  ·  صحة {}"
+msgstr "{}  ·  health {}"
+
+#: src/gui_perf.rs
+msgid "الشبكة"
+msgstr "Network"
+
+#: src/gui_perf.rs
+msgid "كرت الشاشة {}"
+msgstr "GPU {}"
+
+#: src/gui_perf.rs
+msgid "كل قطعة بجهازك: المعالج، الذاكرة، كرت الشاشة، الأقراص وصحتها."
+msgstr "Every part of your PC: CPU, memory, graphics, drives and their health."
+
+#: src/gui_perf.rs
+msgid "قراءات مباشرة كل ثانية من عدّادات ويندوز نفسها — نفس مصدر «مدير المهام»."
+msgstr "Live readings every second from Windows’ own counters — the same source as Task Manager."
+
+#: src/gui_perf.rs
+msgid "نسبة استخدام المعالج"
+msgstr "% Utilization"
+
+#: src/gui_perf.rs
+msgid "الاستخدام"
+msgstr "Utilization"
+
+#: src/gui_perf.rs
+msgid "السرعة الحالية"
+msgstr "Speed"
+
+#: src/gui_perf.rs
+msgid "العمليات"
+msgstr "Processes"
+
+#: src/gui_perf.rs
+msgid "الخيوط"
+msgstr "Threads"
+
+#: src/gui_perf.rs
+msgid "المقابض"
+msgstr "Handles"
+
+#: src/gui_perf.rs
+msgid "مدة التشغيل"
+msgstr "Up time"
+
+#: src/gui_perf.rs
+msgid "السرعة الأساسية"
+msgstr "Base speed"
+
+#: src/gui_perf.rs
+msgid "المقابس"
+msgstr "Sockets"
+
+#: src/gui_perf.rs
+msgid "الأنوية"
+msgstr "Cores"
+
+#: src/gui_perf.rs
+msgid "المعالجات المنطقية"
+msgstr "Logical processors"
+
+#: src/gui_perf.rs
+msgid "المحاكاة الافتراضية"
+msgstr "Virtualization"
+
+#: src/gui_perf.rs
+msgid "مفعّلة"
+msgstr "Enabled"
+
+#: src/gui_perf.rs
+msgid "مش مفعّلة"
+msgstr "Disabled"
+
+#: src/gui_perf.rs
+msgid "ذاكرة L1"
+msgstr "L1 cache"
+
+#: src/gui_perf.rs
+msgid "ذاكرة L2"
+msgstr "L2 cache"
+
+#: src/gui_perf.rs
+msgid "ذاكرة L3"
+msgstr "L3 cache"
+
+#: src/gui_perf.rs
+msgid "استخدام الذاكرة"
+msgstr "Memory usage"
+
+#: src/gui_perf.rs
+msgid "فاضية"
+msgstr "Free"
+
+#: src/gui_perf.rs
+msgid "مخزّنة مؤقتاً"
+msgstr "Cached"
+
+#: src/gui_perf.rs
+msgid "قيد الاستخدام"
+msgstr "In use"
+
+#: src/gui_perf.rs
+msgid "المتاح"
+msgstr "Available"
+
+#: src/gui_perf.rs
+msgid "المحجوزة (Committed)"
+msgstr "Committed"
+
+#: src/gui_perf.rs
+msgid "السرعة"
+msgstr "Speed"
+
+#: src/gui_perf.rs
+msgid "الفتحات المستخدمة"
+msgstr "Slots used"
+
+#: src/gui_perf.rs
+msgid "النوع"
+msgstr "Type"
+
+#: src/gui_perf.rs
+msgid "محجوزة للأجهزة"
+msgstr "Hardware reserved"
+
+#: src/gui_perf.rs
+msgid "المثبتة"
+msgstr "Installed"
+
+#: src/gui_perf.rs
+msgid "نسبة وقت النشاط"
+msgstr "Active time"
+
+#: src/gui_perf.rs
+msgid "متوسط زمن الاستجابة"
+msgstr "Average response time"
+
+#: src/gui_perf.rs
+msgid "وقت النشاط"
+msgstr "Active time"
+
+#: src/gui_perf.rs
+msgid "سرعة الكتابة"
+msgstr "Write speed"
+
+#: src/gui_perf.rs
+msgid "سرعة القراءة"
+msgstr "Read speed"
+
+#: src/gui_perf.rs
+msgid "السعة"
+msgstr "Capacity"
+
+#: src/gui_perf.rs
+msgid "الأقسام"
+msgstr "Volumes"
+
+#: src/gui_perf.rs
+msgid "استقبال"
+msgstr "Receive"
+
+#: src/gui_perf.rs
+msgid "إرسال"
+msgstr "Send"
+
+#: src/gui_perf.rs
+msgid "المحوّل"
+msgstr "Adapter"
+
+#: src/gui_perf.rs
+msgid "سرعة الاتصال"
+msgstr "Link speed"
+
+#: src/gui_perf.rs
+msgid "نسبة استخدام كرت الشاشة"
+msgstr "% GPU utilization"
+
+#: src/gui_perf.rs
+msgid "الذاكرة المشتركة"
+msgstr "Shared GPU memory"
+
+#: src/gui_perf.rs
+msgid "ذاكرة الكرت المخصصة"
+msgstr "Dedicated GPU memory"
+
+#: src/gui_perf.rs
+msgid "الشاشة"
+msgstr "Display"
+
+#: src/gui_perf.rs
+msgid "الشركة"
+msgstr "Vendor"
+
+#: src/gui_perf.rs
+msgid "الذاكرة المخصصة (VRAM)"
+msgstr "Dedicated VRAM"
+
+#: src/gui_perf.rs
+msgid "بتستخدم ذاكرة الجهاز"
+msgstr "Uses system memory"
+
+#: src/gui_perf.rs
+msgid "ذاكرة مشتركة من الرام"
+msgstr "Shared from RAM"
+
+#: src/gui_perf.rs
+msgid "إصدار التعريف"
+msgstr "Driver version"
+
+#: src/gui_perf.rs
+msgid "تاريخ التعريف"
+msgstr "Driver date"
+
+#: src/gui_perf.rs
+msgid "النظام"
+msgstr "System"
+
+#: src/gui_perf.rs
+msgid "نظام التشغيل"
+msgstr "Operating system"
+
+#: src/gui_perf.rs
+msgid "الإصدار"
+msgstr "Version"
+
+#: src/gui_perf.rs
+msgid "رقم البناء"
+msgstr "Build"
+
+#: src/gui_perf.rs
+msgid "تاريخ التثبيت"
+msgstr "Installed on"
+
+#: src/gui_perf.rs
+msgid "اسم الجهاز"
+msgstr "Device name"
+
+#: src/gui_perf.rs
+msgid "المستخدم"
+msgstr "User"
+
+#: src/gui_perf.rs
+msgid "الجهاز واللوحة الأم"
+msgstr "Device & motherboard"
+
+#: src/gui_perf.rs
+msgid "الشركة المصنعة"
+msgstr "Manufacturer"
+
+#: src/gui_perf.rs
+msgid "الموديل"
+msgstr "Model"
+
+#: src/gui_perf.rs
+msgid "اللوحة الأم"
+msgstr "Motherboard"
+
+#: src/gui_perf.rs
+msgid "الاسم"
+msgstr "Name"
+
+#: src/gui_perf.rs
+msgid "الذاكرة (RAM)"
+msgstr "Memory (RAM)"
+
+#: src/gui_perf.rs
+msgid "المتاحة لويندوز"
+msgstr "Usable by Windows"
+
+#: src/gui_perf.rs
+msgid "شريحة {}"
+msgstr "Module {}"
+
+#: src/gui_perf.rs
+msgid "كرت الشاشة"
+msgstr "Graphics card"
+
+#: src/gui_perf.rs
+msgid "الدقة ومعدل التحديث"
+msgstr "Resolution & refresh rate"
+
+#: src/gui_remote.rs
+msgid "وصلك ملف «{}» ✓ لقيته بمجلد التنزيلات ← Rattib"
+msgstr "Received “{}” ✓ It’s in Downloads → Rattib"
+
+#: src/gui_remote.rs
+msgid "انبعت «{}» ✓"
+msgstr "Sent “{}” ✓"
+
+#: src/gui_remote.rs
+msgid "ما زبط نقل «{}»"
+msgstr "Couldn’t transfer “{}”"
+
+#: src/gui_remote.rs
+msgid "عم نجهّز الاتصال…"
+msgstr "Getting ready…"
+
+#: src/gui_remote.rs
+msgid "الاستقبال موقّف — ما حدا بيقدر يتصل بجهازك"
+msgstr "Incoming connections are off — nobody can connect to this PC"
+
+#: src/gui_remote.rs
+msgid "رتّب — رقم جهازي: {}\nكلمة السر: {}"
+msgstr "Rattib — my device ID: {}\nPassword: {}"
+
+#: src/gui_remote.rs
+msgid "انتسخت معلومات الاتصال ✓ ابعتها للي بدو يساعدك"
+msgstr "Connection info copied ✓ Send it to the person helping you"
+
+#: src/gui_remote.rs
+msgid "رقم الجهاز مش صحيح. انسخه كامل (52 حرف ورقم) أو الصق الرسالة اللي وصلتك."
+msgstr "That device ID isn’t valid. Copy all of it (52 letters and digits) or paste the message you received."
+
+#: src/gui_remote.rs
+msgid "هاد رقم جهازك نفسه 🙂"
+msgstr "That’s this computer’s own ID 🙂"
+
+#: src/gui_remote.rs
+msgid "ما قدرنا نوصل للجهاز. تأكد إنه «رتّب» مفتوح عليه على صفحة «التحكم عن بعد» وإنه متصل بالإنترنت."
+msgstr "Couldn’t reach that computer. Make sure Rattib is open on its “Remote control” page and it’s online."
+
+#: src/gui_remote.rs
+msgid "كلمة السر غلط."
+msgstr "Wrong password."
+
+#: src/gui_remote.rs
+msgid "صاحب الجهاز رفض الاتصال (أو ما رد خلال دقيقة)."
+msgstr "The other person declined (or didn’t answer within a minute)."
+
+#: src/gui_remote.rs
+msgid "في حدا ثاني متصل بهالجهاز هلق."
+msgstr "Someone else is connected to that computer right now."
+
+#: src/gui_remote.rs
+msgid "الجهاز موقّف الاستقبال مؤقتاً بسبب محاولات كثيرة بكلمة سر غلط. جرّب بعد 5 دقايق."
+msgstr "That computer paused incoming connections after too many wrong passwords. Try again in 5 minutes."
+
+#: src/gui_remote.rs
+msgid "نسخة «رتّب» على الجهاز الثاني مختلفة. حدّثوا الاثنين لآخر نسخة."
+msgstr "The other computer runs a different version of Rattib. Update both to the latest version."
+
+#: src/gui_remote.rs
+msgid "ما حدا وافق على الجهاز الثاني."
+msgstr "Nobody approved on the other computer."
+
+#: src/gui_remote.rs
+msgid "الجهاز الثاني سكّر الاتصال."
+msgstr "The other computer closed the connection."
+
+#: src/gui_remote.rs
+msgid "اكتب كلمة السر اللي على الجهاز الثاني."
+msgstr "Enter the password shown on the other computer."
+
+#: src/gui_remote.rs
+msgid "عم نتصل…"
+msgstr "Connecting…"
+
+#: src/gui_remote.rs
+msgid "جاهز — أعطِ الرقم وكلمة السر للي بدو يساعدك"
+msgstr "Ready — give the ID and password to the person helping you"
+
+#: src/gui_remote.rs
+msgid "ما قدرنا نوصل لسيرفر الاتصال. تأكد من الإنترنت — منضل نحاول."
+msgstr "Can’t reach the connection service. Check the internet — we keep trying."
+
+#: src/gui_remote.rs
+msgid "ما قدرنا نشغّل الاستقبال: {}"
+msgstr "Couldn’t start incoming connections: {}"
+
+#: src/gui_remote.rs
+msgid "جهاز ما بنعرف اسمه"
+msgstr "An unnamed computer"
+
+#: src/gui_remote.rs
+msgid "في حدا بدو يتحكم بجهازك"
+msgstr "Someone wants to control this PC"
+
+#: src/gui_remote.rs
+msgid "«{}» (الجهاز {}…) بدو يشوف شاشتك ويتحكم بالماوس والكيبورد."
+msgstr "“{}” (device {}…) wants to see your screen and control the mouse and keyboard."
+
+#: src/gui_remote.rs
+msgid "لا توافق إلا إذا بتعرف هالشخص وإنت اللي طلبت منه المساعدة. ما في بنك ولا شركة بتطلب منك تعمل هيك."
+msgstr "Only allow this if you know this person and you asked them for help. No bank or company will ever ask you to do this."
+
+#: src/gui_remote.rs
+msgid "اسمح"
+msgstr "Allow"
+
+#: src/gui_remote.rs
+msgid "ارفض"
+msgstr "Decline"
+
+#: src/gui_remote.rs
+msgid "انتهت مهلة طلب الاتصال"
+msgstr "The connection request expired"
+
+#: src/gui_remote.rs
+msgid "«{}» متصل بجهازك هلق"
+msgstr "“{}” is now connected to this PC"
+
+#: src/gui_remote.rs
+msgid "انتهت جلسة التحكم بجهازك"
+msgstr "The remote session on this PC ended"
+
+#: src/gui_remote.rs
+msgid "في محاولات اتصال بكلمة سر غلط — وقفنا الاستقبال 5 دقايق"
+msgstr "Several wrong-password attempts — incoming connections paused for 5 minutes"
+
+#: src/gui_remote.rs
+msgid "وصلنا ✓ استنى صاحب الجهاز يوافق على الاتصال…"
+msgstr "Reached it ✓ Waiting for the other person to approve…"
+
+#: src/gui_remote.rs
+msgid "الشاشة {}"
+msgstr "Screen {}"
+
+#: src/gui_remote.rs
+msgid "انقطع الاتصال بالجهاز الثاني."
+msgstr "The connection to the other computer was lost."
+
+#: src/platform.rs
+msgid "اختار المجلد اللي بدك تفحصه"
+msgstr "Choose the folder to scan"
+
+#: src/platform.rs
+msgid "اختار الملفات اللي بدك تبعتها"
+msgstr "Choose the files to send"
+
+#: src/platform.rs
+msgid "ما قدرنا نعمل المجلد {}: {}"
+msgstr "Couldn’t create the folder {}: {}"
+
+#: src/platform.rs
+msgid "ما قدرنا ننسخ البرنامج: {}"
+msgstr "Couldn’t copy the app: {}"
+
+#: src/platform.rs
+msgid "رتّب - منظّف ومستكشف الديسك"
+msgstr "Rattib - disk cleaner & explorer"
+
+#: src/platform.rs
+msgid "ما قدرنا نعمل الاختصار: {}"
+msgstr "Couldn’t create the shortcut: {}"
+
+#: src/recs.rs
+msgid "الملفات المؤقتة"
+msgstr "Temporary files"
+
+#: src/recs.rs
+msgid "Chrome، Edge، Brave، Firefox، Opera"
+msgstr "Chrome, Edge, Brave, Firefox, Opera"
+
+#: src/recs.rs
+msgid "تحديثات ويندوز المنزّلة"
+msgstr "Downloaded Windows updates"
+
+#: src/recs.rs
+msgid "CrashDumps، WER، Minidump"
+msgstr "CrashDumps, WER, Minidump"
+
+#: src/recs.rs
+msgid "Spotify، Discord، Teams، Slack، كرت الشاشة"
+msgstr "Spotify, Discord, Teams, Slack, GPU cache"
+
+#: src/recs.rs
+msgid "كاش npm"
+msgstr "npm cache"
+
+#: src/recs.rs
+msgid "كاش Yarn و pnpm"
+msgstr "Yarn & pnpm cache"
+
+#: src/recs.rs
+msgid "كاش pip و uv"
+msgstr "pip & uv cache"
+
+#: src/recs.rs
+msgid "كاش Gradle"
+msgstr "Gradle cache"
+
+#: src/recs.rs
+msgid "كاش NuGet"
+msgstr "NuGet cache"
+
+#: src/recs.rs
+msgid "كاش Cargo"
+msgstr "Cargo cache"
+
+#: src/recs.rs
+msgid "مخرجات البناء بمشاريعك"
+msgstr "Build output in your projects"
+
+#: src/recs.rs
+msgid "{} مجلد: ‎.next، .turbo، target، __pycache__…"
+msgstr "{} folders: .next, .turbo, target, __pycache__…"
+
+#: src/recs.rs
+msgid "{} عنصر حاذفهم ولسا حاجزين مساحة"
+msgstr "{} deleted items still taking up space"
+
+#: src/recs.rs
+msgid "ملفات تثبيت ومضغوطات بالتنزيلات"
+msgstr "Installers & archives in Downloads"
+
+#: src/recs.rs
+msgid "~\\Downloads · أقدم من شهر"
+msgstr "~\\Downloads · older than a month"
+
+#: src/recs.rs
+msgid "ملفات كبيرة منسية"
+msgstr "Big forgotten files"
+
+#: src/recs.rs
+msgid "أكبر من 200 MB وما انعدّلت من سنتين"
+msgstr "Over 200 MB and unchanged for 2 years"
+
+#: src/recs.rs
+msgid "node_modules بمشاريع نايمة"
+msgstr "node_modules in dormant projects"
+
+#: src/recs.rs
+msgid "مشاريع ما انلمست من 3 شهور — بترجع بـ npm install"
+msgstr "Projects untouched for 3 months — npm install brings them back"
+
+#: src/recs.rs
+msgid "Android SDK والمحاكيات"
+msgstr "Android SDK & emulators"
+
+#: src/recs.rs
+msgid "نماذج الذكاء الاصطناعي"
+msgstr "AI models"
+
+#: src/recs.rs
+msgid "Ollama، LM Studio، Hugging Face"
+msgstr "Ollama, LM Studio, Hugging Face"
+
+#: src/recs.rs
+msgid "وسائط واتساب"
+msgstr "WhatsApp media"
+
+#: src/recs.rs
+msgid "صور وفيديوهات وملفات المحادثات"
+msgstr "Photos, videos and files from chats"
+
+#: src/recs.rs
+msgid "تنزيلات تيليجرام"
+msgstr "Telegram downloads"
+
+#: src/recs.rs
+msgid "نسخ مكررة"
+msgstr "Duplicate copies"
+
+#: src/recs.rs
+msgid "{} نسخة زايدة (بنخلّي الأقدم من كل ملف)"
+msgstr "{} extra copies (we keep the oldest of each)"
+
+#: src/recs.rs
+msgid "بيتوقف وضع السبات والتشغيل السريع"
+msgstr "Turns off hibernation and Fast startup"
+
+#: src/recs.rs
+msgid "نسخة ويندوز القديمة"
+msgstr "Previous Windows installation"
+
+#: src/recs.rs
+msgid "Windows.old — بتنحذف من إعدادات التخزين"
+msgstr "Windows.old — removed from Storage settings"
+
+#: phase3
+msgid "إعدادات الوصول"
+msgstr "Access settings"
+
+#: phase3
+msgid "شاشة المسؤول وشاشة القفل"
+msgstr "Admin prompt & lock screen"
+
+#: phase3
+msgid "ركّب خدمة «رتّب» عشان تشوف شاشة صلاحيات المسؤول (UAC) وشاشة القفل وتتحكم فيهن، ويضل جهازك متاح حتى بعد إعادة التشغيل وقبل ما حدا يفتح «رتّب»."
+msgstr "Install the Rattib service to see and use the admin prompt (UAC) and the lock screen, and to keep this computer reachable after a restart, before anyone opens Rattib."
+
+#: phase3
+msgid "الخدمة شغّالة ✓ هي اللي بتشارك جهازك هلق"
+msgstr "The service is running ✓ it shares this computer now"
+
+#: phase3
+msgid "الخدمة متركّبة بس موقّفة"
+msgstr "The service is installed but stopped"
+
+#: phase3
+msgid "الخدمة مش متركّبة"
+msgstr "The service isn’t installed"
+
+#: phase3
+msgid "هاي الميزة على ويندوز بس"
+msgstr "Only available on Windows"
+
+#: phase3
+msgid "ركّب الخدمة (بدها صلاحية المسؤول)"
+msgstr "Install the service (needs admin)"
+
+#: phase3
+msgid "شيل الخدمة"
+msgstr "Remove the service"
+
+#: phase3
+msgid "شغّلها من جديد"
+msgstr "Start it again"
+
+#: phase3
+msgid "الدخول بدون موافقة"
+msgstr "Unattended access"
+
+#: phase3
+msgid "كلمة سر ثابتة إلك إنت، عشان تدخل على جهازك من أي مكان بدون ما حدا يكون قاعد عليه. لا تعطيها لحدا."
+msgstr "A permanent password just for you, to get into this computer from anywhere with nobody sitting at it. Don’t give it to anyone."
+
+#: phase3
+msgid "ألغيها"
+msgstr "Turn off"
+
+#: phase3
+msgid "مفعّلة ✓"
+msgstr "On ✓"
+
+#: phase3
+msgid "كلمة سر ثابتة جديدة (8 حروف أو أكثر)"
+msgstr "New permanent password (8+ characters)"
+
+#: phase3
+msgid "كلمة السر الثابتة (8 حروف أو أكثر)"
+msgstr "Permanent password (8+ characters)"
+
+#: phase3
+msgid "غيّرها"
+msgstr "Change"
+
+#: phase3
+msgid "فعّل"
+msgstr "Turn on"
+
+#: phase3
+msgid "اكتبها مرة ثانية"
+msgstr "Type it again"
+
+#: phase3
+msgid "شغّل «رتّب» مع ويندوز (مخفي جنب الساعة)"
+msgstr "Start Rattib with Windows (hidden next to the clock)"
+
+#: phase3
+msgid "سيرفرك الخاص"
+msgstr "Your own server"
+
+#: phase3
+msgid "مع سيرفرك بيصير رقم كل جهاز 9 أرقام بس، والاتصال بيمرق من عندك بدل السيرفرات العامة. شغّل rattib-server على أي سيرفر والصق الرمز اللي بيطلعلك."
+msgstr "With your own server every computer gets a 9-digit number, and connections go through your server instead of the public ones. Run rattib-server on any server and paste the code it prints."
+
+#: phase3
+msgid "جهازك بيستخدم سيرفرك ✓"
+msgstr "This computer uses your server ✓"
+
+#: phase3
+msgid "rattib://… الصق رمز السيرفر هون"
+msgstr "rattib://… paste the server code here"
+
+#: phase3
+msgid "رجوع للسيرفرات العامة"
+msgstr "Back to the public servers"
+
+#: phase3
+msgid "احفظ"
+msgstr "Save"
+
+#: phase3
+msgid "مثلاً: 482 913 557 أو abcd efgh ijkl …"
+msgstr "e.g. 482 913 557 or abcd efgh ijkl …"
+
+#: phase3
+msgid "6 أرقام، أو كلمة السر الثابتة"
+msgstr "6 digits, or the permanent password"
+
+#: phase3
+msgid "الاتصال بيكون مباشر بين الجهازين لما يقدروا، وإذا ما زبط بيمرق عبر سيرفر وسيط ما بيقدر يقرأ شي لأنه مشفّر. النصوص اللي بتنسخها بتنتقل للطرف الثاني، والملفات اللي بتوصلك بتنحفظ بمجلد التنزيلات ← Rattib. لشاشة موافقة المسؤول (UAC) وشاشة القفل ركّب خدمة رتّب من الإعدادات فوق."
+msgstr "The two computers connect directly when they can; otherwise traffic goes through a relay that can’t read anything because it’s encrypted. Text you copy reaches the other side, and files you receive are saved in Downloads → Rattib. For the admin prompt (UAC) and the lock screen, install the Rattib service in the settings above."
+
+#: phase3
+msgid "رتّب لسا شغّال"
+msgstr "Rattib is still running"
+
+#: phase3
+msgid "جهازك جاهز للاتصال. افتح «رتّب» من الأيقونة جنب الساعة، أو اطلع منه من هناك."
+msgstr "This computer is ready for connections. Open Rattib from the icon next to the clock, or quit it from there."
+
+#: phase3
+msgid "رتّب — التحكم عن بعد جاهز"
+msgstr "Rattib — remote control ready"
+
+#: phase3
+msgid "افتح رتّب"
+msgstr "Open Rattib"
+
+#: phase3
+msgid "اطلع من رتّب"
+msgstr "Quit Rattib"
+
+#: phase3
+msgid "تمام ✓ بتقدر تدخل على هالجهاز من أي مكان بالرقم وهالكلمة، بدون ما حدا يوافق. «رتّب» رح يضل شغّال جنب الساعة لما تسكّر النافذة."
+msgstr "Done ✓ you can get into this computer from anywhere with its number and this password, without anyone approving. Rattib keeps running next to the clock when you close the window."
+
+#: phase3
+msgid "هاد مش رمز سيرفر. انسخ السطر اللي بيبلش بـ rattib:// من شاشة السيرفر."
+msgstr "That isn’t a server code. Copy the line starting with rattib:// from the server’s screen."
+
+#: phase3
+msgid "انحفظ ✓ صار جهازك يستخدم سيرفرك ورقمه قصير. لازم تضيف نفس الرمز على الأجهزة الثانية."
+msgstr "Saved ✓ this computer now uses your server and has a short number. Add the same code on the other computers too."
+
+#: phase3
+msgid "رجعنا للسيرفرات العامة. رقم جهازك رجع الرقم الطويل."
+msgstr "Back to the public servers. This computer’s number is the long ID again."
+
+#: phase3
+msgid "كلمة السر الثابتة لازم تكون 8 حروف أو أكثر."
+msgstr "The permanent password needs 8 characters or more."
+
+#: phase3
+msgid "اختار كلمة سر فيها حروف كمان، مش أرقام بس."
+msgstr "Pick a password with letters too, not only digits."
+
+#: phase3
+msgid "الكلمتين مش متطابقتين."
+msgstr "The two passwords don’t match."
+
+#: phase3
+msgid "انلغت كلمة السر الثابتة. صار لازم حدا يوافق على كل اتصال."
+msgstr "Permanent password removed. Every connection needs someone to approve it again."
+
+#: phase3
+msgid "«رتّب» رح يشتغل لحاله لما يشتغل ويندوز، مخفي جنب الساعة."
+msgstr "Rattib will start with Windows, hidden next to the clock."
+
+#: phase3
+msgid "«رتّب» ما عاد يشتغل لحاله مع ويندوز."
+msgstr "Rattib won’t start with Windows any more."
+
+#: phase3
+msgid "ما زبط: {}"
+msgstr "That didn’t work: {}"
+
+#: phase3
+msgid "استنى… ويندوز رح يطلب صلاحية المسؤول."
+msgstr "One moment… Windows will ask for admin permission."
+
+#: phase3
+msgid "تركّبت الخدمة ✓ هلق بتقدر تشوف شاشة صلاحيات المسؤول وشاشة القفل وتتحكم فيهن، وجهازك بيضل متاح حتى قبل ما حدا يفتح «رتّب»."
+msgstr "Service installed ✓ you can now see and use the admin prompt and the lock screen, and this computer stays reachable even before anyone opens Rattib."
+
+#: phase3
+msgid "انشالت الخدمة. «رتّب» رجع يشارك جهازك من النافذة بس."
+msgstr "Service removed. Rattib shares this computer from its window only again."
+
+#: phase3
+msgid "ما زبط. جرّب مرة ثانية."
+msgstr "That didn’t work. Try again."
+
+#: phase3
+msgid "ما وافقت على صلاحية المسؤول، فما تغيّر شي."
+msgstr "Admin permission wasn’t given, so nothing changed."
+
+#: phase3
+msgid "رتّب — رقم جهازي: {}\nكلمة السر: {}\nالسيرفر: {}"
+msgstr "Rattib — my computer’s number: {}\nPassword: {}\nServer: {}"
+
+#: phase3
+msgid "هاد رقم قصير من سيرفر خاص. الصق الرسالة اللي وصلتك كاملة (فيها رمز السيرفر)، أو ضيف السيرفر من الإعدادات تحت."
+msgstr "That’s a short number from a private server. Paste the whole message you got (it has the server code), or add the server in the settings below."
+
+#: phase3
+msgid "السيرفر ما بيعرف هالرقم. تأكد منه."
+msgstr "The server doesn’t know this number. Check it."
+
+#: phase3
+msgid "الجهاز مش متصل هلق. لازم يكون «رتّب» شغّال عليه وعنده إنترنت."
+msgstr "That computer isn’t online right now. Rattib must be running on it with internet."
+
+#: phase3
+msgid "ما قدرنا نوصل للسيرفر الخاص. تأكد إنه شغّال وإنه رمز السيرفر صحيح."
+msgstr "Couldn’t reach the private server. Make sure it’s running and the server code is right."
+
+#: phase3
+msgid "السيرفر الخاص رفض الاتصال. يمكن رمز السيرفر قديم، انسخه من جديد."
+msgstr "The private server refused the connection. The server code may be old; copy it again."
+
+#: phase3
+msgid "ما قدرنا نوصل لسيرفرك الخاص. تأكد إنه شغّال وإنه الإنترنت شغّال — منضل نحاول."
+msgstr "Couldn’t reach your server. Make sure it and the internet are up — we keep trying."
+
+#: phase3
+msgid "السيرفر الخاص رفض جهازك. يمكن رمز السيرفر قديم، انسخه من جديد."
+msgstr "Your server refused this computer. The server code may be old; copy it again."
+
+#: phase3
+msgid "«{}» دخل على جهازك بكلمة السر الثابتة"
+msgstr "“{}” came in with the permanent password"
+
+#: phase3
+msgid "«{}» (الجهاز {}…) بدو يشوف شاشتك ويتحكم بالماوس والكيبورد.\n\nلا توافق إلا إذا بتعرف هالشخص وإنت اللي طلبت منه المساعدة.\n\nبتسمح؟"
+msgstr "“{}” (computer {}…) wants to see your screen and control the mouse and keyboard.\n\nOnly allow it if you know this person and asked them for help.\n\nAllow?"
+
+#: phase3
+msgid "ما قدرنا نركّب خدمة رتّب: {}"
+msgstr "Couldn’t install the Rattib service: {}"
+
+#: phase3
+msgid "لازم صلاحية المسؤول"
+msgstr "Admin permission is needed"
+
+#: v3.6
+msgid "أو اكتب مسار مجلد معيّن، مثلاً /home"
+msgstr "or type a folder path, e.g. /home"
+
+#: v3.6
+msgid "افتح بـ Finder"
+msgstr "Show in Finder"
+
+#: v3.6
+msgid "افتح بمدير الملفات"
+msgstr "Open in the file manager"
+
+#: v3.6
+msgid "شغّل «رتّب» لحاله لما يشتغل الجهاز"
+msgstr "Start Rattib when the computer starts"
+
+#: v3.6
+msgid "«رتّب» بيضل شغّال (مصغّر) لما تسكّر النافذة، عشان جهازك يضل متاح."
+msgstr "Rattib keeps running (minimized) when you close the window, so this computer stays reachable."
+
+#: v3.6
+msgid "حزم البرامج المنزّلة"
+msgstr "Downloaded packages"
+
+#: v3.6
+msgid "ملفات التثبيت اللي نزّلها مدير الحزم (apt أو dnf أو pacman) وخلص منها. بتنزل من جديد إذا لزمت."
+msgstr "Install files the package manager (apt, dnf or pacman) downloaded and no longer needs. They’re downloaded again if needed."
+
+#: v3.6
+msgid "انشال «{}» ✓"
+msgstr "Removed “{}” ✓"
+
+#: v3.6
+msgid "ثبّت «رتّب» على جهازك: بيصير بقائمة البرامج."
+msgstr "Install Rattib on this computer: it appears in the applications menu."
+
+#: v3.6
+msgid "جهازك جاهز للاتصال. للخروج نهائياً: التحكم عن بعد ← إعدادات الوصول ← «اطلع من رتّب»."
+msgstr "This computer is ready for connections. To quit completely: Remote control → Access settings → “Quit Rattib”."
+
+#: v3.6
+msgid "قراءات مباشرة كل ثانية من النظام نفسه: المعالج، الذاكرة، الأقراص والشبكة."
+msgstr "Live readings every second from the system itself: CPU, memory, disks and network."
+
+#: v3.6
+msgid "المتاحة للنظام"
+msgstr "Usable by the system"
+
+#: v3.6
+msgid "جلسة Wayland: «رتّب» ما بيقدر يشارك شاشة هالجهاز هلق. إذا بدك حدا يتحكم بجهازك، اختار جلسة «Xorg» من شاشة تسجيل الدخول. الاتصال بأجهزة ثانية شغّال عادي."
+msgstr "Wayland session: Rattib can’t share this computer’s screen yet. To let someone control this computer, pick the “Xorg” session on the sign-in screen. Connecting to other computers works as usual."
+
+#: v3.6
+msgid "ما لقينا شاشة نشاركها على هالجهاز."
+msgstr "No screen to share was found on this computer."
+
+#: v3.6
+msgid "اسمح لـ«رتّب» بـ«تسجيل الشاشة»: إعدادات النظام ← الخصوصية والأمان ← تسجيل الشاشة. بعدها سكّر «رتّب» وافتحه من جديد."
+msgstr "Allow Rattib to record the screen: System Settings → Privacy & Security → Screen Recording. Then quit Rattib and open it again."
+
+#: v3.6
+msgid "اسمح لـ«رتّب» بـ«تسهيلات الاستخدام» (Accessibility): إعدادات النظام ← الخصوصية والأمان. بعدها سكّر «رتّب» وافتحه من جديد."
+msgstr "Allow Rattib under Accessibility: System Settings → Privacy & Security → Accessibility. Then quit Rattib and open it again."
+
+#: v3.6
+msgid "مشاركة شاشة هالجهاز مش مدعومة على هالنظام. الاتصال بأجهزة ثانية شغّال عادي."
+msgstr "Sharing this computer’s screen isn’t supported on this system. Connecting to other computers works as usual."
+
+#: v3.6
+msgid "صار خطأ غير متوقع و«رتّب» لازم يسكّر.\n\nالتفاصيل انحفظت هون (ابعتها للمطوّر):\n{}\n\n{}"
+msgstr "Something unexpected went wrong and Rattib has to close.\n\nThe details were saved here (send them to the developer):\n{}\n\n{}"
+
+#: v3.6
+msgid "تمام! «رتّب» صار بقائمة البرامج ✓"
+msgstr "Done! Rattib is in the applications menu now ✓"
+
+#: v3.7
+msgid "الربط مع الذكاء الاصطناعي"
+msgstr "Connect to AI"
+
+#: v3.7
+msgid "اسمح للذكاء الاصطناعي يعدّل"
+msgstr "Let the AI make changes"
+
+#: v3.7
+msgid "مطفي: بيقدر يشوف ويحلّل بس، وما بيقدر يحذف ولا يغيّر شي"
+msgstr "Off: it can only look and analyse; it cannot delete or change anything"
+
+#: v3.7
+msgid "للعلم: «رتّب» نفسه ما بيبعت شي لأي مكان. بس أسماء الملفات ومساراتها وأحجامها اللي بيطلبها النموذج بتوصل للبرنامج اللي ربطته، وهو بيبعتها لمزوّد النموذج. محتوى ملفاتك ما بيوصل للنموذج أبداً."
+msgstr "Good to know: Rattib itself sends nothing anywhere. But the file names, paths and sizes the model asks for go to the program you connected, which passes them on to the model’s provider. What is inside your files never reaches the model."
+
+#: v3.7
+msgid "شو بيقدر يعمل؟"
+msgstr "What can it do?"
+
+#: v3.7
+msgid "يلاقي أي ملف أو مجلد بالاسم بلحظة — «وين ملف الفاتورة تبع 2024؟»"
+msgstr "Find any file or folder by name in an instant — “where is the 2024 invoice?”"
+
+#: v3.7
+msgid "يقلّك شو آكل المساحة: أكبر المجلدات والملفات وأنواعها"
+msgstr "Tell you what is eating the space: the biggest folders, files and file types"
+
+#: v3.7
+msgid "يقترح خطة تنظيف: الكاش، الملفات المؤقتة، الملفات المنسية والمكررة"
+msgstr "Suggest a clean-up plan: caches, temporary files, forgotten files and duplicates"
+
+#: v3.7
+msgid "يشوف البرامج المثبتة وأحجامها"
+msgstr "List installed programs and their sizes"
+
+#: v3.7
+msgid "يفحص الجهاز: المعالج، الرام، صحة الأقراص وحرارتها"
+msgstr "Check the computer: CPU, memory, disk health and temperature"
+
+#: v3.7
+msgid "يفتحلك مجلد أي ملف، ويعيد فحص الديسك لما يلزم"
+msgstr "Open any file’s folder for you, and rescan the disk when needed"
+
+#: v3.7
+msgid "ما في بهالربط: الحذف النهائي لملفاتك، إزالة البرامج، والتحكم عن بعد."
+msgstr "Not part of this connection: permanently deleting your files, uninstalling programs, and remote control."
+
+#: v3.7
+msgid "اربط «رتّب» مع Claude Code أو أي نموذج ذكاء اصطناعي، واسأله بالحكي العادي عن ملفاتك ومساحة جهازك. هو بيسأل «رتّب» وبيجاوبك بلحظة، بدون ما يفتّش الديسك من أول وجديد."
+msgstr "Connect Rattib to Claude Code or any other AI model and ask about your files and disk space in plain words. It asks Rattib and answers in an instant, without crawling the disk all over again."
+
+#: v3.7
+msgid "افتح الترمينال (PowerShell أو Terminal) والصق هالسطر مرة وحدة. بعدها افتح Claude Code واسأله: «شو أكبر الملفات عندي؟» أو «نظّفلي الجهاز»."
+msgstr "Open a terminal (PowerShell or Terminal) and paste this line once. Then open Claude Code and ask: “what are my biggest files?” or “help me clean up this computer”."
+
+#: v3.7
+msgid "انسخ الأمر"
+msgstr "Copy the command"
+
+#: v3.7
+msgid "للتأكد إنه زبط: اكتب claude mcp list ولازم تشوف rattib وجنبها Connected. وإذا نقلت ملف «رتّب» لمكان تاني، أعد هالخطوة."
+msgstr "To check it worked: run claude mcp list and look for rattib with Connected next to it. If you move the Rattib file somewhere else, do this step again."
+
+#: v3.7
+msgid "أي برنامج بيدعم MCP"
+msgstr "Any program that supports MCP"
+
+#: v3.7
+msgid "لبرامج متل Claude Desktop و Cursor و VS Code و Windsurf: ضيف هالجزء على ملف إعدادات MCP تبع البرنامج، وأعد تشغيله."
+msgstr "For programs like Claude Desktop, Cursor, VS Code and Windsurf: add this block to the program’s MCP settings file, then restart it."
+
+#: v3.7
+msgid "انسخ الإعداد"
+msgstr "Copy the settings"
+
+#: v3.7
+msgid "أي نموذج تاني (Function calling)"
+msgstr "Any other model (function calling)"
+
+#: v3.7
+msgid "لأي نموذج بيدعم الأدوات (OpenAI و Gemini و Ollama وغيرهم): السطر الأول بيطبع تعريف الأدوات بصيغة JSON لتعطيه للنموذج، والتاني بينفّذ الأداة اللي طلبها وبيرجّع النتيجة JSON."
+msgstr "For any model that supports tools (OpenAI, Gemini, Ollama and others): the first line prints the tool definitions as JSON to hand to the model; the second runs the tool it asked for and returns the result as JSON."
+
+#: v3.7
+msgid "انسخ"
+msgstr "Copy"
+
+#: v3.7
+msgid "انتسخ ✓ الصقه وين ما بدك"
+msgstr "Copied ✓ paste it wherever you need"
+
+#: v3.7
+msgid "تمام: الذكاء الاصطناعي رجع للقراءة بس"
+msgstr "Done: the AI is back to read-only"
+
+#: v3.7
+msgid "الذكاء الاصطناعي"
+msgstr "Connect to AI"
+
+#: v3.8
+msgid "خلفية سوداء لسطح المكتب وقت الجلسة (أسرع وأوضح)، وبترجع خلفيتك بعدها"
+msgstr "Black desktop background during a session (faster and sharper); your wallpaper comes back afterwards"
+
+#: v3.8
+msgid "مشغّل: بيقدر يطلب حذف ملفات، وما بينحذف شي إلا اللي إنت بتعلّم عليه وبتوافق"
+msgstr "On: it can ask to remove files, and nothing is removed except what you tick and approve"
+
+#: v3.8
+msgid "حتى وهو مشغّل، ما بيقدر يحذف شي لحاله: كل طلب حذف بيفتحلك «رتّب» شبّاك على شاشتك فيه كل ملف لحاله، وما في شي معلَّم مسبقاً. اللي بتعلّم عليه وبتوافق عليه بس هو اللي بينحذف، وإذا رفضت أو سكّرت الشبّاك أو ما جاوبت ما بينحذف شي. وما بيقدر يقرّب على ملفات النظام والبرامج ومجلداتك الأساسية، وملفاتك بتروح على سلة المحذوفات وبترجع منها (الكاش والملفات المؤقتة بس هنّي اللي بينحذفوا نهائي)."
+msgstr "Even when on, it cannot remove anything by itself: every request opens a Rattib window on your screen that lists each file, with nothing ticked in advance. Only what you tick and approve is removed; if you refuse, close the window or do not answer, nothing is removed. It also cannot touch system files, programs or your main folders, and your files go to the Recycle Bin and can be restored from it (only caches and temporary files are deleted for good)."
+
+#: v3.8
+msgid "الذكاء الاصطناعي بده يحذف هدول نهائياً"
+msgstr "The AI wants to delete these for good"
+
+#: v3.8
+msgid "الذكاء الاصطناعي بده ينقل هدول لسلة المحذوفات"
+msgstr "The AI wants to move these to the Recycle Bin"
+
+#: v3.8
+msgid "الحذف نهائي وما بيرجع. علّم بس على اللي إنت موافق عليه."
+msgstr "This is permanent and cannot be undone. Tick only what you agree to."
+
+#: v3.8
+msgid "بترجع من السلة إذا غيّرت رأيك. علّم بس على اللي إنت موافق عليه."
+msgstr "You can restore them from the bin if you change your mind. Tick only what you agree to."
+
+#: v3.8
+msgid "علّم على الكل"
+msgstr "Tick all"
+
+#: v3.8
+msgid "علّم على شي أول"
+msgstr "Tick something first"
+
+#: v3.8
+msgid "احذف اللي علّمت عليه"
+msgstr "Delete what I ticked"
+
+#: v3.8
+msgid "انقل اللي علّمت عليه للسلة"
+msgstr "Move what I ticked to the bin"
+
+#: v3.8
+msgid "ارفض، لا تحذف شي"
+msgstr "Refuse, remove nothing"
+
+#: v3.8
+msgid "رتّب — طلب حذف من الذكاء الاصطناعي"
+msgstr "Rattib — the AI asks to remove files"
+
+#: v3.8
+msgid "الطلب من: {}"
+msgstr "Asked by: {}"
+
+#: v3.8
+msgid "قطعنا الاتصال للأمان: الجهاز اللي ردّ ما قدر يثبت إنه بيعرف كلمة السر. تأكد من الرقم وكلمة السر وجرّب مرة ثانية."
+msgstr "Disconnected for your safety: the device that answered could not prove it knows the password. Check the number and the password and try again."
+
+#: v3.8
+msgid "مشفّر · اتصال مباشر · {}"
+msgstr "Encrypted · direct connection · {}"
+
+#: v3.8
+msgid "مشفّر · عبر سيرفر وسيط · {}"
+msgstr "Encrypted · via relay server · {}"
+
+#: v3.8
+msgid "تمام: الذكاء الاصطناعي صار بيقدر يطلب الحذف، وما بينحذف شي إلا بموافقتك"
+msgstr "Done: the AI can now ask to remove files, and nothing is removed without your approval"
+
+#: v3.8.1
+msgid "ما قدرنا نحطّ النسخة الجديدة مكان القديمة ({}). سكّر أي برنامج عم يستخدم «رتّب» (متل Claude) وجرّب كمان مرة."
+msgstr "Could not put the new version in place of the old one ({}). Close any program that is using Rattib (such as Claude) and try again."
+
+#: v3.8.2
+msgid "الحجم الأصلي 1:1"
+msgstr "Actual size 1:1"
+
+#: v3.9
+msgid "في نسخة جديدة: {}"
+msgstr "New version available: {}"
+
+#: v3.9
+msgid "تحقق من التحديثات"
+msgstr "Check for updates"
+
+#: v3.9
+msgid "صار عندك «رتّب» {} (كان {})"
+msgstr "You now have Rattib {} (was {})"
+
+#: v3.9
+msgid "الخدمة ما تحدّثت"
+msgstr "The service was not updated"
+
+#: v3.9
+msgid "«رتّب» تحدّث، بس خدمة رتّب ما تحدّثت لأنه ما انعطت موافقة المسؤول. من التحكم عن بعد ← إعدادات الوصول: شيل الخدمة وركّبها من جديد."
+msgstr "Rattib was updated, but the Rattib service was not, because administrator approval was not given. In Remote control → Access settings, remove the service and install it again."
+
+#: v3.9
+msgid "عم نتطلّع إذا في نسخة جديدة…"
+msgstr "Looking for a new version…"
+
+#: v3.9
+msgid "ما قدرنا نتطلّع على التحديثات"
+msgstr "Could not check for updates"
+
+#: v3.9
+msgid "بتقدر تشوف آخر نسخة هون: {}"
+msgstr "You can see the latest version here: {}"
+
+#: v3.9
+msgid "في نسخة جديدة من «رتّب»: {}"
+msgstr "A new version of Rattib: {}"
+
+#: v3.9
+msgid "فيها تحسينات وتصليحات."
+msgstr "Improvements and fixes."
+
+#: v3.9
+msgid "خدمة رتّب كمان رح تتحدّث، وويندوز رح يطلب موافقة المسؤول."
+msgstr "The Rattib service will be updated too; Windows will ask for administrator approval."
+
+#: v3.9
+msgid "النسخة اللي عندك: {}"
+msgstr "Your version: {}"
+
+#: v3.9
+msgid "حجم التحميل: {}"
+msgstr "Download size: {}"
+
+#: v3.9
+msgid "النسخة موقّعة، و«رتّب» بيتأكد من التوقيع قبل ما يركّبها."
+msgstr "The release is signed, and Rattib checks the signature before installing it."
+
+#: v3.9
+msgid "حدّث هلق"
+msgstr "Update now"
+
+#: v3.9
+msgid "لاحقاً"
+msgstr "Later"
+
+#: v3.9
+msgid "عندك آخر نسخة ({})"
+msgstr "You have the latest version ({})"
+
+#: v3.9
+msgid "«رتّب» بيتطلّع لحاله على النسخ الجديدة كل كم ساعة، وبيسألك قبل ما يحدّث."
+msgstr "Rattib looks for new versions by itself every few hours, and asks you before updating."
+
+#: v3.9
+msgid "الفحص التلقائي مطفي: «رتّب» ما بيتطلّع على النسخ الجديدة إلا لما تكبس «تحقق من التحديثات»."
+msgstr "Automatic checking is off: Rattib only looks for new versions when you click \"Check for updates\"."
+
+#: v3.9
+msgid "وقّف الفحص التلقائي"
+msgstr "Turn off automatic checks"
+
+#: v3.9
+msgid "شغّل الفحص التلقائي"
+msgstr "Turn on automatic checks"
+
+#: v3.9
+msgid "رح يتطلّع «رتّب» على النسخ الجديدة لحاله"
+msgstr "Rattib will look for new versions by itself"
+
+#: v3.9
+msgid "وقّفنا الفحص التلقائي على النسخ الجديدة"
+msgstr "Automatic checks for new versions are off"
+
+#: v3.9
+msgid "عم ننزّل النسخة {}… {}%"
+msgstr "Downloading version {}… {}%"
+
+#: v3.9
+msgid "عم نركّب النسخة الجديدة…"
+msgstr "Installing the new version…"
+
+#: v3.9
+msgid "عم نفتح النسخة الجديدة…"
+msgstr "Opening the new version…"
+
+#: v3.9
+msgid "تحدّث «رتّب»، بس ما قدرنا نفتحه من جديد"
+msgstr "Rattib was updated, but could not be restarted"
+
+#: v3.9
+msgid "سكّره وافتحه إنت لتشتغل النسخة الجديدة."
+msgstr "Close it and open it again to run the new version."
+
+#: v3.9
+msgid "نزّلنا النسخة الجديدة"
+msgstr "The new version is downloaded"
+
+#: v3.9
+msgid "انفتح ملف التثبيت: اسحب «رتّب» لمجلد Applications مكان القديم، وبعدها افتحه من جديد."
+msgstr "The installer is open: drag Rattib to the Applications folder in place of the old one, then open it again."
+
+#: v3.9
+msgid "ما زبط التحديث، وما تغيّر شي"
+msgstr "The update failed, and nothing was changed"
+
+#: v3.9
+msgid "بتقدر تنزّلها بإيدك من: {}"
+msgstr "You can download it yourself from: {}"
+
+#: v3.9
+msgid "توقيع التحديث مش مقروء، فتجاهلنا قائمة التحديث."
+msgstr "The update signature is unreadable, so the update list was ignored."
+
+#: v3.9
+msgid "قائمة التحديث مش موقّعة بمفتاح «رتّب»، فتجاهلناها."
+msgstr "The update list is not signed by Rattib's release key, so it was ignored."
+
+#: v3.9
+msgid "قائمة التحديث مش مقروءة."
+msgstr "The update list is unreadable."
+
+#: v3.9
+msgid "قائمة التحديث مش لـ«رتّب»."
+msgstr "The update list is not for Rattib."
+
+#: v3.9
+msgid "قائمة التحديث ناقصة لهالجهاز."
+msgstr "The update list is incomplete for this computer."
+
+#: v3.9
+msgid "قائمة التحديث أكبر من اللازم."
+msgstr "The update list is too large."
+
+#: v3.9
+msgid "قائمة التحديث ما إلها توقيع، فتجاهلناها."
+msgstr "The update list has no signature, so it was ignored."
+
+#: v3.9
+msgid "الملف اللي نزل مش مطابق لقائمة التحديث الموقّعة (الحجم أو SHA-256)، فمسحناه وما ركّبنا شي."
+msgstr "The downloaded file does not match the signed update list (size or SHA-256), so it was deleted and nothing was installed."
+
+#: v3.9
+msgid "ملف التحديث اللي نزل مش موجود."
+msgstr "The downloaded update file is gone."
+
+#: v3.9
+msgid "ممكن ما في صلاحية نبدّله. نزّل النسخة الجديدة بإيدك."
+msgstr "There may be no permission to replace it. Download the new version yourself."
+
+#: v3.9
+msgid "السيرفرات"
+msgstr "Servers"
+
+#: v3.9
+msgid "تعديل"
+msgstr "Edit"
+
+#: v3.9
+msgid "ملفات"
+msgstr "Files"
+
+#: v3.9
+msgid "استورد من ⁦~/.ssh/config⁩"
+msgstr "Import from ⁦~/.ssh/config⁩"
+
+#: v3.9
+msgid "سيرفر جديد"
+msgstr "New server"
+
+#: v3.9
+msgid "⁦user@server:22⁩ أو اسم سيرفر محفوظ"
+msgstr "⁦user@server:22⁩ or a saved server name"
+
+#: v3.9
+msgid "سيرفراتك بمكان واحد"
+msgstr "All your servers in one place"
+
+#: v3.9
+msgid "ضيف سيرفر مرة وحدة (العنوان، المستخدم، المفتاح أو كلمة السر) وبعدها بتتصل فيه بكبسة، بتيرمنال جوّا «رتّب». أو اكتب فوق ⁦user@server⁩ واكبس Enter لاتصال سريع."
+msgstr "Add a server once (address, user, key or password), then connect with one click in a terminal inside Rattib. Or type ⁦user@server⁩ above and press Enter for a quick connection."
+
+#: v3.9
+msgid "أول مرة بتتصل بسيرفر بنوريك بصمته لتتأكد منها، وبعدها «رتّب» بيتذكّرها وبيوقّفك إذا تغيّرت."
+msgstr "The first time you connect to a server you see its fingerprint to check it; after that Rattib remembers it and stops you if it changes."
+
+#: v3.9
+msgid "ضيف أول سيرفر"
+msgstr "Add your first server"
+
+#: v3.9
+msgid "المزامنة"
+msgstr "Sync"
+
+#: v3.9
+msgid "أوامر محفوظة"
+msgstr "Snippets"
+
+#: v3.9
+msgid "الأنفاق"
+msgstr "Tunnels"
+
+#: v3.9
+msgid "المفاتيح"
+msgstr "Keys"
+
+#: v3.9
+msgid "الصق مفتاح موجود"
+msgstr "Paste an existing key"
+
+#: v3.9
+msgid "مفتاح جديد"
+msgstr "New key"
+
+#: v3.9
+msgid "ما في مفاتيح لسا"
+msgstr "No keys yet"
+
+#: v3.9
+msgid "المفتاح أأمن من كلمة السر وأسرع: بتعمل واحد هون، بتحط نصّه العام بالسيرفر (بملف ⁦~/.ssh/authorized_keys⁩)، وبعدها بتدخل بدون كلمة سر. نصّه الخاص بيضل على جهازك، محفوظ ومقفول."
+msgstr "A key is safer and faster than a password: make one here, put its public text on the server (in ⁦~/.ssh/authorized_keys⁩), and sign in without a password from then on. Its private part stays on this computer, stored locked."
+
+#: v3.9
+msgid "مفاتيح لقيناها بـ ⁦~/.ssh⁩ على هالجهاز:"
+msgstr "Keys found in ⁦~/.ssh⁩ on this computer:"
+
+#: v3.9
+msgid "استورد {}"
+msgstr "Import {}"
+
+#: v3.9
+msgid "انسخ النص العام"
+msgstr "Copy public key"
+
+#: v3.9
+msgid "نفق جديد"
+msgstr "New tunnel"
+
+#: v3.9
+msgid "الأنفاق (Port forwarding)"
+msgstr "Tunnels (port forwarding)"
+
+#: v3.9
+msgid "بتوصّلك لشي ورا السيرفر كأنه عندك: مثلاً قاعدة بيانات ما بتفتح إلا من جوّا السيرفر بتصير على 127.0.0.1 عندك. أو بالعكس: بتفرجي السيرفر شي شغّال على جهازك. أو بتعمل بروكسي SOCKS بيطلع النت من السيرفر."
+msgstr "Reach something behind a server as if it were here: a database that only opens inside the server appears on 127.0.0.1 on this computer. Or the other way: show the server something running on your computer. Or make a SOCKS proxy that goes out to the internet from the server."
+
+#: v3.9
+msgid "شغّل"
+msgstr "Start"
+
+#: v3.9
+msgid "أمر جديد"
+msgstr "New snippet"
+
+#: v3.9
+msgid "أوامر بتكررها؟ احفظها مرة"
+msgstr "Commands you repeat? Save them once"
+
+#: v3.9
+msgid "احفظ أمر أو كذا سطر (مثلاً: تحديث السيرفر، أو مراقبة سجلات الموقع)، وشغّله بكبسة من أي تيرمنال، أو على كل الجلسات المفتوحة مع بعض. وبتقدر تخلّي أمر يشتغل لحاله أول ما تتصل بسيرفر معيّن."
+msgstr "Save a command or a few lines (updating the server, or watching the site logs) and run it with one click in any terminal, or in all open sessions at once. A snippet can also run by itself as soon as you connect to a chosen server."
+
+#: v3.9
+msgid "مثلاً: لابتوب الشغل"
+msgstr "e.g. work laptop"
+
+#: v3.9
+msgid "رح نعمل مفتاح Ed25519 (الأحدث والأأمن). بعدها اكبس «انسخ النص العام» وحطّه بالسيرفر."
+msgstr "This makes an Ed25519 key (the newest and safest kind). Then click \"Copy public key\" and put it on the server."
+
+#: v3.9
+msgid "محتوى المفتاح الخاص (بيبلّش بـ -----BEGIN)"
+msgstr "Private key contents (starts with -----BEGIN)"
+
+#: v3.9
+msgid "اعمل المفتاح"
+msgstr "Make the key"
+
+#: v3.9
+msgid "مثلاً: قاعدة البيانات"
+msgstr "e.g. database"
+
+#: v3.9
+msgid "عبر السيرفر"
+msgstr "Through server"
+
+#: v3.9
+msgid "محلي: منفذ هون بيوصل لمكان من جهة السيرفر"
+msgstr "Local: a port here reaches a place on the server side"
+
+#: v3.9
+msgid "بعيد: منفذ عالسيرفر بيوصل لمكان من جهتك"
+msgstr "Remote: a port on the server reaches a place on your side"
+
+#: v3.9
+msgid "بروكسي SOCKS: النت بيطلع من السيرفر"
+msgstr "SOCKS proxy: internet goes out through the server"
+
+#: v3.9
+msgid "المنفذ عالسيرفر"
+msgstr "Port on the server"
+
+#: v3.9
+msgid "المنفذ هون"
+msgstr "Port here"
+
+#: v3.9
+msgid "عنوان الاستماع عالسيرفر"
+msgstr "Listen address on the server"
+
+#: v3.9
+msgid "عنوان الاستماع هون"
+msgstr "Listen address here"
+
+#: v3.9
+msgid "منفذه"
+msgstr "Its port"
+
+#: v3.9
+msgid "بيوصل لـ (من جهتك)"
+msgstr "Goes to (on your side)"
+
+#: v3.9
+msgid "بيوصل لـ (من جهة السيرفر)"
+msgstr "Goes to (on the server side)"
+
+#: v3.9
+msgid "مثلاً: حدّث السيرفر"
+msgstr "e.g. update the server"
+
+#: v3.9
+msgid "الأمر (كل سطر بيشتغل لحاله)"
+msgstr "Command (each line runs on its own)"
+
+#: v3.9
+msgid "المزامنة بتمشي عبر سيرفرك الخاص"
+msgstr "Sync goes through your own server"
+
+#: v3.9
+msgid "السيرفرات والمفاتيح والأوامر والأنفاق بتتزامن بين أجهزتك مشفّرة من طرف لطرف، عبر rattib-server تبعك: السيرفر بيشوف بيانات مشفّرة بس وما معه المفتاح. ضيف سيرفرك أول من التحكم عن بعد ← إعدادات الوصول."
+msgstr "Servers, keys, snippets and tunnels sync between your computers end-to-end encrypted, through your rattib-server: the server only sees encrypted data and never has the key. Add your server first in Remote control → Access settings."
+
+#: v3.9
+msgid "روح لإعدادات سيرفرك"
+msgstr "Go to your server settings"
+
+#: v3.9
+msgid "زامن السيرفرات بين أجهزتك"
+msgstr "Sync your servers between your computers"
+
+#: v3.9
+msgid "على أول جهاز اكبس «شغّل المزامنة». بيطلعلك رمز، بتنسخه لكل جهاز ثاني وبتكبس «انضم». البيانات بتتشفّر على جهازك قبل ما تطلع، وبس أجهزتك اللي معها الرمز بتقدر تفكّها."
+msgstr "On the first computer click \"Turn on sync\". You get a code: copy it to each other computer and click \"Join\". Data is encrypted on your computer before it leaves, and only your computers that have the code can open it."
+
+#: v3.9
+msgid "شغّل المزامنة (أول جهاز)"
+msgstr "Turn on sync (first computer)"
+
+#: v3.9
+msgid "عندك رمز من جهاز ثاني؟"
+msgstr "Have a code from another computer?"
+
+#: v3.9
+msgid "انضم"
+msgstr "Join"
+
+#: v3.9
+msgid "المزامنة شغّالة على هالجهاز"
+msgstr "Sync is on for this computer"
+
+#: v3.9
+msgid "وقّف على هالجهاز"
+msgstr "Turn off on this computer"
+
+#: v3.9
+msgid "انسخ رمز المزامنة"
+msgstr "Copy sync code"
+
+#: v3.9
+msgid "زامن هلق"
+msgstr "Sync now"
+
+#: v3.9
+msgid "لتضيف جهاز: انسخ الرمز، وعلى الجهاز الثاني افتح «رتّب» ← SSH ← المزامنة ← انضم. الرمز سر: مين معه بيقدر يشوف سيرفراتك وكلمات سرها، فما تبعته إلا لأجهزتك."
+msgstr "To add a computer: copy the code, and on the other computer open Rattib → SSH → Sync → Join. The code is a secret: whoever has it can see your servers and their passwords, so only send it to your own computers."
+
+#: v3.9
+msgid "على كل الجلسات المفتوحة"
+msgstr "In all open sessions"
+
+#: v3.9
+msgid "ما في أوامر محفوظة لسا: ضيفها من «أوامر محفوظة» بقائمة السيرفرات."
+msgstr "No snippets yet: add them under \"Snippets\" in the server list."
+
+#: v3.9
+msgid "أعد الاتصال"
+msgstr "Reconnect"
+
+#: v3.9
+msgid "سكّر النص الثاني"
+msgstr "Close second half"
+
+#: v3.9
+msgid "قسّم"
+msgstr "Split"
+
+#: v3.9
+msgid "الملفات"
+msgstr "Files"
+
+#: v3.9
+msgid "أوامر"
+msgstr "Snippets"
+
+#: v3.9
+msgid "الصق"
+msgstr "Paste"
+
+#: v3.9
+msgid "اسم جديد"
+msgstr "Rename"
+
+#: v3.9
+msgid "مجلد جديد"
+msgstr "New folder"
+
+#: v3.9
+msgid "نزّل لهالجهاز"
+msgstr "Download here"
+
+#: v3.9
+msgid "هالجهاز"
+msgstr "This computer"
+
+#: v3.9
+msgid "ارفع للسيرفر"
+msgstr "Upload to server"
+
+#: v3.9
+msgid "الاسم (لك أنت)"
+msgstr "Name (just for you)"
+
+#: v3.9
+msgid "مثلاً: سيرفر الموقع"
+msgstr "e.g. website server"
+
+#: v3.9
+msgid "المنفذ"
+msgstr "Port"
+
+#: v3.9
+msgid "العنوان"
+msgstr "Address"
+
+#: v3.9
+msgid "المجموعة"
+msgstr "Group"
+
+#: v3.9
+msgid "مثلاً: الإنتاج"
+msgstr "e.g. production"
+
+#: v3.9
+msgid "اسم المستخدم"
+msgstr "User name"
+
+#: v3.9
+msgid "وسوم (مفصولة بفواصل)"
+msgstr "Tags (comma separated)"
+
+#: v3.9
+msgid "المفتاح"
+msgstr "Key"
+
+#: v3.9
+msgid "محفوظة. اكتب وحدة جديدة لتغييرها"
+msgstr "Saved. Type a new one to change it"
+
+#: v3.9
+msgid "اتركها فاضية ليسألك وقت الاتصال"
+msgstr "Leave empty to be asked when connecting"
+
+#: v3.9
+msgid "انسَ كلمة السر المحفوظة"
+msgstr "Forget the saved password"
+
+#: v3.9
+msgid "أمر يشتغل بعد الاتصال"
+msgstr "Snippet to run after connecting"
+
+#: v3.9
+msgid "احفظ واتصل"
+msgstr "Save and connect"
+
+#: v3.9
+msgid "تذكّرها على هالجهاز"
+msgstr "Remember on this computer"
+
+#: v3.9
+msgid "كمّل"
+msgstr "Continue"
+
+#: v3.9
+msgid "بدون مجموعة"
+msgstr "No group"
+
+#: v3.9
+msgid "ملفات {}"
+msgstr "Files {}"
+
+#: v3.9
+msgid "عم نتصل بـ {}…"
+msgstr "Connecting to {}…"
+
+#: v3.9
+msgid "متصل بـ {} · مشفّر"
+msgstr "Connected to {} · encrypted"
+
+#: v3.9
+msgid "اكتب العنوان هيك: user@server أو user@server:2222"
+msgstr "Type the address like this: user@server or user@server:2222"
+
+#: v3.9
+msgid "انتسخ"
+msgstr "Copied"
+
+#: v3.9
+msgid "أول مرة بتتصل بـ {}"
+msgstr "First connection to {}"
+
+#: v3.9
+msgid "هاد السيرفر عرّف عن حاله بهالبصمة. إذا بتعرف إنه سيرفرك (أو بتقدر تقارنها مع اللي عند صاحبه)، كمّل: «رتّب» رح يتذكّرها، ويوقّفك إذا تغيّرت بأي يوم."
+msgstr "This server identified itself with this fingerprint. If you know it is your server (or can compare it with its owner), continue: Rattib will remember it and stop you if it ever changes."
+
+#: v3.9
+msgid "بثق فيه، كمّل"
+msgstr "I trust it, continue"
+
+#: v3.9
+msgid "انتبه: بصمة {} تغيّرت!"
+msgstr "Warning: the fingerprint of {} changed!"
+
+#: v3.9
+msgid "السيرفر عم يعرّف عن حاله ببصمة غير اللي وثقت فيها قبل. ممكن يكون انعمل له تثبيت من جديد، وممكن حدا عم يحاول يوقف بالنص ويسرق كلمة السر. إذا مش متأكد، اقطع الاتصال واسأل صاحب السيرفر."
+msgstr "The server is identifying itself with a different fingerprint from the one you trusted before. It may have been reinstalled, or someone may be trying to sit in the middle and steal your password. If you are not sure, disconnect and ask the server owner."
+
+#: v3.9
+msgid "ما في شي انبعت للسيرفر لسا."
+msgstr "Nothing has been sent to the server yet."
+
+#: v3.9
+msgid "البصمة القديمة: {}"
+msgstr "Old fingerprint: {}"
+
+#: v3.9
+msgid "البصمة الجديدة: {}"
+msgstr "New fingerprint: {}"
+
+#: v3.9
+msgid "بثق بالبصمة الجديدة"
+msgstr "Trust the new fingerprint"
+
+#: v3.9
+msgid "بدون (مفاتيح ⁦~/.ssh⁩، بعدها كلمة السر)"
+msgstr "None (⁦~/.ssh⁩ keys, then password)"
+
+#: v3.9
+msgid "ولا شي"
+msgstr "None"
+
+#: v3.9
+msgid "تعديل «{}»"
+msgstr "Edit \"{}\""
+
+#: v3.9
+msgid "اكتب عنوان السيرفر (اسم أو IP)."
+msgstr "Type the server address (name or IP)."
+
+#: v3.9
+msgid "المنفذ لازم يكون رقم بين 1 و65535."
+msgstr "The port must be a number from 1 to 65535."
+
+#: v3.9
+msgid "نمسح «{}» من السيرفرات؟"
+msgstr "Remove \"{}\" from servers?"
+
+#: v3.9
+msgid "بينمسح من القائمة مع كلمة السر المحفوظة إلو. السيرفر نفسه ما بيصير له شي."
+msgstr "It is removed from the list along with its saved password. Nothing happens to the server itself."
+
+#: v3.9
+msgid "امسحه"
+msgstr "Remove"
+
+#: v3.9
+msgid "ما لقينا ملف ⁦~/.ssh/config⁩"
+msgstr "No ⁦~/.ssh/config⁩ file found"
+
+#: v3.9
+msgid "كل السيرفرات اللي بالملف موجودة عندك"
+msgstr "All servers in the file are already here"
+
+#: v3.9
+msgid "ضفنا {} سيرفر من ⁦~/.ssh/config⁩"
+msgstr "Added {} servers from ⁦~/.ssh/config⁩"
+
+#: v3.9
+msgid "مفتاحي"
+msgstr "My key"
+
+#: v3.9
+msgid "انعمل المفتاح، ونصّه العام صار بالحافظة: حطّه بـ ⁦~/.ssh/authorized_keys⁩ عالسيرفر"
+msgstr "Key made, and its public text is on the clipboard: put it in ⁦~/.ssh/authorized_keys⁩ on the server"
+
+#: v3.9
+msgid "استوردنا المفتاح {}"
+msgstr "Imported key {}"
+
+#: v3.9
+msgid "النص العام للمفتاح صار بالحافظة"
+msgstr "Public key copied to the clipboard"
+
+#: v3.9
+msgid "نمسح المفتاح «{}»؟"
+msgstr "Delete key \"{}\"?"
+
+#: v3.9
+msgid "بينمسح من «رتّب» نهائياً. إذا ما عندك نسخة ثانية منه، السيرفرات اللي بتدخلها فيه بس ما رح تقدر تدخلها فيه بعد."
+msgstr "It is deleted from Rattib for good. If you have no other copy, you will no longer be able to sign in with it to servers that only accept this key."
+
+#: v3.9
+msgid "هالسيرفرات عم تستخدمه:"
+msgstr "These servers use it:"
+
+#: v3.9
+msgid "امسح المفتاح"
+msgstr "Delete key"
+
+#: v3.9
+msgid "عم يتصل…"
+msgstr "Connecting…"
+
+#: v3.9
+msgid "شغّال"
+msgstr "Running"
+
+#: v3.9
+msgid "شغّال · {} اتصال"
+msgstr "Running · {} connections"
+
+#: v3.9
+msgid "سيرفر ممسوح"
+msgstr "Removed server"
+
+#: v3.9
+msgid "تعديل النفق"
+msgstr "Edit tunnel"
+
+#: v3.9
+msgid "اختار سيرفر."
+msgstr "Choose a server."
+
+#: v3.9
+msgid "منفذ الوجهة لازم يكون رقم بين 1 و65535."
+msgstr "The destination port must be a number from 1 to 65535."
+
+#: v3.9
+msgid "اكتب لوين بيوصل النفق (مثلاً localhost)."
+msgstr "Type where the tunnel goes (e.g. localhost)."
+
+#: v3.9
+msgid "انتبه! هالعنوان بيفتح النفق لكل الشبكة مش بس لهالجهاز. إذا متأكد، اكبس «احفظ» كمان مرة."
+msgstr "Careful! This address opens the tunnel to the whole network, not just this computer. If you are sure, click \"Save\" again."
+
+#: v3.9
+msgid "السيرفر تبع هالنفق انمسح."
+msgstr "The server of this tunnel was removed."
+
+#: v3.9
+msgid "نمسح هالنفق؟"
+msgstr "Delete this tunnel?"
+
+#: v3.9
+msgid "اكتب الأمر."
+msgstr "Type the command."
+
+#: v3.9
+msgid "نمسح «{}»؟"
+msgstr "Delete \"{}\"?"
+
+#: v3.9
+msgid "بينمسح الأمر المحفوظ بس، وما بيتغيّر شي على أي سيرفر."
+msgstr "Only the saved snippet is deleted; nothing changes on any server."
+
+#: v3.9
+msgid "انبعت الأمر لـ {} جلسة"
+msgstr "Sent to {} sessions"
+
+#: v3.9
+msgid "لسا ما تزامن."
+msgstr "Not synced yet."
+
+#: v3.9
+msgid "آخر مزامنة: {}"
+msgstr "Last sync: {}"
+
+#: v3.9
+msgid "من {} دقيقة"
+msgstr "{} min ago"
+
+#: v3.9
+msgid "من {} ساعة"
+msgstr "{} h ago"
+
+#: v3.9
+msgid "من {} يوم"
+msgstr "{} days ago"
+
+#: v3.9
+msgid "هاد مش رمز مزامنة. انسخه كامل من الجهاز الثاني (بيبلّش بـ rattib-sync:)."
+msgstr "That is not a sync code. Copy it whole from the other computer (it starts with rattib-sync:)."
+
+#: v3.9
+msgid "رمز المزامنة صار بالحافظة. هاد سر: ما تبعته إلا لأجهزتك"
+msgstr "Sync code copied. It is a secret: only send it to your own computers"
+
+#: v3.9
+msgid "وقّفنا المزامنة على هالجهاز. بياناتك بتضل هون وعلى أجهزتك الثانية."
+msgstr "Sync is off on this computer. Your data stays here and on your other computers."
+
+#: v3.9
+msgid "عم نزامن…"
+msgstr "Syncing…"
+
+#: v3.9
+msgid "({})"
+msgstr "({})"
+
+#: v3.9
+msgid "الجلسة مش متصلة."
+msgstr "The session is not connected."
+
+#: v3.9
+msgid "عم نرفع «{}»…"
+msgstr "Uploading \"{}\"…"
+
+#: v3.9
+msgid "عم ننزّل «{}»…"
+msgstr "Downloading \"{}\"…"
+
+#: v3.9
+msgid "انرفع «{}»"
+msgstr "Uploaded \"{}\""
+
+#: v3.9
+msgid "نزل «{}»"
+msgstr "Downloaded \"{}\""
+
+#: v3.9
+msgid "وقّفنا النسخ."
+msgstr "Transfer stopped."
+
+#: v3.9
+msgid "ما زبط النسخ: {}"
+msgstr "Transfer failed: {}"
+
+#: v3.9
+msgid "مجلد جديد عالسيرفر"
+msgstr "New folder on the server"
+
+#: v3.9
+msgid "اسم المجلد"
+msgstr "Folder name"
+
+#: v3.9
+msgid "تغيير اسم «{}»"
+msgstr "Rename \"{}\""
+
+#: v3.9
+msgid "الاسم الجديد"
+msgstr "New name"
+
+#: v3.9
+msgid "نمسح «{}» من السيرفر؟"
+msgstr "Delete \"{}\" from the server?"
+
+#: v3.9
+msgid "المجلد مع كل اللي جوّاه بينمسح نهائياً من السيرفر. ما في سلة محذوفات هناك."
+msgstr "The folder and everything in it is deleted from the server for good. There is no recycle bin there."
+
+#: v3.9
+msgid "الملف بينمسح نهائياً من السيرفر. ما في سلة محذوفات هناك."
+msgstr "The file is deleted from the server for good. There is no recycle bin there."
+
+#: v3.9
+msgid "امسح من السيرفر"
+msgstr "Delete from server"
+
+#: v3.9
+msgid "عم نمسح «{}»…"
+msgstr "Deleting \"{}\"…"
+
+#: v3.9
+msgid "انمسح."
+msgstr "Deleted."
+
+#: v3.9
+msgid "ما انمسح: {}"
+msgstr "Not deleted: {}"
+
+#: v3.9
+msgid "ما قدرنا نوصل لسيرفرك."
+msgstr "Could not reach your server."
+
+#: v3.9
+msgid "سيرفرك ما ردّ. ممكن يكون نسخة قديمة من rattib-server: حدّثه."
+msgstr "Your server did not answer. It may be an old rattib-server: update it."
+
+#: v3.9
+msgid "انقطع الاتصال"
+msgstr "Disconnected"
+
+#: v3.9
+msgid "السيرفر رفض الاتصال: تأكد من العنوان والمنفذ وإنه SSH شغّال عليه."
+msgstr "The server refused the connection: check the address and port, and that SSH is running on it."
+
+#: v3.9
+msgid "ما لقينا هالعنوان: تأكد من اسم السيرفر."
+msgstr "Address not found: check the server name."
+
+#: v3.9
+msgid "ما في طريق للسيرفر من هون (الشبكة؟)."
+msgstr "No route to the server from here (network?)."
+
+#: v3.9
+msgid "ما وثقنا بمفتاح السيرفر، فما كمّلنا."
+msgstr "The server key was not trusted, so we stopped."
+
+#: v3.9
+msgid "ما ردّ السيرفر خلال 20 ثانية."
+msgstr "The server did not answer within 20 seconds."
+
+#: v3.9
+msgid "ما كمّلنا الدخول."
+msgstr "Sign-in cancelled."
+
+#: v3.9
+msgid "الدخول على {}"
+msgstr "Sign in to {}"
+
+#: v3.9
+msgid "كلمة السر غلط، جرّب كمان مرة"
+msgstr "Wrong password, try again"
+
+#: v3.9
+msgid "كلمة سر {}@{}"
+msgstr "Password for {}@{}"
+
+#: v3.9
+msgid "السيرفر رفض الدخول: تأكد من اسم المستخدم وكلمة السر أو المفتاح."
+msgstr "The server refused the sign-in: check the user name and the password or key."
+
+#: v3.9
+msgid "المفتاح «{}»"
+msgstr "Key \"{}\""
+
+#: v3.9
+msgid "كلمة سر المفتاح"
+msgstr "Key passphrase"
+
+#: v3.9
+msgid "في شي بهالاسم هناك."
+msgstr "Something with that name is already there."
+
+#: v3.9
+msgid "هاد مفتاح محمي بكلمة سر بصيغة قديمة. حوّله أول بالأمر: ssh-keygen -p -f <الملف>"
+msgstr "This key is protected with a passphrase in an old format. Convert it first with: ssh-keygen -p -f <file>"
+
+#: v3.9
+msgid "هاد مش مفتاح خاص مفهوم. الصق محتوى الملف كامل (بيبلّش بـ -----BEGIN)."
+msgstr "This is not a private key we understand. Paste the whole file (it starts with -----BEGIN)."
+
+#: v3.9
+msgid "المزامنة بتحتاج سيرفرك الخاص: ضيفه من التحكم عن بعد ← إعدادات الوصول."
+msgstr "Sync needs your own server: add it in Remote control → Access settings."
+
+#: v3.9
+msgid "المزامنة مش مشغّلة على هالجهاز."
+msgstr "Sync is not on for this computer."
+
+#: v3.9
+msgid "ما قدرنا نفك تشفير المزامنة: الرمز مش نفسه اللي على أجهزتك الثانية."
+msgstr "Could not decrypt the sync data: the code is not the same as on your other computers."
+
+#: v3.9
+msgid "سيرفرك رفض الطلب (الرمز أو النسخة)."
+msgstr "Your server refused the request (token or version)."
+
+#: v3.9
+msgid "سيرفرك ردّ بشي ما فهمناه. حدّث rattib-server."
+msgstr "Your server answered with something we do not understand. Update rattib-server."
+
+#: v3.9
+msgid "جبنا التغييرات من أجهزتك الثانية."
+msgstr "Got the changes from your other computers."
+
+#: v3.9
+msgid "كل شي متزامن."
+msgstr "Everything is in sync."
+
+#: v3.9
+msgid "بيانات المزامنة أكبر من الحد (4 ميغا)."
+msgstr "Sync data is over the limit (4 MB)."
+
+#: v3.9
+msgid "تزامن بالاتجاهين."
+msgstr "Synced both ways."
+
+#: v3.9
+msgid "بعتنا تغييراتك لأجهزتك الثانية."
+msgstr "Sent your changes to your other computers."
+
+#: v3.9
+msgid "أجهزة ثانية عم تغيّر بنفس الوقت، جرّب كمان شوي."
+msgstr "Other computers are changing things at the same time; try again shortly."
+
+#: v3.9
+msgid "السيرفر"
+msgstr "server"
+
+#: v3.9
+msgid "انقطع الاتصال بالسيرفر."
+msgstr "Lost the connection to the server."
+
+#: v3.9
+msgid "السيرفر ما قبل يفتح المنفذ {}: {}"
+msgstr "The server would not open port {}: {}"
+
+#: v3.9
+msgid "ما قدرنا نفتح المنفذ {} هون: {}"
+msgstr "Could not open port {} here: {}"

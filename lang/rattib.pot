@@ -1,0 +1,2785 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: \n"
+
+#: ui/app.slint
+msgid "نظّف المحدد"
+msgstr ""
+
+#: ui/app.slint
+msgid "محمي"
+msgstr ""
+
+#: ui/app.slint
+msgid "ما في نتائج"
+msgstr ""
+
+#: ui/app.slint
+msgid "رتّب"
+msgstr ""
+
+#: ui/app.slint
+msgid "منظّف ومستكشف الديسك"
+msgstr ""
+
+#: ui/app.slint
+msgid "الرئيسية"
+msgstr ""
+
+#: ui/app.slint
+msgid "أداء الجهاز"
+msgstr ""
+
+#: ui/app.slint
+msgid "التحكم عن بعد"
+msgstr ""
+
+#: ui/app.slint
+msgid "الذكاء الاصطناعي"
+msgstr ""
+
+#: ui/app.slint
+msgid "بحث سريع"
+msgstr ""
+
+#: ui/app.slint
+msgid "وين راحت المساحة؟"
+msgstr ""
+
+#: ui/app.slint
+msgid "أكبر الملفات"
+msgstr ""
+
+#: ui/app.slint
+msgid "ملفات منسية"
+msgstr ""
+
+#: ui/app.slint
+msgid "ملفات مكررة"
+msgstr ""
+
+#: ui/app.slint
+msgid "تنظيف سريع"
+msgstr ""
+
+#: ui/app.slint
+msgid "البرامج المثبتة"
+msgstr ""
+
+#: ui/app.slint
+msgid "الوضع الفاتح"
+msgstr ""
+
+#: ui/app.slint
+msgid "الوضع الداكن"
+msgstr ""
+
+#: ui/app.slint
+msgid "مسؤول"
+msgstr ""
+
+#: ui/app.slint
+msgid "أعد الفحص"
+msgstr ""
+
+#: ui/app.slint
+msgid "افحص هلق"
+msgstr ""
+
+#: ui/app.slint
+msgid "ثبّت"
+msgstr ""
+
+#: ui/app.slint
+msgid "في نسخة جديدة: {}"
+msgstr ""
+
+#: ui/app.slint
+msgid "حدّث"
+msgstr ""
+
+#: ui/app.slint
+msgid "تحقق من التحديثات"
+msgstr ""
+
+#: ui/app.slint
+msgid "خطوة وحدة وبتخلص: افحص الديسك"
+msgstr ""
+
+#: ui/app.slint
+msgid "بنقرأ أسماء وأحجام كل الملفات مرة وحدة (ما بنفتح محتواها)، وبنحفظ فهرس عشان البحث يصير فوري حتى بعد ما تسكّر البرنامج."
+msgstr ""
+
+#: ui/app.slint
+msgid "ابدأ الفحص"
+msgstr ""
+
+#: ui/app.slint
+msgid "اختار مجلد…"
+msgstr ""
+
+#: ui/app.slint
+msgid "أو اكتب مسار مجلد معيّن، مثلاً C:\\Users"
+msgstr ""
+
+#: ui/app.slint
+msgid "أو اكتب مسار مجلد معيّن، مثلاً /home"
+msgstr ""
+
+#: ui/app.slint
+msgid "وقّف"
+msgstr ""
+
+#: ui/app.slint
+msgid "الوقت"
+msgstr ""
+
+#: ui/app.slint
+msgid "ملف/ثانية"
+msgstr ""
+
+#: ui/app.slint
+msgid "مجلد"
+msgstr ""
+
+#: ui/app.slint
+msgid "ملف"
+msgstr ""
+
+#: ui/app.slint
+msgid "أهلين 👋"
+msgstr ""
+
+#: ui/app.slint
+msgid "هاد البرنامج بساعدك تلاقي أي ملف بلحظة، وتعرف شو ماكل المساحة وشو فيك تحذف بأمان."
+msgstr ""
+
+#: ui/app.slint
+msgid "مستخدم"
+msgstr ""
+
+#: ui/app.slint
+msgid "فاضي هلق"
+msgstr ""
+
+#: ui/app.slint
+msgid "آمن تماماً"
+msgstr ""
+
+#: ui/app.slint
+msgid "قرارك إنت"
+msgstr ""
+
+#: ui/app.slint
+msgid "ملفات ثانية"
+msgstr ""
+
+#: ui/app.slint
+msgid "بعد ما تنظّف المحدد"
+msgstr ""
+
+#: ui/app.slint
+msgid "ما في «{}» بهالمجلد"
+msgstr ""
+
+#: ui/app.slint
+msgid "افتح إعدادات التخزين"
+msgstr ""
+
+#: ui/app.slint
+msgid "بحتاج تشغيل كمسؤول"
+msgstr ""
+
+#: ui/app.slint
+msgid "خطة التنظيف"
+msgstr ""
+
+#: ui/app.slint
+msgid "اختار شو بدك نشيل. ما بنحذف شي قبل ما تأكّد."
+msgstr ""
+
+#: ui/app.slint
+msgid "عم نجهّز الخطة…"
+msgstr ""
+
+#: ui/app.slint
+msgid "ما في شي واضح للتنظيف 👌"
+msgstr ""
+
+#: ui/app.slint
+msgid "انسخ السكربت"
+msgstr ""
+
+#: ui/app.slint
+msgid "حدّد الآمن"
+msgstr ""
+
+#: ui/app.slint
+msgid "بس {}"
+msgstr ""
+
+#: ui/app.slint
+msgid "خريطة المساحة"
+msgstr ""
+
+#: ui/app.slint
+msgid "كل مربع على قد حجمه. اضغط عليه لتفوت جوّاته."
+msgstr ""
+
+#: ui/app.slint
+msgid "حسب التنظيف"
+msgstr ""
+
+#: ui/app.slint
+msgid "حسب النوع"
+msgstr ""
+
+#: ui/app.slint
+msgid "لوّن:"
+msgstr ""
+
+#: ui/app.slint
+msgid "شبه معبّى"
+msgstr ""
+
+#: ui/app.slint
+msgid "قرب يتعبّى"
+msgstr ""
+
+#: ui/app.slint
+msgid "تمام"
+msgstr ""
+
+#: ui/app.slint
+msgid "صورة سريعة عن جهازك: المساحة بكل قرص، شو نوع الملفات اللي ماكلتها، وملاحظات مهمة."
+msgstr ""
+
+#: ui/app.slint
+msgid "فحص جديد"
+msgstr ""
+
+#: ui/app.slint
+msgid "ملفات مكررة ومنسية"
+msgstr ""
+
+#: ui/app.slint
+msgid "نسخ مكررة من نفس الصور والفيديوهات، وملفات كبيرة ما حدا لمسها من سنين."
+msgstr ""
+
+#: ui/app.slint
+msgid "المكرر"
+msgstr ""
+
+#: ui/app.slint
+msgid "المنسي"
+msgstr ""
+
+#: ui/app.slint
+msgid "شو ماكل المساحة؟"
+msgstr ""
+
+#: ui/app.slint
+msgid "تصفّح المجلدات مرتبة من الأكبر للأصغر وانزل لحد ما تلاقي السبب."
+msgstr ""
+
+#: ui/app.slint
+msgid "افتح"
+msgstr ""
+
+#: ui/app.slint
+msgid "تنظيف سريع وآمن"
+msgstr ""
+
+#: ui/app.slint
+msgid "ملفات مؤقتة، كاش متصفحات، سلة المحذوفات وتحديثات ويندوز القديمة."
+msgstr ""
+
+#: ui/app.slint
+msgid "افتح التنظيف"
+msgstr ""
+
+#: ui/app.slint
+msgid "أكثر الامتدادات حجماً"
+msgstr ""
+
+#: ui/app.slint
+msgid "شو نوع الملفات اللي ماكلة المساحة؟"
+msgstr ""
+
+#: ui/app.slint
+msgid "أكبرها"
+msgstr ""
+
+#: ui/app.slint
+msgid "ملاحظات عن جهازك"
+msgstr ""
+
+#: ui/app.slint
+msgid "عم نحسب…"
+msgstr ""
+
+#: ui/app.slint
+msgid "اكتب بالأعلى. البحث بأسماء كل الملفات والمجلدات، وبيفهم *.jpg وأكثر من كلمة، وما بيفرّق بين أ/ا/إ ولا بين ة/ه."
+msgstr ""
+
+#: ui/app.slint
+msgid "الأنسب"
+msgstr ""
+
+#: ui/app.slint
+msgid "الأكبر"
+msgstr ""
+
+#: ui/app.slint
+msgid "الأحدث"
+msgstr ""
+
+#: ui/app.slint
+msgid "بالاسم"
+msgstr ""
+
+#: ui/app.slint
+msgid "أي حجم"
+msgstr ""
+
+#: ui/app.slint
+msgid "أكبر من 1 MB"
+msgstr ""
+
+#: ui/app.slint
+msgid "أكبر من 100 MB"
+msgstr ""
+
+#: ui/app.slint
+msgid "أكبر من 1 GB"
+msgstr ""
+
+#: ui/app.slint
+msgid "اكتب اسم ملف أو جزء منه بمربع البحث فوق — أو اختار نوع (صور، فيديو…)"
+msgstr ""
+
+#: ui/app.slint
+msgid "ما لقينا شي بهالاسم. جرّب جزء من الاسم أو كلمة ثانية."
+msgstr ""
+
+#: ui/app.slint
+msgid "المجلدات مرتبة من الأكبر. اضغط على أي مجلد لتنزل جوّاته، وحدّد اللي بدك تحذفه."
+msgstr ""
+
+#: ui/app.slint
+msgid "ما قدرنا نقرأ هالمجلد — جرّب تشغيل البرنامج كمسؤول"
+msgstr ""
+
+#: ui/app.slint
+msgid "أكبر الملفات هون"
+msgstr ""
+
+#: ui/app.slint
+msgid "افتح بمستكشف ويندوز"
+msgstr ""
+
+#: ui/app.slint
+msgid "افتح بـ Finder"
+msgstr ""
+
+#: ui/app.slint
+msgid "افتح بمدير الملفات"
+msgstr ""
+
+#: ui/app.slint
+msgid "للأعلى"
+msgstr ""
+
+#: ui/app.slint
+msgid "المجلد فاضي"
+msgstr ""
+
+#: ui/app.slint
+msgid "داخل المجلد المختار فقط. أكبر ملفات على جهازك (بدون الملفات اللي على السحابة بس)."
+msgstr ""
+
+#: ui/app.slint
+msgid "أكبر ملفات على جهازك (بدون الملفات اللي على السحابة بس)."
+msgstr ""
+
+#: ui/app.slint
+msgid "اعرض من كل الجهاز"
+msgstr ""
+
+#: ui/app.slint
+msgid "ملفات كبيرة ما انعدّلت من زمان. غالباً نسخ قديمة، فيديوهات، أو برامج تثبيت ما عاد إلها لزوم. راجعها قبل الحذف."
+msgstr ""
+
+#: ui/app.slint
+msgid "وحجمها أكبر من"
+msgstr ""
+
+#: ui/app.slint
+msgid "سنة"
+msgstr ""
+
+#: ui/app.slint
+msgid "سنتين"
+msgstr ""
+
+#: ui/app.slint
+msgid "3 سنين"
+msgstr ""
+
+#: ui/app.slint
+msgid "5 سنين"
+msgstr ""
+
+#: ui/app.slint
+msgid "ما انعدّلت من"
+msgstr ""
+
+#: ui/app.slint
+msgid "عدد الملفات"
+msgstr ""
+
+#: ui/app.slint
+msgid "المجموع"
+msgstr ""
+
+#: ui/app.slint
+msgid "ما في ملفات بهالشروط 👌"
+msgstr ""
+
+#: ui/app.slint
+msgid "بنقارن المحتوى الفعلي للملفات (مش بس الاسم) لنلاقي النسخ المتطابقة تماماً."
+msgstr ""
+
+#: ui/app.slint
+msgid "حدّد النسخ الزايدة (خلّي الأقدم)"
+msgstr ""
+
+#: ui/app.slint
+msgid "دوّر على المكرر"
+msgstr ""
+
+#: ui/app.slint
+msgid "قارن الملفات الأكبر من"
+msgstr ""
+
+#: ui/app.slint
+msgid "مجموعات"
+msgstr ""
+
+#: ui/app.slint
+msgid "مساحة ضايعة على النسخ"
+msgstr ""
+
+#: ui/app.slint
+msgid "أشياء آمنة للحذف وما بتأثر على ملفاتك أو برامجك."
+msgstr ""
+
+#: ui/app.slint
+msgid "أعد التشغيل كمسؤول"
+msgstr ""
+
+#: ui/app.slint
+msgid "البرنامج شغال بدون صلاحيات المسؤول، فبعض الأشياء (ملفات ويندوز والتحديثات) ما رح تنظف."
+msgstr ""
+
+#: ui/app.slint
+msgid "عم نحسب الأحجام…"
+msgstr ""
+
+#: ui/app.slint
+msgid "احسب من جديد"
+msgstr ""
+
+#: ui/app.slint
+msgid "أدوات ويندوز المفيدة"
+msgstr ""
+
+#: ui/app.slint
+msgid "نقاط الاستعادة"
+msgstr ""
+
+#: ui/app.slint
+msgid "قلّل المساحة اللي بياخدها «حماية النظام»."
+msgstr ""
+
+#: ui/app.slint
+msgid "تنظيف مكوّنات ويندوز"
+msgstr ""
+
+#: ui/app.slint
+msgid "بيشغّل DISM ليحذف نسخ التحديثات القديمة. بياخد عدة دقائق."
+msgstr ""
+
+#: ui/app.slint
+msgid "شغّل (مسؤول)"
+msgstr ""
+
+#: ui/app.slint
+msgid "تنظيف القرص"
+msgstr ""
+
+#: ui/app.slint
+msgid "أداة ويندوز الكلاسيكية. اضغط فيها «تنظيف ملفات النظام»."
+msgstr ""
+
+#: ui/app.slint
+msgid "إعدادات التخزين"
+msgstr ""
+
+#: ui/app.slint
+msgid "منها بتحذف «تثبيت Windows السابق» وبتشغّل التنظيف التلقائي."
+msgstr ""
+
+#: ui/app.slint
+msgid "مرتبة حسب الحجم. إذا في برنامج ما بتستخدمه، إلغاء تثبيته أنظف بكثير من حذف مجلده."
+msgstr ""
+
+#: ui/app.slint
+msgid "تطبيقات المتجر (الإعدادات)"
+msgstr ""
+
+#: ui/app.slint
+msgid "فلتر بالاسم…"
+msgstr ""
+
+#: ui/app.slint
+msgid "عم نقرأ قائمة البرامج…"
+msgstr ""
+
+#: ui/app.slint
+msgid "ما في برامج"
+msgstr ""
+
+#: ui/app.slint
+msgid "إلغاء التثبيت"
+msgstr ""
+
+#: ui/app.slint
+msgid "صحة الديسك"
+msgstr ""
+
+#: ui/app.slint
+msgid "سليم"
+msgstr ""
+
+#: ui/app.slint
+msgid "شغّل كمسؤول وشوف الصحة"
+msgstr ""
+
+#: ui/app.slint
+msgid "الآن"
+msgstr ""
+
+#: ui/app.slint
+msgid "قبل 60 ثانية"
+msgstr ""
+
+#: ui/app.slint
+msgid "توزيع الذاكرة"
+msgstr ""
+
+#: ui/app.slint
+msgid "مواصفات الجهاز"
+msgstr ""
+
+#: ui/app.slint
+msgid "الأداء المباشر"
+msgstr ""
+
+#: ui/app.slint
+msgid "انسخ المواصفات"
+msgstr ""
+
+#: ui/app.slint
+msgid "عم نقرأ مواصفات الجهاز…"
+msgstr ""
+
+#: ui/app.slint
+msgid "شاشة المسؤول وشاشة القفل"
+msgstr ""
+
+#: ui/app.slint
+msgid "ركّب خدمة «رتّب» عشان تشوف شاشة صلاحيات المسؤول (UAC) وشاشة القفل وتتحكم فيهن، ويضل جهازك متاح حتى بعد إعادة التشغيل وقبل ما حدا يفتح «رتّب»."
+msgstr ""
+
+#: ui/app.slint
+msgid "الخدمة شغّالة ✓ هي اللي بتشارك جهازك هلق"
+msgstr ""
+
+#: ui/app.slint
+msgid "الخدمة متركّبة بس موقّفة"
+msgstr ""
+
+#: ui/app.slint
+msgid "الخدمة مش متركّبة"
+msgstr ""
+
+#: ui/app.slint
+msgid "هاي الميزة على ويندوز بس"
+msgstr ""
+
+#: ui/app.slint
+msgid "ركّب الخدمة (بدها صلاحية المسؤول)"
+msgstr ""
+
+#: ui/app.slint
+msgid "شيل الخدمة"
+msgstr ""
+
+#: ui/app.slint
+msgid "شغّلها من جديد"
+msgstr ""
+
+#: ui/app.slint
+msgid "الدخول بدون موافقة"
+msgstr ""
+
+#: ui/app.slint
+msgid "كلمة سر ثابتة إلك إنت، عشان تدخل على جهازك من أي مكان بدون ما حدا يكون قاعد عليه. لا تعطيها لحدا."
+msgstr ""
+
+#: ui/app.slint
+msgid "ألغيها"
+msgstr ""
+
+#: ui/app.slint
+msgid "مفعّلة ✓"
+msgstr ""
+
+#: ui/app.slint
+msgid "كلمة سر ثابتة جديدة (8 حروف أو أكثر)"
+msgstr ""
+
+#: ui/app.slint
+msgid "كلمة السر الثابتة (8 حروف أو أكثر)"
+msgstr ""
+
+#: ui/app.slint
+msgid "غيّرها"
+msgstr ""
+
+#: ui/app.slint
+msgid "فعّل"
+msgstr ""
+
+#: ui/app.slint
+msgid "اكتبها مرة ثانية"
+msgstr ""
+
+#: ui/app.slint
+msgid "شغّل «رتّب» مع ويندوز (مخفي جنب الساعة)"
+msgstr ""
+
+#: ui/app.slint
+msgid "شغّل «رتّب» لحاله لما يشتغل الجهاز"
+msgstr ""
+
+#: ui/app.slint
+msgid "خلفية سوداء لسطح المكتب وقت الجلسة (أسرع وأوضح)، وبترجع خلفيتك بعدها"
+msgstr ""
+
+#: ui/app.slint
+msgid "اطلع من رتّب"
+msgstr ""
+
+#: ui/app.slint
+msgid "«رتّب» بيضل شغّال (مصغّر) لما تسكّر النافذة، عشان جهازك يضل متاح."
+msgstr ""
+
+#: ui/app.slint
+msgid "سيرفرك الخاص"
+msgstr ""
+
+#: ui/app.slint
+msgid "مع سيرفرك بيصير رقم كل جهاز 9 أرقام بس، والاتصال بيمرق من عندك بدل السيرفرات العامة. شغّل rattib-server على أي سيرفر والصق الرمز اللي بيطلعلك."
+msgstr ""
+
+#: ui/app.slint
+msgid "جهازك بيستخدم سيرفرك ✓"
+msgstr ""
+
+#: ui/app.slint
+msgid "rattib://… الصق رمز السيرفر هون"
+msgstr ""
+
+#: ui/app.slint
+msgid "رجوع للسيرفرات العامة"
+msgstr ""
+
+#: ui/app.slint
+msgid "احفظ"
+msgstr ""
+
+#: ui/app.slint
+msgid "إعدادات الوصول"
+msgstr ""
+
+#: ui/app.slint
+msgid "اتصل بجهاز ثاني"
+msgstr ""
+
+#: ui/app.slint
+msgid "اكتب رقم الجهاز وكلمة السر اللي بتطلع عنده — أو الصق الرسالة اللي وصلتك كاملة."
+msgstr ""
+
+#: ui/app.slint
+msgid "رقم الجهاز"
+msgstr ""
+
+#: ui/app.slint
+msgid "مثلاً: 482 913 557 أو abcd efgh ijkl …"
+msgstr ""
+
+#: ui/app.slint
+msgid "كلمة السر"
+msgstr ""
+
+#: ui/app.slint
+msgid "6 أرقام، أو كلمة السر الثابتة"
+msgstr ""
+
+#: ui/app.slint
+msgid "إلغاء"
+msgstr ""
+
+#: ui/app.slint
+msgid "اتصل"
+msgstr ""
+
+#: ui/app.slint
+msgid "خلّي حدا يتحكم بجهازك"
+msgstr ""
+
+#: ui/app.slint
+msgid "أعطِ هالرقم وكلمة السر للشخص اللي بدك يساعدك. ما حدا بيقدر يدخل إلا لما توافق إنت."
+msgstr ""
+
+#: ui/app.slint
+msgid "رقم جهازك"
+msgstr ""
+
+#: ui/app.slint
+msgid "كلمة سر جديدة"
+msgstr ""
+
+#: ui/app.slint
+msgid "الملفات اللي وصلتك"
+msgstr ""
+
+#: ui/app.slint
+msgid "انسخ معلومات الاتصال"
+msgstr ""
+
+#: ui/app.slint
+msgid "شوف شاشة جهاز ثاني وتحكّم فيه، أو خلّي حدا بتثق فيه يساعدك على جهازك. الاتصال مشفّر من الطرفين."
+msgstr ""
+
+#: ui/app.slint
+msgid "كيف بيشتغل؟"
+msgstr ""
+
+#: ui/app.slint
+msgid "الشخص اللي بدو يساعدك بيفتح «رتّب» على جهازه وبيكتب رقم جهازك وكلمة السر."
+msgstr ""
+
+#: ui/app.slint
+msgid "بيطلعلك سؤال إذا بتسمح له — ما في شي بيصير قبل ما توافق."
+msgstr ""
+
+#: ui/app.slint
+msgid "بيشوف شاشتك وبيتحكم بالماوس والكيبورد. فوق بيضل في شريط بيقلك مين متصل، وفيك تقطع بأي لحظة."
+msgstr ""
+
+#: ui/app.slint
+msgid "الاتصال بيكون مباشر بين الجهازين لما يقدروا، وإذا ما زبط بيمرق عبر سيرفر وسيط ما بيقدر يقرأ شي لأنه مشفّر. النصوص اللي بتنسخها بتنتقل للطرف الثاني، والملفات اللي بتوصلك بتنحفظ بمجلد التنزيلات ← Rattib. لشاشة موافقة المسؤول (UAC) وشاشة القفل ركّب خدمة رتّب من الإعدادات فوق."
+msgstr ""
+
+#: ui/app.slint
+msgid "اسمح للذكاء الاصطناعي يعدّل"
+msgstr ""
+
+#: ui/app.slint
+msgid "مطفي: بيقدر يشوف ويحلّل بس، وما بيقدر يحذف ولا يغيّر شي"
+msgstr ""
+
+#: ui/app.slint
+msgid "مشغّل: بيقدر يطلب حذف ملفات، وما بينحذف شي إلا اللي إنت بتعلّم عليه وبتوافق"
+msgstr ""
+
+#: ui/app.slint
+msgid "حتى وهو مشغّل، ما بيقدر يحذف شي لحاله: كل طلب حذف بيفتحلك «رتّب» شبّاك على شاشتك فيه كل ملف لحاله، وما في شي معلَّم مسبقاً. اللي بتعلّم عليه وبتوافق عليه بس هو اللي بينحذف، وإذا رفضت أو سكّرت الشبّاك أو ما جاوبت ما بينحذف شي. وما بيقدر يقرّب على ملفات النظام والبرامج ومجلداتك الأساسية، وملفاتك بتروح على سلة المحذوفات وبترجع منها (الكاش والملفات المؤقتة بس هنّي اللي بينحذفوا نهائي)."
+msgstr ""
+
+#: ui/app.slint
+msgid "للعلم: «رتّب» نفسه ما بيبعت شي لأي مكان. بس أسماء الملفات ومساراتها وأحجامها اللي بيطلبها النموذج بتوصل للبرنامج اللي ربطته، وهو بيبعتها لمزوّد النموذج. محتوى ملفاتك ما بيوصل للنموذج أبداً."
+msgstr ""
+
+#: ui/app.slint
+msgid "شو بيقدر يعمل؟"
+msgstr ""
+
+#: ui/app.slint
+msgid "يلاقي أي ملف أو مجلد بالاسم بلحظة — «وين ملف الفاتورة تبع 2024؟»"
+msgstr ""
+
+#: ui/app.slint
+msgid "يقلّك شو آكل المساحة: أكبر المجلدات والملفات وأنواعها"
+msgstr ""
+
+#: ui/app.slint
+msgid "يقترح خطة تنظيف: الكاش، الملفات المؤقتة، الملفات المنسية والمكررة"
+msgstr ""
+
+#: ui/app.slint
+msgid "يشوف البرامج المثبتة وأحجامها"
+msgstr ""
+
+#: ui/app.slint
+msgid "يفحص الجهاز: المعالج، الرام، صحة الأقراص وحرارتها"
+msgstr ""
+
+#: ui/app.slint
+msgid "يفتحلك مجلد أي ملف، ويعيد فحص الديسك لما يلزم"
+msgstr ""
+
+#: ui/app.slint
+msgid "ما في بهالربط: الحذف النهائي لملفاتك، إزالة البرامج، والتحكم عن بعد."
+msgstr ""
+
+#: ui/app.slint
+msgid "الربط مع الذكاء الاصطناعي"
+msgstr ""
+
+#: ui/app.slint
+msgid "اربط «رتّب» مع Claude Code أو أي نموذج ذكاء اصطناعي، واسأله بالحكي العادي عن ملفاتك ومساحة جهازك. هو بيسأل «رتّب» وبيجاوبك بلحظة، بدون ما يفتّش الديسك من أول وجديد."
+msgstr ""
+
+#: ui/app.slint
+msgid "افتح الترمينال (PowerShell أو Terminal) والصق هالسطر مرة وحدة. بعدها افتح Claude Code واسأله: «شو أكبر الملفات عندي؟» أو «نظّفلي الجهاز»."
+msgstr ""
+
+#: ui/app.slint
+msgid "انسخ الأمر"
+msgstr ""
+
+#: ui/app.slint
+msgid "للتأكد إنه زبط: اكتب claude mcp list ولازم تشوف rattib وجنبها Connected. وإذا نقلت ملف «رتّب» لمكان تاني، أعد هالخطوة."
+msgstr ""
+
+#: ui/app.slint
+msgid "أي برنامج بيدعم MCP"
+msgstr ""
+
+#: ui/app.slint
+msgid "لبرامج متل Claude Desktop و Cursor و VS Code و Windsurf: ضيف هالجزء على ملف إعدادات MCP تبع البرنامج، وأعد تشغيله."
+msgstr ""
+
+#: ui/app.slint
+msgid "انسخ الإعداد"
+msgstr ""
+
+#: ui/app.slint
+msgid "أي نموذج تاني (Function calling)"
+msgstr ""
+
+#: ui/app.slint
+msgid "لأي نموذج بيدعم الأدوات (OpenAI و Gemini و Ollama وغيرهم): السطر الأول بيطبع تعريف الأدوات بصيغة JSON لتعطيه للنموذج، والتاني بينفّذ الأداة اللي طلبها وبيرجّع النتيجة JSON."
+msgstr ""
+
+#: ui/app.slint
+msgid "انسخ"
+msgstr ""
+
+#: ui/app.slint
+msgid "عم نستنى أول صورة من الشاشة…"
+msgstr ""
+
+#: ui/app.slint
+msgid "اقطع الاتصال"
+msgstr ""
+
+#: ui/app.slint
+msgid "اطلع من ملء الشاشة"
+msgstr ""
+
+#: ui/app.slint
+msgid "ملء الشاشة"
+msgstr ""
+
+#: ui/app.slint
+msgid "أرسل ملفات"
+msgstr ""
+
+#: ui/app.slint
+msgid "الحافظة المشتركة"
+msgstr ""
+
+#: ui/app.slint
+msgid "الحجم الأصلي 1:1"
+msgstr ""
+
+#: ui/app.slint
+msgid "اقطع"
+msgstr ""
+
+#: ui/app.slint
+msgid "أرسل ملف"
+msgstr ""
+
+#: ui/app.slint
+msgid "«{}» متصل بجهازك ويقدر يتحكم فيه"
+msgstr ""
+
+#: ui/app.slint
+msgid "احذف نهائياً"
+msgstr ""
+
+#: ui/app.slint
+msgid "انقل لسلة المحذوفات"
+msgstr ""
+
+#: ui/app.slint
+msgid "إلغاء التحديد"
+msgstr ""
+
+#: ui/app.slint
+msgid "دوّر على أي ملف، صورة أو مجلد…   (مثال: عرس  ·  ⁦*.pdf⁩  ·  فاتورة 2024)"
+msgstr ""
+
+#: ui/app.slint
+msgid "عم نحمّل الفهرس المحفوظ…"
+msgstr ""
+
+#: ui/app.slint
+msgid "الذكاء الاصطناعي بده يحذف هدول نهائياً"
+msgstr ""
+
+#: ui/app.slint
+msgid "الذكاء الاصطناعي بده ينقل هدول لسلة المحذوفات"
+msgstr ""
+
+#: ui/app.slint
+msgid "الحذف نهائي وما بيرجع. علّم بس على اللي إنت موافق عليه."
+msgstr ""
+
+#: ui/app.slint
+msgid "بترجع من السلة إذا غيّرت رأيك. علّم بس على اللي إنت موافق عليه."
+msgstr ""
+
+#: ui/app.slint
+msgid "علّم على الكل"
+msgstr ""
+
+#: ui/app.slint
+msgid "علّم على شي أول"
+msgstr ""
+
+#: ui/app.slint
+msgid "احذف اللي علّمت عليه"
+msgstr ""
+
+#: ui/app.slint
+msgid "انقل اللي علّمت عليه للسلة"
+msgstr ""
+
+#: ui/app.slint
+msgid "ارفض، لا تحذف شي"
+msgstr ""
+
+#: ui/app.slint
+msgid "رتّب — طلب حذف من الذكاء الاصطناعي"
+msgstr ""
+
+#: ui/app.slint
+msgid "رتّب — منظّف ومستكشف الديسك"
+msgstr ""
+
+#: src/gui.rs
+msgid "هلق"
+msgstr ""
+
+#: src/gui.rs
+msgid "قبل {} دقيقة"
+msgstr ""
+
+#: src/gui.rs
+msgid "قبل {} ساعة"
+msgstr ""
+
+#: src/gui.rs
+msgid "قبل {} يوم"
+msgstr ""
+
+#: src/gui.rs
+msgid "قبل {} شهر"
+msgstr ""
+
+#: src/gui.rs
+msgid "قبل {} سنة"
+msgstr ""
+
+#: src/gui.rs
+msgid "الكل"
+msgstr ""
+
+#: src/gui.rs
+msgid "مجلدات"
+msgstr ""
+
+#: src/gui.rs
+msgid "صور"
+msgstr ""
+
+#: src/gui.rs
+msgid "فيديو"
+msgstr ""
+
+#: src/gui.rs
+msgid "صوت"
+msgstr ""
+
+#: src/gui.rs
+msgid "مستندات"
+msgstr ""
+
+#: src/gui.rs
+msgid "مضغوط وصور أقراص"
+msgstr ""
+
+#: src/gui.rs
+msgid "برامج تثبيت"
+msgstr ""
+
+#: src/gui.rs
+msgid "غير ذلك"
+msgstr ""
+
+#: src/gui.rs
+msgid "لازم تفحص الديسك أول مرة — من الصفحة الرئيسية."
+msgstr ""
+
+#: src/gui.rs
+msgid "الفهرس تغيّر بعد فحص جديد. حدّثنا الصفحة."
+msgstr ""
+
+#: src/gui.rs
+msgid "في عملية شغالة هلق، استنى لحظة وجرّب كمان مرة."
+msgstr ""
+
+#: src/gui.rs
+msgid "الفحص شغال أصلاً."
+msgstr ""
+
+#: src/gui.rs
+msgid "انلغت العملية."
+msgstr ""
+
+#: src/gui.rs
+msgid "حدّد شي أول."
+msgstr ""
+
+#: src/gui.rs
+msgid "المسار مش موجود: {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "جذر القرص — ممنوع حذفه"
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات نظام ويندوز — الحذف اليدوي بخرب الجهاز"
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات برنامج مثبت — احذفه من «البرامج المثبتة»"
+msgstr ""
+
+#: src/gui.rs
+msgid "ملف أو مجلد أساسي للنظام"
+msgstr ""
+
+#: src/gui.rs
+msgid "مجلد أساسي للمستخدم — احذف اللي جواته مش المجلد نفسه"
+msgstr ""
+
+#: src/gui.rs
+msgid "انحذف قسم منه بس (في ملفات مفتوحة أو محمية)"
+msgstr ""
+
+#: src/gui.rs
+msgid "ما انحذف (يمكن مفتوح ببرنامج أو بدو صلاحيات)"
+msgstr ""
+
+#: src/gui.rs
+msgid "{} ملف"
+msgstr ""
+
+#: src/gui.rs
+msgid "على السحابة"
+msgstr ""
+
+#: src/gui.rs
+msgid "محدد {} · {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "تراجع"
+msgstr ""
+
+#: src/gui.rs
+msgid "عم نفحص…"
+msgstr ""
+
+#: src/gui.rs
+msgid "عم نحمّل الفهرس…"
+msgstr ""
+
+#: src/gui.rs
+msgid "{} ملف مفهرس"
+msgstr ""
+
+#: src/gui.rs
+msgid "آخر فحص: {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "ما في فهرس لسا"
+msgstr ""
+
+#: src/gui.rs
+msgid "افحص الديسك أول مرة."
+msgstr ""
+
+#: src/gui.rs
+msgid "عم نفحص {}{}"
+msgstr ""
+
+#: src/gui.rs
+msgid "، "
+msgstr ""
+
+#: src/gui.rs
+msgid "من {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "حجم"
+msgstr ""
+
+#: src/gui.rs
+msgid "قرص خارجي"
+msgstr ""
+
+#: src/gui.rs
+msgid "قرص محلي"
+msgstr ""
+
+#: src/gui.rs
+msgid " · خارجي"
+msgstr ""
+
+#: src/gui.rs
+msgid " · شبكة"
+msgstr ""
+
+#: src/gui.rs
+msgid "فاضي {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "عم نقارن المحتوى كامل…"
+msgstr ""
+
+#: src/gui.rs
+msgid "عم نقارن بداية الملفات…"
+msgstr ""
+
+#: src/gui.rs
+msgid "{} من {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "خلص الفحص: {} ملف خلال {} ثانية ✓"
+msgstr ""
+
+#: src/gui.rs
+msgid "انتسخ ✓ الصقه وين ما بدك"
+msgstr ""
+
+#: src/gui.rs
+msgid "تمام: الذكاء الاصطناعي صار بيقدر يطلب الحذف، وما بينحذف شي إلا بموافقتك"
+msgstr ""
+
+#: src/gui.rs
+msgid "تمام: الذكاء الاصطناعي رجع للقراءة بس"
+msgstr ""
+
+#: src/gui.rs
+msgid "قرصك شبه معبّى — خلّينا نفضّيه"
+msgstr ""
+
+#: src/gui.rs
+msgid "قرصك قرب يتعبّى"
+msgstr ""
+
+#: src/gui.rs
+msgid "قرصك بخير"
+msgstr ""
+
+#: src/gui.rs
+msgid "الحجم الكلي {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "+{} من خطة التنظيف"
+msgstr ""
+
+#: src/gui.rs
+msgid "حدّد شي من الخطة"
+msgstr ""
+
+#: src/gui.rs
+msgid "{} ما قدرنا نشوفها (ملفات نظام وبرامج محمية)"
+msgstr ""
+
+#: src/gui.rs
+msgid "{} عناصر بالخطة"
+msgstr ""
+
+#: src/gui.rs
+msgid "نظّف {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "ما في شي محدد"
+msgstr ""
+
+#: src/gui.rs
+msgid "{} عنصر صغير"
+msgstr ""
+
+#: src/gui.rs
+msgid " من «{}»"
+msgstr ""
+
+#: src/gui.rs
+msgid " · {} ملف"
+msgstr ""
+
+#: src/gui.rs
+msgid " · آمن للحذف"
+msgstr ""
+
+#: src/gui.rs
+msgid " · بدها مراجعة"
+msgstr ""
+
+#: src/gui.rs
+msgid "~ المجلد الشخصي"
+msgstr ""
+
+#: src/gui.rs
+msgid "هذا الكمبيوتر"
+msgstr ""
+
+#: src/gui.rs
+msgid "باقي الملفات"
+msgstr ""
+
+#: src/gui.rs
+msgid "# رتّب — سكربت تنظيف. راجعه قبل ما تشغّله في PowerShell."
+msgstr ""
+
+#: src/gui.rs
+msgid "powercfg /hibernate off   # بحتاج PowerShell كمسؤول"
+msgstr ""
+
+#: src/gui.rs
+msgid "# … و {} ملف كمان (نظّفهم من البرنامج)"
+msgstr ""
+
+#: src/gui.rs
+msgid "انتسخ السكربت ✓ الصقه بـ PowerShell وراجعه قبل التشغيل"
+msgstr ""
+
+#: src/gui.rs
+msgid "حفظنا السكربت هون: {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "تنظيف {} عناصر — {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "الحذف هون نهائي وبيرجّع المساحة فوراً. الملفات المفتوحة ببرامج ثانية بنتخطاها."
+msgstr ""
+
+#: src/gui.rs
+msgid "في {} عناصر من «راجع أول»: {}. تأكد إنك ما بدك إياهم."
+msgstr ""
+
+#: src/gui.rs
+msgid "نظّف"
+msgstr ""
+
+#: src/gui.rs
+msgid "عم ننظّف… لا تسكّر البرنامج"
+msgstr ""
+
+#: src/gui.rs
+msgid "تمام! رجعلك {} ✓{}"
+msgstr ""
+
+#: src/gui.rs
+msgid " (تخطّينا {} ملف مستخدم أو محمي)"
+msgstr ""
+
+#: src/gui.rs
+msgid "ملف السبات (hiberfil.sys)"
+msgstr ""
+
+#: src/gui.rs
+msgid "حجمه قد حجم الرام تقريباً. إذا ما بتستخدم «السبات» فيك توقفه وترجعلك المساحة كلها."
+msgstr ""
+
+#: src/gui.rs
+msgid "الذاكرة الافتراضية (pagefile.sys)"
+msgstr ""
+
+#: src/gui.rs
+msgid "ويندوز بيستخدمه لما الرام تتعبى. لا تحذفه — ويندوز بيدير حجمه لحاله."
+msgstr ""
+
+#: src/gui.rs
+msgid "ملف نظام صغير. اتركه."
+msgstr ""
+
+#: src/gui.rs
+msgid "نسخة ويندوز القديمة (Windows.old)"
+msgstr ""
+
+#: src/gui.rs
+msgid "بتنعمل بعد كل ترقية كبيرة. إذا كل شي شغال تمام، احذفها من إعدادات التخزين ← الملفات المؤقتة."
+msgstr ""
+
+#: src/gui.rs
+msgid "سلة المحذوفات"
+msgstr ""
+
+#: src/gui.rs
+msgid "كل شي فيها لسا حاجز مساحة. فرّغها من «تنظيف سريع»."
+msgstr ""
+
+#: src/gui.rs
+msgid "نسخ احتياطية للنظام. فيك تقلّل المساحة المخصصة إلها من إعدادات «حماية النظام»."
+msgstr ""
+
+#: src/gui.rs
+msgid "مكوّنات ويندوز (WinSxS)"
+msgstr ""
+
+#: src/gui.rs
+msgid "حجمها الحقيقي أقل من المعروض. لا تحذف منها شي بإيدك — استخدم زر تنظيف المكوّنات."
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات ضرورية لتحديث وإزالة البرامج. لا تحذفها بإيدك."
+msgstr ""
+
+#: src/gui.rs
+msgid "تحديثات ويندوز"
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات التحديثات المنزّلة. نظّفها من «تنظيف سريع» (بدها صلاحيات مسؤول)."
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات مؤقتة للنظام. نظّفها من «تنظيف سريع»."
+msgstr ""
+
+#: src/gui.rs
+msgid "التنزيلات"
+msgstr ""
+
+#: src/gui.rs
+msgid "عادةً مليانة ملفات تثبيت وملفات نزّلتها ونسيتها. أول مكان يستاهل ترتّبه."
+msgstr ""
+
+#: src/gui.rs
+msgid "سطح المكتب"
+msgstr ""
+
+#: src/gui.rs
+msgid "المستندات"
+msgstr ""
+
+#: src/gui.rs
+msgid "الصور"
+msgstr ""
+
+#: src/gui.rs
+msgid "الفيديوهات"
+msgstr ""
+
+#: src/gui.rs
+msgid "الموسيقى"
+msgstr ""
+
+#: src/gui.rs
+msgid "الملفات اللي على السحابة بس ما بتاخد مساحة."
+msgstr ""
+
+#: src/gui.rs
+msgid "بيانات البرامج (AppData\\Local)"
+msgstr ""
+
+#: src/gui.rs
+msgid "هون البرامج بتخزن الكاش والإعدادات. انتبه: حذف مجلد برنامج بيمسح إعداداته."
+msgstr ""
+
+#: src/gui.rs
+msgid "بيانات البرامج (AppData\\Roaming)"
+msgstr ""
+
+#: src/gui.rs
+msgid "إعدادات وبيانات البرامج. افتحها وشوف مين الأكبر."
+msgstr ""
+
+#: src/gui.rs
+msgid "بيانات تطبيقات المتجر"
+msgstr ""
+
+#: src/gui.rs
+msgid "غالباً واتساب أو تيمز أو ألعاب. نظّف الوسائط من داخل التطبيق نفسه أحسن."
+msgstr ""
+
+#: src/gui.rs
+msgid "الملفات المؤقتة (Temp)"
+msgstr ""
+
+#: src/gui.rs
+msgid "آمنة للحذف. نظّفها من «تنظيف سريع»."
+msgstr ""
+
+#: src/gui.rs
+msgid "بدون امتداد"
+msgstr ""
+
+#: src/gui.rs
+msgid "اعرض جوّاته"
+msgstr ""
+
+#: src/gui.rs
+msgid "أوقف السبات"
+msgstr ""
+
+#: src/gui.rs
+msgid "إعدادات حماية النظام"
+msgstr ""
+
+#: src/gui.rs
+msgid "نظّف المكوّنات (DISM)"
+msgstr ""
+
+#: src/gui.rs
+msgid "{} نتيجة · {}{}"
+msgstr ""
+
+#: src/gui.rs
+msgid " · بنعرض أول {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "بنعرض الأكبر بس: {} من {} مجلد و {} من {} ملف"
+msgstr ""
+
+#: src/gui.rs
+msgid "بنعرض أكبر {} ملف"
+msgstr ""
+
+#: src/gui.rs
+msgid "اضغط «دوّر على المكرر». بياخد شوي وقت حسب عدد الملفات."
+msgstr ""
+
+#: src/gui.rs
+msgid "ما في ملفات مكررة بهالحجم 👌"
+msgstr ""
+
+#: src/gui.rs
+msgid "{} نسخ بحجم {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "بتوفّر {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "الملفات اللي حذفتها لسا هون وحاجزة مساحة. بعد التفريغ ما فيك ترجّعها."
+msgstr ""
+
+#: src/gui.rs
+msgid "الملفات المؤقتة للبرامج"
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات بتعملها البرامج وبتنساها. آمنة للحذف، والملفات المستخدمة هلق بنتخطاها."
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات ويندوز المؤقتة"
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات مؤقتة للنظام نفسه."
+msgstr ""
+
+#: src/gui.rs
+msgid "كاش المتصفحات"
+msgstr ""
+
+#: src/gui.rs
+msgid "Chrome وEdge وBrave وFirefox وOpera. ما بيمسح كلمات السر ولا السجل ولا تسجيل الدخول."
+msgstr ""
+
+#: src/gui.rs
+msgid "حزم البرامج المنزّلة"
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات التثبيت اللي نزّلها مدير الحزم (apt أو dnf أو pacman) وخلص منها. بتنزل من جديد إذا لزمت."
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات تحديثات ويندوز المنزّلة"
+msgstr ""
+
+#: src/gui.rs
+msgid "تحديثات تنزّلت وتثبّتت. ويندوز بينزّلها من جديد إذا احتاجها."
+msgstr ""
+
+#: src/gui.rs
+msgid "تقارير الأعطال"
+msgstr ""
+
+#: src/gui.rs
+msgid "ملفات بتنعمل لما برنامج أو النظام يعلّق. ما إلها فايدة للمستخدم العادي."
+msgstr ""
+
+#: src/gui.rs
+msgid "كاش التطبيقات"
+msgstr ""
+
+#: src/gui.rs
+msgid "Spotify وDiscord وTeams وSlack وVS Code وكاش كرت الشاشة. بيرجع ينبني لحاله."
+msgstr ""
+
+#: src/gui.rs
+msgid "كاش أدوات البرمجة"
+msgstr ""
+
+#: src/gui.rs
+msgid "npm وpip وyarn وNuGet وGradle وCargo. بينزل من جديد وقت الحاجة."
+msgstr ""
+
+#: src/gui.rs
+msgid "فاضي"
+msgstr ""
+
+#: src/gui.rs
+msgid "المحدد: {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "غير معروف"
+msgstr ""
+
+#: src/gui.rs
+msgid "و {} غيرهم…"
+msgstr ""
+
+#: src/gui.rs
+msgid "{} — {} عنصر ({})"
+msgstr ""
+
+#: src/gui.rs
+msgid "حذف نهائي"
+msgstr ""
+
+#: src/gui.rs
+msgid "نقل لسلة المحذوفات"
+msgstr ""
+
+#: src/gui.rs
+msgid "الحذف النهائي بيحرر المساحة فوراً، بس ما فيك ترجّع الملفات بعدين."
+msgstr ""
+
+#: src/gui.rs
+msgid "الملفات بتضل بسلة المحذوفات وفيك ترجّعها. المساحة ما بترجع إلا لما تفرّغ السلة (من «تنظيف سريع»)."
+msgstr ""
+
+#: src/gui.rs
+msgid "بعض العناصر داخل AppData — هاي بيانات برامج. حذفها ممكن يمسح إعدادات أو ملفات البرنامج."
+msgstr ""
+
+#: src/gui.rs
+msgid "انقل للسلة"
+msgstr ""
+
+#: src/gui.rs
+msgid "عم نحذف {} عنصر…"
+msgstr ""
+
+#: src/gui.rs
+msgid "انحذف {} عنصر ورجعلك {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "انتقل {} عنصر لسلة المحذوفات ({}). فرّغ السلة لترجع المساحة."
+msgstr ""
+
+#: src/gui.rs
+msgid "هدول ما انحذفوا:"
+msgstr ""
+
+#: src/gui.rs
+msgid "هاي العملية بدها صلاحيات المسؤول"
+msgstr ""
+
+#: src/gui.rs
+msgid "بنعيد تشغيل البرنامج كمسؤول (ويندوز رح يسألك موافقة)، وبعدها جرّب كمان مرة."
+msgstr ""
+
+#: src/gui.rs
+msgid "إيقاف وضع السبات؟"
+msgstr ""
+
+#: src/gui.rs
+msgid "بينحذف ملف hiberfil.sys وبترجع مساحته. بيختفي خيار «السبات» وبيتوقف «التشغيل السريع» — الجهاز بيشتغل عادي. فيك ترجّعه بأي وقت بالأمر powercfg /h on."
+msgstr ""
+
+#: src/gui.rs
+msgid "أوقفه"
+msgstr ""
+
+#: src/gui.rs
+msgid "عم نعيد التشغيل كمسؤول…"
+msgstr ""
+
+#: src/gui.rs
+msgid "رح تنفتح نافذة البرنامج من جديد بعد ثواني."
+msgstr ""
+
+#: src/gui.rs
+msgid "تم إيقاف السبات ✓ أعد الفحص لتشوف المساحة الجديدة"
+msgstr ""
+
+#: src/gui.rs
+msgid "فتحنا نافذة DISM — خليها لحد ما تخلص (عدة دقائق)"
+msgstr ""
+
+#: src/gui.rs
+msgid "تمام! صار في اختصار لـ«رتّب» على سطح المكتب وبقائمة ابدأ ✓"
+msgstr ""
+
+#: src/gui.rs
+msgid "تمام! «رتّب» صار بقائمة البرامج ✓"
+msgstr ""
+
+#: src/gui.rs
+msgid "اختار قرص واحد على الأقل"
+msgstr ""
+
+#: src/gui.rs
+msgid "حدّد شي أول"
+msgstr ""
+
+#: src/gui.rs
+msgid "تنظيف {} أقسام — {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "الملفات المؤقتة والكاش بينحذفوا نهائياً. اللي مستخدم هلق بنتخطاه."
+msgstr ""
+
+#: src/gui.rs
+msgid "فتحنا برنامج إزالة «{}». كمّل من نافذته."
+msgstr ""
+
+#: src/gui.rs
+msgid "انشال «{}» ✓"
+msgstr ""
+
+#: src/gui.rs
+msgid "ثبّت «رتّب» على جهازك: اختصار على سطح المكتب وبقائمة ابدأ."
+msgstr ""
+
+#: src/gui.rs
+msgid "ثبّت «رتّب» على جهازك: بيصير بقائمة البرامج."
+msgstr ""
+
+#: src/gui.rs
+msgid "ما قدرنا نفتح النافذة: {}"
+msgstr ""
+
+#: src/gui.rs
+msgid "رتّب لسا شغّال"
+msgstr ""
+
+#: src/gui.rs
+msgid "جهازك جاهز للاتصال. افتح «رتّب» من الأيقونة جنب الساعة، أو اطلع منه من هناك."
+msgstr ""
+
+#: src/gui.rs
+msgid "جهازك جاهز للاتصال. للخروج نهائياً: التحكم عن بعد ← إعدادات الوصول ← «اطلع من رتّب»."
+msgstr ""
+
+#: src/gui.rs
+msgid "رتّب — التحكم عن بعد جاهز"
+msgstr ""
+
+#: src/gui.rs
+msgid "افتح رتّب"
+msgstr ""
+
+#: src/gui.rs
+msgid "تمام ✓ بتقدر تدخل على هالجهاز من أي مكان بالرقم وهالكلمة، بدون ما حدا يوافق. «رتّب» رح يضل شغّال جنب الساعة لما تسكّر النافذة."
+msgstr ""
+
+#: src/gui.rs
+msgid "تمام! رجعلك 13.4 GB ✓"
+msgstr ""
+
+#: src/gui.rs
+msgid "مستندات ووسائط"
+msgstr ""
+
+#: src/gui.rs
+msgid "مشاريع برمجة"
+msgstr ""
+
+#: src/gui.rs
+msgid "أدوات برمجة"
+msgstr ""
+
+#: src/gui.rs
+msgid "ذكاء اصطناعي"
+msgstr ""
+
+#: src/gui.rs
+msgid "كاش ومؤقت"
+msgstr ""
+
+#: src/gui.rs
+msgid "ألعاب"
+msgstr ""
+
+#: src/gui.rs
+msgid "تثبيت ومضغوط"
+msgstr ""
+
+#: src/gui_approve.rs
+msgid "الطلب من: {}"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "عم نعيد قراءة مواصفات الجهاز…"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "مواصفات الجهاز — من برنامج «رتّب»\n"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "صحة الديسك: {}% ({})"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "نسخنا كل المواصفات ✓ الصقها وين ما بدك (Ctrl+V)"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الديسك {}"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "ويندوز بيطلب صلاحيات المسؤول لقراءة صحة بعض الأقراص."
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "هالديسك ما بيعطي معلومات عن صحته (بعض أقراص USB ووحدات RAID ما بتدعمها)."
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "سليم {}"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "مستهلك أو فيه أعطال {}"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "خطر — خذ نسخة احتياطية"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "انتبه"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "ممتاز"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "النسبة من قراءة الديسك نفسه (NVMe). الجزء «المستهلك» هو اللي انصرف من عمر الكتابة اللي بتضمنه الشركة، مش ملفات خربانة."
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "النسبة من قراءة SMART: كم بقي من عمر الديسك حسب الشركة المصنعة."
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "النسبة تقدير من عدد القطاعات التالفة بقراءة SMART. 100% يعني ما في ولا قطاع تالف."
+msgstr ""
+
+#: src/gui_perf.rs
+msgid " في {} قطاع تالف — الأفضل تاخد نسخة احتياطية لملفاتك المهمة."
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الحرارة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "ساعات التشغيل"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "{} ساعة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "بيانات انكتبت عليه"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "بيانات انقرأت منه"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المساحة الاحتياطية"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "قطاعات تالفة (مستبدلة)"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "قطاعات مشكوك فيها"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "أخطاء قراءة/كتابة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "مرات انطفى فجأة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المعالج"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الذاكرة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "{}  ·  صحة {}"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الشبكة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "كرت الشاشة {}"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "كل قطعة بجهازك: المعالج، الذاكرة، كرت الشاشة، الأقراص وصحتها."
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "قراءات مباشرة كل ثانية من عدّادات ويندوز نفسها — نفس مصدر «مدير المهام»."
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "قراءات مباشرة كل ثانية من النظام نفسه: المعالج، الذاكرة، الأقراص والشبكة."
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "نسبة استخدام المعالج"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الاستخدام"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "السرعة الحالية"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "العمليات"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الخيوط"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المقابض"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "مدة التشغيل"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "السرعة الأساسية"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المقابس"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الأنوية"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المعالجات المنطقية"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المحاكاة الافتراضية"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "مفعّلة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "مش مفعّلة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "ذاكرة L1"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "ذاكرة L2"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "ذاكرة L3"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "استخدام الذاكرة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "فاضية"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "مخزّنة مؤقتاً"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "قيد الاستخدام"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المتاح"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المحجوزة (Committed)"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "السرعة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الفتحات المستخدمة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "النوع"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "محجوزة للأجهزة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المثبتة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "نسبة وقت النشاط"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "متوسط زمن الاستجابة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "وقت النشاط"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "سرعة الكتابة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "سرعة القراءة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "السعة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الأقسام"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "استقبال"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "إرسال"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المحوّل"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "سرعة الاتصال"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "نسبة استخدام كرت الشاشة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الذاكرة المشتركة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "ذاكرة الكرت المخصصة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الشاشة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الشركة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الذاكرة المخصصة (VRAM)"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "بتستخدم ذاكرة الجهاز"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "ذاكرة مشتركة من الرام"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "إصدار التعريف"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "تاريخ التعريف"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "النظام"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "نظام التشغيل"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الإصدار"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "رقم البناء"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "تاريخ التثبيت"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "اسم الجهاز"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المستخدم"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الجهاز واللوحة الأم"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الشركة المصنعة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الموديل"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "اللوحة الأم"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الاسم"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الذاكرة (RAM)"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المتاحة لويندوز"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "المتاحة للنظام"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "شريحة {}"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "كرت الشاشة"
+msgstr ""
+
+#: src/gui_perf.rs
+msgid "الدقة ومعدل التحديث"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "وصلك ملف «{}» ✓ لقيته بمجلد التنزيلات ← Rattib"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "انبعت «{}» ✓"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما زبط نقل «{}»"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "هاد مش رمز سيرفر. انسخ السطر اللي بيبلش بـ rattib:// من شاشة السيرفر."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "انحفظ ✓ صار جهازك يستخدم سيرفرك ورقمه قصير. لازم تضيف نفس الرمز على الأجهزة الثانية."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "رجعنا للسيرفرات العامة. رقم جهازك رجع الرقم الطويل."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "كلمة السر الثابتة لازم تكون 8 حروف أو أكثر."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "اختار كلمة سر فيها حروف كمان، مش أرقام بس."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "الكلمتين مش متطابقتين."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "انلغت كلمة السر الثابتة. صار لازم حدا يوافق على كل اتصال."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "«رتّب» رح يشتغل لحاله لما يشتغل ويندوز، مخفي جنب الساعة."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "«رتّب» ما عاد يشتغل لحاله مع ويندوز."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما زبط: {}"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "الاستقبال موقّف — ما حدا بيقدر يتصل بجهازك"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "جاهز — أعطِ الرقم وكلمة السر للي بدو يساعدك"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما قدرنا نوصل لسيرفر الاتصال. تأكد من الإنترنت — منضل نحاول."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "عم نجهّز الاتصال…"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "استنى… ويندوز رح يطلب صلاحية المسؤول."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "تركّبت الخدمة ✓ هلق بتقدر تشوف شاشة صلاحيات المسؤول وشاشة القفل وتتحكم فيهن، وجهازك بيضل متاح حتى قبل ما حدا يفتح «رتّب»."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "انشالت الخدمة. «رتّب» رجع يشارك جهازك من النافذة بس."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما زبط. جرّب مرة ثانية."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما وافقت على صلاحية المسؤول، فما تغيّر شي."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "جلسة Wayland: «رتّب» ما بيقدر يشارك شاشة هالجهاز هلق. إذا بدك حدا يتحكم بجهازك، اختار جلسة «Xorg» من شاشة تسجيل الدخول. الاتصال بأجهزة ثانية شغّال عادي."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما لقينا شاشة نشاركها على هالجهاز."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "اسمح لـ«رتّب» بـ«تسجيل الشاشة»: إعدادات النظام ← الخصوصية والأمان ← تسجيل الشاشة. بعدها سكّر «رتّب» وافتحه من جديد."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "اسمح لـ«رتّب» بـ«تسهيلات الاستخدام» (Accessibility): إعدادات النظام ← الخصوصية والأمان. بعدها سكّر «رتّب» وافتحه من جديد."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "مشاركة شاشة هالجهاز مش مدعومة على هالنظام. الاتصال بأجهزة ثانية شغّال عادي."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "رتّب — رقم جهازي: {}\nكلمة السر: {}\nالسيرفر: {}"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "رتّب — رقم جهازي: {}\nكلمة السر: {}"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "انتسخت معلومات الاتصال ✓ ابعتها للي بدو يساعدك"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "رقم الجهاز مش صحيح. انسخه كامل (52 حرف ورقم) أو الصق الرسالة اللي وصلتك."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "هاد رقم جهازك نفسه 🙂"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما قدرنا نوصل للجهاز. تأكد إنه «رتّب» مفتوح عليه على صفحة «التحكم عن بعد» وإنه متصل بالإنترنت."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "كلمة السر غلط."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "صاحب الجهاز رفض الاتصال (أو ما رد خلال دقيقة)."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "في حدا ثاني متصل بهالجهاز هلق."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "الجهاز موقّف الاستقبال مؤقتاً بسبب محاولات كثيرة بكلمة سر غلط. جرّب بعد 5 دقايق."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "نسخة «رتّب» على الجهاز الثاني مختلفة. حدّثوا الاثنين لآخر نسخة."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما حدا وافق على الجهاز الثاني."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "الجهاز الثاني سكّر الاتصال."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "قطعنا الاتصال للأمان: الجهاز اللي ردّ ما قدر يثبت إنه بيعرف كلمة السر. تأكد من الرقم وكلمة السر وجرّب مرة ثانية."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "هاد رقم قصير من سيرفر خاص. الصق الرسالة اللي وصلتك كاملة (فيها رمز السيرفر)، أو ضيف السيرفر من الإعدادات تحت."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "السيرفر ما بيعرف هالرقم. تأكد منه."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "الجهاز مش متصل هلق. لازم يكون «رتّب» شغّال عليه وعنده إنترنت."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما قدرنا نوصل للسيرفر الخاص. تأكد إنه شغّال وإنه رمز السيرفر صحيح."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "السيرفر الخاص رفض الاتصال. يمكن رمز السيرفر قديم، انسخه من جديد."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "اكتب كلمة السر اللي على الجهاز الثاني."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "عم نتصل…"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما قدرنا نوصل لسيرفرك الخاص. تأكد إنه شغّال وإنه الإنترنت شغّال — منضل نحاول."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "السيرفر الخاص رفض جهازك. يمكن رمز السيرفر قديم، انسخه من جديد."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ما قدرنا نشغّل الاستقبال: {}"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "جهاز ما بنعرف اسمه"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "في حدا بدو يتحكم بجهازك"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "«{}» (الجهاز {}…) بدو يشوف شاشتك ويتحكم بالماوس والكيبورد."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "لا توافق إلا إذا بتعرف هالشخص وإنت اللي طلبت منه المساعدة. ما في بنك ولا شركة بتطلب منك تعمل هيك."
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "اسمح"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "ارفض"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "انتهت مهلة طلب الاتصال"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "«{}» دخل على جهازك بكلمة السر الثابتة"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "«{}» متصل بجهازك هلق"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "انتهت جلسة التحكم بجهازك"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "في محاولات اتصال بكلمة سر غلط — وقفنا الاستقبال 5 دقايق"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "وصلنا ✓ استنى صاحب الجهاز يوافق على الاتصال…"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "مشفّر · اتصال مباشر · {}"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "مشفّر · عبر سيرفر وسيط · {}"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "الشاشة {}"
+msgstr ""
+
+#: src/gui_remote.rs
+msgid "انقطع الاتصال بالجهاز الثاني."
+msgstr ""
+
+#: src/gui_update.rs
+msgid "صار عندك «رتّب» {} (كان {})"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "الخدمة ما تحدّثت"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "«رتّب» تحدّث، بس خدمة رتّب ما تحدّثت لأنه ما انعطت موافقة المسؤول. من التحكم عن بعد ← إعدادات الوصول: شيل الخدمة وركّبها من جديد."
+msgstr ""
+
+#: src/gui_update.rs
+msgid "عم نتطلّع إذا في نسخة جديدة…"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "ما قدرنا نتطلّع على التحديثات"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "بتقدر تشوف آخر نسخة هون: {}"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "في نسخة جديدة من «رتّب»: {}"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "فيها تحسينات وتصليحات."
+msgstr ""
+
+#: src/gui_update.rs
+msgid "خدمة رتّب كمان رح تتحدّث، وويندوز رح يطلب موافقة المسؤول."
+msgstr ""
+
+#: src/gui_update.rs
+msgid "النسخة اللي عندك: {}"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "حجم التحميل: {}"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "النسخة موقّعة، و«رتّب» بيتأكد من التوقيع قبل ما يركّبها."
+msgstr ""
+
+#: src/gui_update.rs
+msgid "حدّث هلق"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "لاحقاً"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "عندك آخر نسخة ({})"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "«رتّب» بيتطلّع لحاله على النسخ الجديدة كل كم ساعة، وبيسألك قبل ما يحدّث."
+msgstr ""
+
+#: src/gui_update.rs
+msgid "الفحص التلقائي مطفي: «رتّب» ما بيتطلّع على النسخ الجديدة إلا لما تكبس «تحقق من التحديثات»."
+msgstr ""
+
+#: src/gui_update.rs
+msgid "وقّف الفحص التلقائي"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "شغّل الفحص التلقائي"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "رح يتطلّع «رتّب» على النسخ الجديدة لحاله"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "وقّفنا الفحص التلقائي على النسخ الجديدة"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "عم ننزّل النسخة {}… {}%"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "عم نركّب النسخة الجديدة…"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "عم نفتح النسخة الجديدة…"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "تحدّث «رتّب»، بس ما قدرنا نفتحه من جديد"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "سكّره وافتحه إنت لتشتغل النسخة الجديدة."
+msgstr ""
+
+#: src/gui_update.rs
+msgid "نزّلنا النسخة الجديدة"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "انفتح ملف التثبيت: اسحب «رتّب» لمجلد Applications مكان القديم، وبعدها افتحه من جديد."
+msgstr ""
+
+#: src/gui_update.rs
+msgid "ما زبط التحديث، وما تغيّر شي"
+msgstr ""
+
+#: src/gui_update.rs
+msgid "بتقدر تنزّلها بإيدك من: {}"
+msgstr ""
+
+#: src/main.rs
+msgid "صار خطأ غير متوقع و«رتّب» لازم يسكّر.\n\nالتفاصيل انحفظت هون (ابعتها للمطوّر):\n{}\n\n{}"
+msgstr ""
+
+#: src/platform.rs
+msgid "اختار المجلد اللي بدك تفحصه"
+msgstr ""
+
+#: src/platform.rs
+msgid "اختار الملفات اللي بدك تبعتها"
+msgstr ""
+
+#: src/platform.rs
+msgid "ما قدرنا ننسخ البرنامج: {}"
+msgstr ""
+
+#: src/platform.rs
+msgid "ما قدرنا نحطّ النسخة الجديدة مكان القديمة ({}). سكّر أي برنامج عم يستخدم «رتّب» (متل Claude) وجرّب كمان مرة."
+msgstr ""
+
+#: src/platform.rs
+msgid "ما قدرنا نعمل المجلد {}: {}"
+msgstr ""
+
+#: src/platform.rs
+msgid "رتّب - منظّف ومستكشف الديسك"
+msgstr ""
+
+#: src/platform.rs
+msgid "ما قدرنا نعمل الاختصار: {}"
+msgstr ""
+
+#: src/recs.rs
+msgid "الملفات المؤقتة"
+msgstr ""
+
+#: src/recs.rs
+msgid "Chrome، Edge، Brave، Firefox، Opera"
+msgstr ""
+
+#: src/recs.rs
+msgid "تحديثات ويندوز المنزّلة"
+msgstr ""
+
+#: src/recs.rs
+msgid "CrashDumps، WER، Minidump"
+msgstr ""
+
+#: src/recs.rs
+msgid "Spotify، Discord، Teams، Slack، كرت الشاشة"
+msgstr ""
+
+#: src/recs.rs
+msgid "كاش npm"
+msgstr ""
+
+#: src/recs.rs
+msgid "كاش Yarn و pnpm"
+msgstr ""
+
+#: src/recs.rs
+msgid "كاش pip و uv"
+msgstr ""
+
+#: src/recs.rs
+msgid "كاش Gradle"
+msgstr ""
+
+#: src/recs.rs
+msgid "كاش NuGet"
+msgstr ""
+
+#: src/recs.rs
+msgid "كاش Cargo"
+msgstr ""
+
+#: src/recs.rs
+msgid "مخرجات البناء بمشاريعك"
+msgstr ""
+
+#: src/recs.rs
+msgid "{} مجلد: ‎.next، .turbo، target، __pycache__…"
+msgstr ""
+
+#: src/recs.rs
+msgid "{} عنصر حاذفهم ولسا حاجزين مساحة"
+msgstr ""
+
+#: src/recs.rs
+msgid "ملفات تثبيت ومضغوطات بالتنزيلات"
+msgstr ""
+
+#: src/recs.rs
+msgid "~\\Downloads · أقدم من شهر"
+msgstr ""
+
+#: src/recs.rs
+msgid "ملفات كبيرة منسية"
+msgstr ""
+
+#: src/recs.rs
+msgid "أكبر من 200 MB وما انعدّلت من سنتين"
+msgstr ""
+
+#: src/recs.rs
+msgid "node_modules بمشاريع نايمة"
+msgstr ""
+
+#: src/recs.rs
+msgid "مشاريع ما انلمست من 3 شهور — بترجع بـ npm install"
+msgstr ""
+
+#: src/recs.rs
+msgid "Android SDK والمحاكيات"
+msgstr ""
+
+#: src/recs.rs
+msgid "نماذج الذكاء الاصطناعي"
+msgstr ""
+
+#: src/recs.rs
+msgid "Ollama، LM Studio، Hugging Face"
+msgstr ""
+
+#: src/recs.rs
+msgid "وسائط واتساب"
+msgstr ""
+
+#: src/recs.rs
+msgid "صور وفيديوهات وملفات المحادثات"
+msgstr ""
+
+#: src/recs.rs
+msgid "تنزيلات تيليجرام"
+msgstr ""
+
+#: src/recs.rs
+msgid "نسخ مكررة"
+msgstr ""
+
+#: src/recs.rs
+msgid "{} نسخة زايدة (بنخلّي الأقدم من كل ملف)"
+msgstr ""
+
+#: src/recs.rs
+msgid "بيتوقف وضع السبات والتشغيل السريع"
+msgstr ""
+
+#: src/recs.rs
+msgid "نسخة ويندوز القديمة"
+msgstr ""
+
+#: src/recs.rs
+msgid "Windows.old — بتنحذف من إعدادات التخزين"
+msgstr ""
+
+#: src/service.rs
+msgid "«{}» (الجهاز {}…) بدو يشوف شاشتك ويتحكم بالماوس والكيبورد.\n\nلا توافق إلا إذا بتعرف هالشخص وإنت اللي طلبت منه المساعدة.\n\nبتسمح؟"
+msgstr ""
+
+#: src/service.rs
+msgid "ما قدرنا نركّب خدمة رتّب: {}"
+msgstr ""
+
+#: src/service.rs
+msgid "لازم صلاحية المسؤول"
+msgstr ""
+
+#: src/update.rs
+msgid "توقيع التحديث مش مقروء، فتجاهلنا قائمة التحديث."
+msgstr ""
+
+#: src/update.rs
+msgid "قائمة التحديث مش موقّعة بمفتاح «رتّب»، فتجاهلناها."
+msgstr ""
+
+#: src/update.rs
+msgid "قائمة التحديث مش مقروءة."
+msgstr ""
+
+#: src/update.rs
+msgid "قائمة التحديث مش لـ«رتّب»."
+msgstr ""
+
+#: src/update.rs
+msgid "قائمة التحديث ناقصة لهالجهاز."
+msgstr ""
+
+#: src/update.rs
+msgid "قائمة التحديث أكبر من اللازم."
+msgstr ""
+
+#: src/update.rs
+msgid "قائمة التحديث ما إلها توقيع، فتجاهلناها."
+msgstr ""
+
+#: src/update.rs
+msgid "الملف اللي نزل مش مطابق لقائمة التحديث الموقّعة (الحجم أو SHA-256)، فمسحناه وما ركّبنا شي."
+msgstr ""
+
+#: src/update.rs
+msgid "ملف التحديث اللي نزل مش موجود."
+msgstr ""
+
+#: src/update.rs
+msgid "ممكن ما في صلاحية نبدّله. نزّل النسخة الجديدة بإيدك."
+msgstr ""
+

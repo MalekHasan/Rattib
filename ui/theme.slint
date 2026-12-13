@@ -1,0 +1,287 @@
+// Colours, fonts and small building blocks shared by every page.
+// The UI is right-to-left: rows are written in visual left->right order,
+// so the item that should appear on the right comes LAST in a HorizontalLayout.
+
+import { Palette } from "std-widgets.slint";
+
+export global Theme {
+    // follows Windows until the user picks a theme (AppWindow.set-scheme)
+    out property <bool> dark: Palette.color-scheme == ColorScheme.dark;
+    // reading direction of the current language
+    in-out property <bool> rtl: true;
+    out property <TextHorizontalAlignment> start: rtl ? TextHorizontalAlignment.right : TextHorizontalAlignment.left;
+    out property <TextHorizontalAlignment> end: rtl ? TextHorizontalAlignment.left : TextHorizontalAlignment.right;
+    // ---- responsive layout: the window's size (set by the shell) and what follows from it
+    in-out property <length> ww: 1280px;
+    in-out property <length> wh: 800px;
+    in-out property <bool> full: false; // remote view in full screen: no sidebar
+    /// the sidebar shrinks to a strip of icons
+    out property <bool> rail: ww < 1120px;
+    out property <length> side-w: full ? 0px : rail ? 62px : 236px;
+    /// room left for the page
+    out property <length> cw: ww - side-w;
+    /// cards that sit side by side go under each other
+    out property <bool> narrow: cw < 900px;
+    out property <bool> tight: cw < 640px;
+    out property <bool> short: wh < 720px;
+    out property <length> pad: full ? 6px : cw < 900px ? 14px : 26px;
+    in-out property <string> font: "Segoe UI";
+    in-out property <string> mono: "Consolas";
+    in-out property <image> hatch;
+    in-out property <image> dots;
+
+    out property <color> bg: dark ? #0e1116 : #f4f5f7;
+    out property <color> panel: dark ? #161a21 : #ffffff;
+    out property <color> panel2: dark ? #1b2028 : #fafbfc;
+    out property <color> ink: dark ? #e9ecf1 : #151a21;
+    out property <color> muted: dark ? #9aa4b2 : #667085;
+    out property <color> faint: dark ? #6b7280 : #98a2b3;
+    out property <color> line: dark ? #252b35 : #e7e9ee;
+    out property <color> accent: dark ? #27c08f : #0b8f67;
+    out property <color> accent-soft: dark ? #11322a : #e6f5ef;
+    out property <color> accent-ink: dark ? #06261c : #ffffff;
+    out property <color> danger: dark ? #f97066 : #d92d20;
+    out property <color> danger-soft: dark ? #3b1d1b : #fdeceb;
+    out property <color> warn: dark ? #fdb022 : #a15c07;
+    out property <color> warn-soft: dark ? #3a2b12 : #fef3e2;
+    out property <color> safe: #16a34a;
+    out property <color> review: #ea7a0c;
+    out property <color> info: dark ? #84adff : #2e5bd8;
+}
+
+// ------------------------------------------------------------------ icons
+export component Icon inherits Path {
+    in property <string> name: "file";
+    in property <color> tint: Theme.muted;
+    width: 18px;
+    height: 18px;
+    viewbox-width: 24;
+    viewbox-height: 24;
+    stroke: tint;
+    stroke-width: 1.7px;
+    fill: transparent;
+    stroke-line-cap: round;
+    stroke-line-join: round;
+    commands: name == "home" ? "M3 11 L12 3 L21 11 M5 10 V20 H19 V10"
+        : name == "dash" ? "M3 3h7v9H3z M14 3h7v5h-7z M14 12h7v9h-7z M3 16h7v5H3z"
+        : name == "search" ? "M11 4 a7 7 0 1 0 0.01 0 M21 21 L16 16"
+        : name == "pie" ? "M21 12 A9 9 0 1 1 12 3 V12 Z M15 3.5 A9 9 0 0 1 20.5 9 H15 Z"
+        : name == "bars" ? "M4 20 V10 M10 20 V4 M16 20 V13 M2 20 H22"
+        : name == "clock" ? "M12 3 a9 9 0 1 0 0.01 0 M12 7 V12 L15 14"
+        : name == "copy" ? "M8 8 h13 v13 h-13 z M16 8 V5 a2 2 0 0 0 -2 -2 H5 a2 2 0 0 0 -2 2 v9 a2 2 0 0 0 2 2 h3"
+        : name == "sparkle" ? "M12 3 L13.8 7.7 L18.5 9.5 L13.8 11.3 L12 16 L10.2 11.3 L5.5 9.5 L10.2 7.7 Z M19 15 L19.9 17.1 L22 18 L19.9 18.9 L19 21 L18.1 18.9 L16 18 L18.1 17.1 Z"
+        : name == "apps" ? "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"
+        : name == "folder" ? "M3 7 a2 2 0 0 1 2 -2 h4 l2 2 h8 a2 2 0 0 1 2 2 v9 a2 2 0 0 1 -2 2 H5 a2 2 0 0 1 -2 -2 z"
+        : name == "drive" ? "M2 13 h20 v8 H2 z M6 17 h0.01 M2 13 L5 5 H19 L22 13"
+        : name == "image" ? "M3 3 h18 v18 H3 z M9 7 a2 2 0 1 0 0.01 0 M21 15 L16 10 L5 21"
+        : name == "video" ? "M2 5 h15 v14 H2 z M17 10 L22 7 V17 L17 14"
+        : name == "audio" ? "M9 18 V5 L21 3 V16 M6 15 a3 3 0 1 0 0.01 0 M18 13 a3 3 0 1 0 0.01 0"
+        : name == "doc" ? "M14 3 H7 a2 2 0 0 0 -2 2 v14 a2 2 0 0 0 2 2 h10 a2 2 0 0 0 2 -2 V8 z M14 3 v5 h5 M9 13 h6 M9 17 h6"
+        : name == "archive" ? "M3 4 h18 v5 H3 z M5 9 v10 a2 2 0 0 0 2 2 h10 a2 2 0 0 0 2 -2 V9 M10 13 h4"
+        : name == "app" ? "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"
+        : name == "cloud" ? "M17.5 19 a4.5 4.5 0 1 0 -1.4 -8.8 A6 6 0 0 0 4 12 a4 4 0 0 0 1 7.9 z"
+        : name == "open" ? "M14 4 h6 v6 M20 4 L11 13 M18 14 v5 a1 1 0 0 1 -1 1 H5 a1 1 0 0 1 -1 -1 V7 a1 1 0 0 1 1 -1 h5"
+        : name == "reveal" ? "M3 7 a2 2 0 0 1 2 -2 h4 l2 2 h8 a2 2 0 0 1 2 2 v9 a2 2 0 0 1 -2 2 H5 a2 2 0 0 1 -2 -2 z M12 11 v5 M9.5 13.5 L12 11 L14.5 13.5"
+        : name == "shield" ? "M12 3 L20 6 V12 C20 17 16.5 20 12 21 C7.5 20 4 17 4 12 V6 Z"
+        : name == "refresh" ? "M20 11 A8 8 0 1 0 18 17 M20 4 v7 h-7"
+        : name == "info" ? "M12 3 a9 9 0 1 0 0.01 0 M12 11 v5 M12 8 h0.01"
+        : name == "lock" ? "M5 11 h14 v10 H5 z M8 11 V8 a4 4 0 0 1 8 0 v3"
+        : name == "check" ? "M20 6 L9 17 L4 12"
+        : name == "trash" ? "M3 6 h18 M8 6 V4 h8 v2 M6 6 l1 14 a2 2 0 0 0 2 2 h6 a2 2 0 0 0 2 -2 l1 -14"
+        : name == "up" ? "M12 19 V5 M5 12 L12 5 L19 12"
+        : name == "dl" ? "M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19"
+        : name == "x" ? "M6 6 L18 18 M18 6 L6 18"
+        : name == "chev" ? "M15 6 L9 12 L15 18"
+        : name == "moon" ? "M20.5 14.5 A8.5 8.5 0 1 1 9.5 3.5 A7 7 0 0 0 20.5 14.5 Z"
+        : name == "sun" ? "M12 8 a4 4 0 1 0 0.01 0 M12 2.5 v2 M12 19.5 v2 M5.3 5.3 l1.4 1.4 M17.3 17.3 l1.4 1.4 M2.5 12 h2 M19.5 12 h2 M5.3 18.7 l1.4 -1.4 M17.3 6.7 l1.4 -1.4"
+        : name == "globe" ? "M12 3 a9 9 0 1 0 0.01 0 M3.5 9 h17 M3.5 15 h17 M12 3 C8.5 7 8.5 17 12 21 M12 3 C15.5 7 15.5 17 12 21"
+        : name == "remote" ? "M2 4 h15 v11 H2 z M6 19 h7 M9.5 15 v4 M14 11 l7 0 M18 8 l3 3 l-3 3"
+        : name == "ai" ? "M7 8 h10 a2 2 0 0 1 2 2 v7 a2 2 0 0 1 -2 2 h-10 a2 2 0 0 1 -2 -2 v-7 a2 2 0 0 1 2 -2 z M12 8 V4.5 M12 4.5 h0.01 M9.5 12.5 v2 M14.5 12.5 v2 M2.5 12.5 v3 M21.5 12.5 v3"
+        : name == "term" ? "M3 5 h18 v14 H3 z M7 9.5 l3 2.5 l-3 2.5 M12.5 15 h4.5"
+        : name == "braces" ? "M9 4 C6 4 7.5 9 4.5 12 C7.5 15 6 20 9 20 M15 4 C18 4 16.5 9 19.5 12 C16.5 15 18 20 15 20"
+        : name == "key" ? "M7.5 13 a4.5 4.5 0 1 0 0.01 0 M10.7 9.8 L20 0.5 M16.5 4 l3 3 M13.5 7 l2 2"
+        : name == "full" ? "M3 9 V3 h6 M15 3 h6 v6 M21 15 v6 h-6 M9 21 H3 v-6"
+        : name == "power" ? "M12 3 v8 M6.3 6.8 a8 8 0 1 0 11.4 0"
+        : name == "pulse" ? "M2 12 H6 L9 5 L14 19 L17 12 H22"
+        : name == "cpu" ? "M7 7 h10 v10 H7 z M10 10 h4 v4 h-4 z M9 2 v3 M15 2 v3 M9 19 v3 M15 19 v3 M2 9 h3 M2 15 h3 M19 9 h3 M19 15 h3"
+        : name == "ram" ? "M2 7 h20 v9 H2 z M6 16 v3 M10 16 v3 M14 16 v3 M18 16 v3 M6 10 h3 v3 H6 z M15 10 h3 v3 h-3 z"
+        : name == "gpu" ? "M2 6 h20 v12 H2 z M9 12 a3 3 0 1 0 0.01 0 M16 9 h3 M16 12 h3 M16 15 h3 M6 18 v3"
+        : name == "monitor" ? "M3 4 h18 v12 H3 z M8 20 h8 M12 16 v4"
+        : name == "net" ? "M2 9 a14.5 14.5 0 0 1 20 0 M5 12.5 a10 10 0 0 1 14 0 M8.5 16 a5 5 0 0 1 7 0 M12 19.5 h0.01"
+        : name == "board" ? "M4 4 h16 v16 H4 z M8 8 h5 v5 H8 z M16 8 h1 M16 12 h1 M8 16.5 h9"
+        : name == "win" ? "M3 5.5 L11 4.3 V11.5 H3 Z M13 4 L21 2.8 V11.5 H13 Z M3 12.5 H11 V19.7 L3 18.5 Z M13 12.5 H21 V21.2 L13 20 Z"
+        : "M14 3 H7 a2 2 0 0 0 -2 2 v14 a2 2 0 0 0 2 2 h10 a2 2 0 0 0 2 -2 V8 z M14 3 v5 h5";
+}
+
+// ------------------------------------------------------------------ basic widgets
+export component Card inherits Rectangle {
+    background: Theme.panel;
+    border-radius: 14px;
+    border-width: 1px;
+    border-color: Theme.line;
+}
+
+export component Btn inherits Rectangle {
+    in property <string> text;
+    in property <string> icon;
+    in property <string> kind: "normal"; // normal | primary | danger | ghost | ink
+    in property <bool> enabled: true;
+    in property <bool> small: false;
+    callback clicked;
+    height: small ? 30px : 36px;
+    min-width: lay.preferred-width;
+    horizontal-stretch: 0;
+    border-radius: small ? 8px : 10px;
+    border-width: kind == "ghost" ? 0 : 1px;
+    border-color: kind == "primary" ? Theme.accent : kind == "danger" ? Theme.danger : kind == "ink" ? Theme.ink : (ta.has-hover ? Theme.faint : Theme.line);
+    background: kind == "primary" ? Theme.accent : kind == "danger" ? Theme.danger : kind == "ink" ? Theme.ink
+        : kind == "ghost" ? (ta.has-hover ? Theme.panel2 : transparent) : Theme.panel;
+    opacity: enabled ? (ta.pressed ? 0.85 : 1) : 0.45;
+    property <color> fg: kind == "primary" ? Theme.accent-ink : kind == "danger" ? #ffffff : kind == "ink" ? Theme.panel : kind == "ghost" ? Theme.muted : Theme.ink;
+    lay := HorizontalLayout {
+        padding-left: small ? 9px : 13px;
+        padding-right: small ? 9px : 13px;
+        spacing: 6px;
+        alignment: center;
+        if text != "": Text {
+            text: root.text;
+            color: fg;
+            font-size: small ? 12.5px : 13.5px;
+            font-weight: kind == "normal" || kind == "ghost" ? 500 : 650;
+            vertical-alignment: center;
+        }
+        if icon != "": VerticalLayout {
+            alignment: center;
+            Icon {
+                name: root.icon;
+                tint: fg;
+                width: small ? 15px : 16px;
+                height: small ? 15px : 16px;
+            }
+        }
+    }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
+export component Chip inherits Rectangle {
+    in property <string> text;
+    in property <bool> on;
+    in property <color> dot: transparent;
+    callback clicked;
+    height: 30px;
+    min-width: lay.preferred-width;
+    horizontal-stretch: 0;
+    border-radius: 15px;
+    border-width: 1px;
+    border-color: on ? Theme.ink : Theme.line;
+    background: on ? Theme.ink : (ta.has-hover ? Theme.panel2 : Theme.panel);
+    lay := HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 6px;
+        Text {
+            text: root.text;
+            font-size: 13px;
+            color: on ? Theme.panel : Theme.ink;
+            vertical-alignment: center;
+        }
+        if dot != transparent: VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 8px;
+                height: 8px;
+                border-radius: 4px;
+                background: root.dot;
+            }
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
+export component Check inherits Rectangle {
+    in property <bool> checked;
+    in property <bool> enabled: true;
+    in property <color> on-color: Theme.accent;
+    callback toggled(bool);
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border-width: checked ? 0 : 1.5px;
+    border-color: ta.has-hover ? Theme.muted : Theme.faint;
+    background: checked ? on-color : Theme.panel;
+    opacity: enabled ? 1 : 0.4;
+    if checked: Icon {
+        name: "check";
+        tint: #ffffff;
+        stroke-width: 2.6px;
+        width: 13px;
+        height: 13px;
+    }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => {
+            root.toggled(!root.checked);
+        }
+    }
+}
+
+export component Pill inherits Rectangle {
+    in property <string> text;
+    in property <string> kind: "muted"; // muted | ok | warn | danger
+    height: 22px;
+    min-width: t.preferred-width + 16px;
+    border-radius: 11px;
+    background: kind == "ok" ? Theme.accent-soft : kind == "warn" ? Theme.warn-soft : kind == "danger" ? Theme.danger-soft : Theme.panel2;
+    t := Text {
+        text: root.text;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: kind == "ok" ? Theme.accent : kind == "warn" ? Theme.warn : kind == "danger" ? Theme.danger : Theme.muted;
+    }
+}
+
+export component Bar inherits Rectangle {
+    in property <float> value; // 0..1
+    in property <color> fill: Theme.accent;
+    height: 8px;
+    border-radius: self.height / 2;
+    background: Theme.line;
+    clip: true;
+    Rectangle {
+        x: Theme.rtl ? parent.width - self.width : 0; // grows from the reading start
+        width: parent.width * max(0, min(1, root.value));
+        height: parent.height;
+        border-radius: parent.height / 2;
+        background: root.fill;
+    }
+}
+
+export component Spinner inherits Rectangle {
+    width: 16px;
+    height: 16px;
+    property <angle> rot: (animation-tick() / 2.2ms) * 1deg;
+    Path {
+        width: parent.width;
+        height: parent.height;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        stroke: Theme.accent;
+        stroke-width: 2.4px;
+        stroke-line-cap: round;
+        fill: transparent;
+        // a quarter arc whose end points travel around the circle
+        commands: "M" + (12 + 9 * Math.cos(root.rot)) + " " + (12 + 9 * Math.sin(root.rot)) + " A9 9 0 0 1 " + (12 + 9 * Math.cos(root.rot + 90deg)) + " " + (12 + 9 * Math.sin(root.rot + 90deg));
+    }
+}

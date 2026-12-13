@@ -1,0 +1,128 @@
+[package]
+name = "rattib"
+version = "3.9.0"
+edition = "2021"
+description = "Rattib - fast disk search and cleanup for Windows (native Slint UI)"
+
+[workspace]
+members = ["server", "ui"]
+
+[dependencies]
+rattib-ui = { path = "ui" }
+serde_json = "1"
+rayon = "1"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+# Native UI: Slint with the pure-Rust software renderer (no WebView, no GPU driver needed).
+slint = { version = "1.19", default-features = false, features = [
+  "std",
+  "compat-1-2",
+  "backend-winit",
+  "renderer-software",
+  "software-renderer-path",
+  "raw-window-handle-06",
+] }
+png = { version = "0.17", optional = true }
+jpeg-encoder = { version = "0.7.1", features = ["simd"] }
+zune-jpeg = "0.5.15"
+iroh = "1.5"
+iroh-relay = "1.5"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros", "net", "io-util"] }
+# PBKDF2 for the permanent (unattended) password; already used by iroh's TLS
+ring = "0.17"
+# proving the session password without sending it (password-authenticated key exchange)
+spake2 = "0.4"
+openh264 = "0.9"
+# the encoder's own parameter structures (slices/threads, QP limits, bitrate changes while running)
+openh264-sys2 = { version = "0.9", default-features = false }
+# updates: HTTPS (the same reqwest/rustls/ring that iroh already brings) and the release signature
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "system-proxy"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+ed25519-dalek = "3"
+# SSH (like Termius): client, SFTP, a real terminal emulator, and its font
+russh = { version = "0.66", default-features = false, features = ["ring", "flate2", "cipher-aes-ctr", "cipher-aes-gcm", "kex-dh", "kex-ecdh", "key-ecdsa", "key-rsa", "key-encryption", "hash-sha1"] }
+russh-sftp = "4"
+alacritty_terminal = { version = "0.26", default-features = false }
+fontdue = "0.9"
+serde = { version = "1", features = ["derive"] }
+base64 = "0.22"
+
+[features]
+# Dev tool: render every screen to PNG without a display (RATTIB_SHOTS=<dir>).
+shots = ["dep:png"]
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+rfd = { version = "0.18", default-features = false }
+# COM IShellLinkW for Desktop / Start-menu shortcuts (no PowerShell).
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_System_Com", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Gdi"] }
+raw-window-handle = "0.6"
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Storage_FileSystem",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_System_Console",
+  "Win32_System_Threading",
+  "Win32_System_DataExchange",
+  "Win32_System_Memory",
+  "Win32_Security_Cryptography",
+  "Win32_Security",
+  "Win32_System_Performance",
+  "Win32_System_SystemInformation",
+  "Win32_System_ProcessStatus",
+  "Win32_System_IO",
+  "Win32_System_Ioctl",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Dwm",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Services",
+  "Win32_System_RemoteDesktop",
+  "Win32_System_StationsAndDesktops",
+  "Win32_System_Pipes",
+  "Win32_System_Environment",
+  "Win32_Security_Authorization",
+  "Win32_System_Com",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+# move to the trash (freedesktop spec on Linux, Finder's trash on macOS)
+trash = "5"
+# clipboard text for the shared clipboard (X11, Wayland, macOS)
+arboard = { version = "3", default-features = false, features = ["wayland-data-control"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# screen capture and input for remote control on X11 (pure Rust, no libX11 needed)
+x11rb = { version = "0.13", features = ["xtest", "randr"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+rfd = { version = "0.18", default-features = false }
+sysinfo = { version = "0.36", default-features = false, features = ["system", "disk", "network"] }
+
+# optimised but quick to build: for measuring (`cargo test --profile fast -- --ignored bench`), never for shipping
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+strip = false
+panic = "unwind"
+incremental = true
+
+[profile.fast.package.rattib-ui]
+opt-level = 1
+# incremental data for one 50 MB module costs gigabytes of memory
+incremental = false
+
+# The generated window is tens of MB of Rust: built at a modest level (it gains
+# nothing from more, and at full optimisation it needs more memory than many machines have).
+[profile.release.package.rattib-ui]
+opt-level = 1
+codegen-units = 16
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

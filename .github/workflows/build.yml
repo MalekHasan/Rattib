@@ -1,0 +1,107 @@
+# Builds Rattib for Windows, Linux and macOS (and the server for Linux).
+# Push the source to a GitHub repository: every push to main builds, and a
+# tag like v3.9.0 also publishes the files as a release.
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: ilammy/setup-nasm@v1
+      # (the end-to-end remote tests need the made-up screen of the other systems)
+      - run: cargo test --release -- --skip end_to_end_local
+      - run: cargo build --release
+      # Claude Code and other models talk to this binary: check both protocol versions and the JSON commands
+      - run: python tools/mcp_check.py target/release/rattib.exe
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item target/release/rattib.exe dist/
+          Copy-Item README.md dist/README-AR.txt; Copy-Item README-EN.md dist/README-EN.txt
+          Compress-Archive -Path dist/* -DestinationPath rattib-windows-x64.zip
+          # (the bare program too: that is what an update downloads)
+          Copy-Item target/release/rattib.exe rattib-windows-x64.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rattib-windows-x64
+          path: |
+            rattib-windows-x64.zip
+            rattib-windows-x64.exe
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y nasm libfontconfig1-dev xvfb
+      - run: cargo test --release
+      # screen capture and input against a real X server
+      - run: xvfb-run -a cargo test --release x11_live -- --ignored
+      # a whole session (real capture, encoder, network, decoder, pointer) on that X server
+      - run: xvfb-run -a -s "-screen 0 1366x768x24" env RATTIB_RC_REAL=1 cargo test --release live_session -- --ignored --nocapture
+      - run: cargo build --release && cargo build --release -p rattib-server
+      - run: python3 tools/mcp_check.py target/release/rattib
+      - run: |
+          mkdir -p dist/rattib-linux
+          cp target/release/rattib README.md README-EN.md res/rattib.png dist/rattib-linux/
+          tar -C dist -czf rattib-linux-x64.tar.gz rattib-linux
+          cp target/release/rattib-server rattib-server-linux-x64
+          cp target/release/rattib rattib-linux-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rattib-linux-x64
+          path: |
+            rattib-linux-x64.tar.gz
+            rattib-linux-x64
+            rattib-server-linux-x64
+
+  macos:
+    strategy:
+      matrix:
+        include:
+          - { runner: macos-14, arch: arm64 }
+          - { runner: macos-13, arch: x86_64 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: brew install nasm
+      - run: cargo test --release
+      - run: cargo build --release
+        env: { MACOSX_DEPLOYMENT_TARGET: "11.0" }
+      - run: python3 tools/mcp_check.py target/release/rattib
+      - run: packaging/macos-bundle.sh target/release/rattib ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "rattib-macos-${{ matrix.arch }}", path: "dist/rattib-macos-${{ matrix.arch }}.dmg" }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true, path: out }
+      # The update list: what each platform downloads, with sizes and SHA-256, signed
+      # with the release key (repository secret RATTIB_SIGN_KEY). Copies of Rattib
+      # install an update only if this signature matches res/update-key.txt.
+      - run: pip install cryptography
+      - run: python3 tools/make_update.py out "${GITHUB_REF_NAME}"
+        env: { RATTIB_SIGN_KEY: "${{ secrets.RATTIB_SIGN_KEY }}" }
+      - uses: softprops/action-gh-release@v2
+        with: { files: "out/*" }

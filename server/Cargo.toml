@@ -1,0 +1,17 @@
+[package]
+name = "rattib-server"
+version = "1.1.0"
+edition = "2021"
+description = "Your own server for Rattib remote control: relay + short device numbers"
+
+[[bin]]
+name = "rattib-server"
+path = "src/main.rs"
+
+[dependencies]
+iroh = "1.5"
+iroh-relay = { version = "1.5", features = ["server"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "time", "sync", "net", "fs"] }
+blake3 = "1.8"
+serde_json = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }

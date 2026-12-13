@@ -1,0 +1,29 @@
+# systemd unit for rattib-server.
+#
+#   sudo cp rattib-server-linux /usr/local/bin/ && sudo chmod +x /usr/local/bin/rattib-server-linux
+#   sudo cp rattib-server.service /etc/systemd/system/
+#   sudo nano /etc/systemd/system/rattib-server.service     # put your server's IP below
+#   sudo systemctl enable --now rattib-server
+#   sudo journalctl -u rattib-server       # the server code is printed here
+#   sudo cat /var/lib/rattib-server/server-code.txt
+#
+# Firewall: open UDP 21116 and TCP 21117 (with --domain also TCP 443 and UDP 7842).
+
+[Unit]
+Description=Rattib server (relay + short numbers for Rattib remote control)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/rattib-server-linux --public 203.0.113.7 --data /var/lib/rattib-server
+# HTTPS with Let's Encrypt instead (needs a domain pointing here):
+# ExecStart=/usr/local/bin/rattib-server-linux --domain relay.example.com --email you@example.com --data /var/lib/rattib-server
+# AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=always
+RestartSec=3
+DynamicUser=yes
+StateDirectory=rattib-server
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
