@@ -1,6 +1,6 @@
 # Builds Rattib for Windows, Linux and macOS (and the server for Linux).
 # Push the source to a GitHub repository: every push to main builds, and a
-# tag like v3.9.0 also publishes the files as a release.
+# tag like v1.0.0 also publishes the files as a release.
 #
 # This repository keeps its history with SHA-256 object names, which
 # actions/checkout cannot fetch (it always starts a SHA-1 repository), so each

@@ -1,6 +1,6 @@
 [package]
 name = "rattib"
-version = "3.9.0"
+version = "1.0.0"
 edition = "2021"
 description = "Rattib - fast disk search and cleanup for Windows (native Slint UI)"
 
