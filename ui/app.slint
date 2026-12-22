@@ -298,6 +298,16 @@ export global S {
     in-out property <bool> fl-busy;
     in-out property <float> fl-pct;
     in-out property <string> fl-status;
+    // the menu of the right mouse button on the server's files, and where it was pressed
+    in-out property <bool> fl-menu;
+    in-out property <length> fl-mx;
+    in-out property <length> fl-my;
+    // a text file of the server, open
+    in-out property <bool> fe-open;
+    in-out property <string> fe-title;
+    in-out property <string> fe-text;
+    in-out property <string> fe-error;
+    in-out property <bool> fe-busy;
     in-out property <string> rc-peer;
     in-out property <string> rc-link;
     in-out property <bool> rc-full;
@@ -423,6 +433,10 @@ export global Api {
     callback fl-download();
     callback fl-cancel();
     callback fl-mkdir();
+    callback fl-open();
+    callback fl-new-file();
+    callback fe-save();
+    callback fe-cancel();
     callback fl-rename();
     callback fl-delete();
     callback ssh-key(string, bool, bool, bool, bool) -> bool;
@@ -4083,6 +4097,17 @@ component FilePane inherits Rectangle {
     border-color: Theme.line;
     background: Theme.panel;
     clip: true;
+    // the right button beside the files: only what can be added here
+    if root.side == 1: TouchArea {
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.up && e.button == PointerEventButton.right {
+                S.fl-mx = self.absolute-position.x + self.mouse-x;
+                S.fl-my = self.absolute-position.y + self.mouse-y;
+                S.fl-menu = true;
+                Api.fl-pick(1, -1);
+            }
+        }
+    }
     VerticalLayout {
         padding: 8px;
         spacing: 6px;
@@ -4104,6 +4129,14 @@ component FilePane inherits Rectangle {
                 fra := TouchArea {
                     clicked => { Api.fl-pick(root.side, i); }
                     double-clicked => { Api.fl-enter(root.side, i); }
+                    pointer-event(e) => {
+                        if root.side == 1 && e.kind == PointerEventKind.up && e.button == PointerEventButton.right {
+                            S.fl-mx = self.absolute-position.x + self.mouse-x;
+                            S.fl-my = self.absolute-position.y + self.mouse-y;
+                            S.fl-menu = true;
+                            Api.fl-pick(1, i);
+                        }
+                    }
                 }
                 HorizontalLayout {
                     padding-left: 8px;
@@ -4161,6 +4194,73 @@ component SshFiles inherits VerticalLayout {
                 Rectangle { horizontal-stretch: 1; }
             }
         }
+    }
+}
+
+component FileMenuItem inherits Rectangle {
+    in property <string> text;
+    in property <string> icon;
+    in property <bool> enabled: true;
+    in property <bool> danger;
+    callback clicked;
+    height: 32px;
+    border-radius: 7px;
+    background: root.enabled && fia.has-hover ? Theme.panel2 : transparent;
+    opacity: root.enabled ? 1 : 0.45;
+    fia := TouchArea { enabled: root.enabled; mouse-cursor: pointer; clicked => { root.clicked(); S.fl-menu = false; } }
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        spacing: 9px;
+        Text { horizontal-stretch: 1; min-width: 0; text: root.text; font-size: 13px; color: root.danger ? Theme.danger : Theme.ink; vertical-alignment: center; horizontal-alignment: Theme.start; overflow: elide; }
+        VerticalLayout { alignment: center; Icon { name: root.icon; width: 15px; height: 15px; tint: root.danger ? Theme.danger : Theme.muted; } }
+    }
+}
+
+// the menu of the right mouse button on the server's files (over the whole window: a click beside it closes it)
+component FileMenu inherits Rectangle {
+    property <bool> on-item: S.fl-rsel >= 0;
+    property <bool> can: S.fl-ready && !S.fl-busy;
+    TouchArea { pointer-event(e) => { if e.kind == PointerEventKind.up { S.fl-menu = false; } } }
+    Rectangle {
+        width: 200px;
+        height: fml.preferred-height;
+        // it opens towards the end of the line, and stays inside the window
+        x: max(8px, min(root.width - self.width - 8px, Theme.rtl ? S.fl-mx - self.width : S.fl-mx));
+        y: max(8px, min(root.height - self.height - 8px, S.fl-my));
+        border-radius: 12px;
+        background: Theme.panel;
+        border-width: 1px;
+        border-color: Theme.line;
+        drop-shadow-blur: 24px;
+        drop-shadow-color: #00000055;
+        TouchArea { }
+        fml := VerticalLayout {
+            padding: 6px;
+            spacing: 2px;
+            if root.on-item: FileMenuItem { text: @tr("افتح"); icon: "open"; enabled: root.can; clicked => { Api.fl-open(); } }
+            if root.on-item: FileMenuItem { text: @tr("نزّل لهالجهاز"); icon: "dl"; enabled: root.can; clicked => { Api.fl-download(); } }
+            if root.on-item: FileMenuItem { text: @tr("اسم جديد"); icon: "pencil"; enabled: root.can; clicked => { Api.fl-rename(); } }
+            if root.on-item: FileMenuItem { text: @tr("امسح"); icon: "trash"; danger: true; enabled: root.can; clicked => { Api.fl-delete(); } }
+            if root.on-item: Rectangle { height: 1px; background: Theme.line; }
+            FileMenuItem { text: @tr("ملف جديد"); icon: "doc"; enabled: root.can; clicked => { Api.fl-new-file(); } }
+            FileMenuItem { text: @tr("مجلد جديد"); icon: "folder"; enabled: root.can; clicked => { Api.fl-mkdir(); } }
+            if !root.on-item: FileMenuItem { text: @tr("حدّث القائمة"); icon: "refresh"; enabled: S.fl-ready; clicked => { Api.fl-refresh(); } }
+        }
+    }
+}
+
+// a text file of the server, to read and change
+component SshTextDialog inherits SshDialog {
+    title: S.fe-title;
+    card-w: 940px;
+    TextEdit { height: max(140px, Theme.wh - 230px); text <=> S.fe-text; read-only: S.fe-busy; font-size: 13px; wrap: no-wrap; init => { self.focus(); } }
+    if S.fe-error != "": Text { text: S.fe-error; color: Theme.danger; font-size: 13px; wrap: word-wrap; horizontal-alignment: Theme.start; }
+    HorizontalLayout {
+        alignment: end;
+        spacing: 8px;
+        Btn { text: @tr("سكّر"); enabled: !S.fe-busy; clicked => { Api.fe-cancel(); } }
+        Btn { text: S.fe-busy ? @tr("عم نحفظ…") : @tr("احفظ"); kind: "primary"; enabled: !S.fe-busy; clicked => { Api.fe-save(); } }
     }
 }
 
@@ -4509,6 +4609,14 @@ component Shell inherits Rectangle {
         height: root.height;
     }
     if S.sd-open: SshSnipDialog {
+        width: root.width;
+        height: root.height;
+    }
+    if S.fe-open: SshTextDialog {
+        width: root.width;
+        height: root.height;
+    }
+    if S.fl-menu: FileMenu {
         width: root.width;
         height: root.height;
     }

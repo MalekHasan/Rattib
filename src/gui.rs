@@ -2459,6 +2459,10 @@ fn wire(w: &AppWindow) {
     api.on_fl_download(sshui::fl_download);
     api.on_fl_cancel(sshui::fl_cancel);
     api.on_fl_mkdir(sshui::fl_mkdir);
+    api.on_fl_open(sshui::fl_open);
+    api.on_fl_new_file(sshui::fl_new_file);
+    api.on_fe_save(sshui::fe_save);
+    api.on_fe_cancel(sshui::fe_cancel);
     api.on_fl_rename(sshui::fl_rename);
     api.on_fl_delete(sshui::fl_delete);
     api.on_ssh_key(sshui::key);
@@ -2948,6 +2952,39 @@ mod shots {
             (100, Box::new(sshui::termius)),
             (400, Box::new({ let d = dir.clone(); move || shot(&d.join("20b_ssh_termius.png")) })),
             (100, Box::new(close_modal)),
+            // the files tab as it looks when connected: the menu of the right button, then a text file
+            (100, Box::new(|| {
+                let w = ui().unwrap();
+                let s = w.global::<S>();
+                let row = |name: &str, dir: bool, size: &str| SshFile { name: ss(name), dir, size: ss(size), date: ss("2026-11-20") };
+                s.set_fl_title(ss("web"));
+                s.set_fl_rpath(ss("/home/ubuntu"));
+                s.set_fl_r(vm(vec![row("apps", true, ""), row("backups", true, ""), row(".bashrc", false, "3.68 KB"), row("app.conf", false, "220 B")]));
+                s.set_fl_rsel(3);
+                s.set_fl_ready(true);
+                s.set_ssh_kind(1);
+                s.set_ssh_active(1);
+                s.set_fl_mx(300.0);
+                s.set_fl_my(330.0);
+                s.set_fl_menu(true);
+            })),
+            (400, Box::new({ let d = dir.clone(); move || shot(&d.join("20c_ssh_files_menu.png")) })),
+            (100, Box::new(|| {
+                let w = ui().unwrap();
+                let s = w.global::<S>();
+                s.set_fl_menu(false);
+                s.set_fe_title(ss("web  \u{2066}/home/ubuntu/app.conf\u{2069}"));
+                s.set_fe_text(ss("# app\nport = 8080\nname = web\n"));
+                s.set_fe_open(true);
+            })),
+            (400, Box::new({ let d = dir.clone(); move || shot(&d.join("20d_ssh_file_open.png")) })),
+            (100, Box::new(|| {
+                let w = ui().unwrap();
+                let s = w.global::<S>();
+                s.set_fe_open(false);
+                s.set_ssh_active(0);
+                s.set_ssh_kind(0);
+            })),
             (100, Box::new(|| navigate("remote"))),
             (1500, Box::new({ let d = dir.clone(); move || shot(&d.join("22_remote.png")) })),
             (100, Box::new(|| {
