@@ -294,19 +294,19 @@ pub fn pick_folder() -> Option<PathBuf> {
     }
 }
 
-pub fn pick_files() -> Vec<PathBuf> {
+pub fn pick_files(title: &str) -> Vec<PathBuf> {
     // tests and the screenshot tool choose a file this way
     if let Some(p) = std::env::var_os("RATTIB_PICK") {
         return vec![PathBuf::from(p)];
     }
     #[cfg(target_os = "macos")]
     {
-        rfd::FileDialog::new().pick_files().unwrap_or_default()
+        rfd::FileDialog::new().set_title(title).pick_files().unwrap_or_default()
     }
     #[cfg(not(target_os = "macos"))]
     {
         let h = home().to_string_lossy().into_owned();
-        dialog(&["--file-selection", "--multiple", "--separator=\n", "--title=Rattib"], &["--getopenfilename", &h, "--multiple", "--separate-output"])
+        dialog(&["--file-selection", "--multiple", "--separator=\n", "--title", title], &["--title", title, "--getopenfilename", &h, "--multiple", "--separate-output"])
             .map(|s| s.lines().filter(|l| !l.is_empty()).map(PathBuf::from).collect())
             .unwrap_or_default()
     }

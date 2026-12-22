@@ -102,14 +102,14 @@ fn clip_in(w: &AppWindow, t: String) {
 // ------------------------------------------------------------------ files
 
 pub fn send_files_viewer() {
-    let paths = platform::pick_files();
+    let paths = platform::pick_files(tx("اختار الملفات اللي بدك تبعتها"));
     if !paths.is_empty() {
         remote::client_send_files(paths, ui_cb());
     }
 }
 
 pub fn send_files_host() {
-    let paths = platform::pick_files();
+    let paths = platform::pick_files(tx("اختار الملفات اللي بدك تبعتها"));
     if paths.is_empty() {
     } else if agent::attached() {
         agent::send_files(&paths);

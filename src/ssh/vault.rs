@@ -166,6 +166,10 @@ impl Vault {
     pub fn known(&self, name: &str) -> Option<&Known> {
         self.known.iter().find(|k| k.name == name && !k.deleted)
     }
+    /// Is this server (address, port and user) saved already?
+    pub fn has_server(&self, h: &Host) -> bool {
+        self.hosts.iter().any(|x| !x.deleted && x.addr.eq_ignore_ascii_case(&h.addr) && x.user == h.user && x.port == h.port)
+    }
 
     /// Adds or replaces (by id); a new item gets an id.
     pub fn put_host(&mut self, mut h: Host) -> String {
@@ -317,6 +321,12 @@ fn dpapi(data: &[u8], protect: bool) -> Option<Vec<u8>> {
 
 // ------------------------------------------------------------------ ~/.ssh/config
 
+/// One line of an ssh_config file: the keyword in small letters, and its value.
+pub fn directive(line: &str) -> Option<(String, String)> {
+    let (k, v) = line.split_once(|c: char| c.is_whitespace() || c == '=')?;
+    Some((k.to_lowercase(), v.trim().trim_start_matches('=').trim().trim_matches('"').to_string()))
+}
+
 /// Hosts written in ~/.ssh/config (Host, HostName, User, Port), for importing.
 pub fn from_ssh_config(text: &str) -> Vec<Host> {
     let mut out: Vec<Host> = Vec::new();
@@ -326,10 +336,7 @@ pub fn from_ssh_config(text: &str) -> Vec<Host> {
         if line.is_empty() || line.starts_with('#') {
             continue;
         }
-        let (k, v) = match line.split_once(|c: char| c.is_whitespace() || c == '=') {
-            Some((k, v)) => (k.to_lowercase(), v.trim().trim_start_matches('=').trim().trim_matches('"').to_string()),
-            None => continue,
-        };
+        let Some((k, v)) = directive(line) else { continue };
         match k.as_str() {
             "host" => {
                 out.extend(cur.take());
