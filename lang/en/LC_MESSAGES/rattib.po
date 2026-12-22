@@ -3574,3 +3574,72 @@ msgstr "The server would not open port {}: {}"
 #: v3.9
 msgid "ما قدرنا نفتح المنفذ {} هون: {}"
 msgstr "Could not open port {} here: {}"
+
+#: ssh import from Termius
+msgid "استورد من Termius"
+msgstr "Import from Termius"
+
+#: ssh import from Termius
+msgid "تطبيق Termius ما فيه زر بيصدّر كل شي، بس هالملفات منه بنعرف نقراها. اختار واحد أو أكثر مع بعض:"
+msgstr "The Termius app has no button that exports everything, but Rattib can read these files from it. Choose one or more together:"
+
+#: ssh import from Termius
+msgid "ملف CSV بقالب Termius: سيرفرات ومجموعات ووسوم وكلمات سر"
+msgstr "A CSV in Termius's template: servers, groups, tags and passwords"
+
+#: ssh import from Termius
+msgid "⁦~/.termius/sshconfig⁩، بيكتبه الأمر ⁦termius export-ssh-config⁩"
+msgstr "⁦~/.termius/sshconfig⁩, written by ⁦termius export-ssh-config⁩"
+
+#: ssh import from Termius
+msgid "ملفات المفاتيح الخاصة (بيبلّشوا بـ ⁦-----BEGIN⁩)"
+msgstr "Private key files (they start with ⁦-----BEGIN⁩)"
+
+#: ssh import from Termius
+msgid "اختار الملفات"
+msgstr "Choose files"
+
+#: ssh import from Termius
+msgid "اختار ملفات Termius"
+msgstr "Choose Termius files"
+
+#: ssh import from Termius
+msgid "مش من ملفات Termius اللي بنعرفها"
+msgstr "not a Termius file Rattib knows"
+
+#: ssh import from Termius
+msgid "ترميزه مش UTF-8. احفظه من Excel بصيغة CSV UTF-8 وجرّب كمان مرة"
+msgstr "its text is not UTF-8. Save it from Excel as CSV UTF-8 and try again"
+
+#: ssh import from Termius
+msgid "ما في شي جديد نضيفه من Termius"
+msgstr "Nothing new to add from Termius"
+
+#: ssh import from Termius
+msgid "ضفنا من Termius: {} سيرفر"
+msgstr "Added {} servers from Termius"
+
+#: ssh import from Termius
+msgid "ضفنا من Termius: {} مفتاح"
+msgstr "Added {} keys from Termius"
+
+#: ssh import from Termius
+msgid "ضفنا من Termius: {} سيرفر و{} مفتاح"
+msgstr "Added {} servers and {} keys from Termius"
+
+#: ssh import from Termius
+msgid "{} سيرفر موجود عندك من قبل، وما غيّرناه"
+msgstr "{} servers were here already and stay as they are"
+
+#: ssh import from Termius
+msgid "تركنا {}: Telnet، أو بدون عنوان أو منفذ صحيح"
+msgstr "Left out {}: Telnet, or no valid address or port"
+
+#: ssh import from Termius
+msgid "كلمات السر بملف CSV مكشوفة: امسحه إذا ما عاد بدك ياه"
+msgstr "Anyone who opens the CSV file can read its passwords: delete it once you no longer need it"
+
+#: ssh import from Termius
+msgid "مفاتيح مذكورة بالملف وما لقيناها: {}. ضيفها من «المفاتيح»، وبعدها اختارها من «تعديل» السيرفر"
+msgstr "Keys named in the file but not found: {}. Add them under Keys, then choose them in the server's Edit window"
+

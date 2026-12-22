@@ -842,8 +842,7 @@ pub fn import() {
     let mut v = vault::get();
     let mut n = 0;
     for h in vault::from_ssh_config(&text) {
-        let dup = v.hosts.iter().any(|x| !x.deleted && x.addr.eq_ignore_ascii_case(&h.addr) && x.user == h.user && x.port == h.port);
-        if !dup {
+        if !v.has_server(&h) {
             v.put_host(Host { group: "~/.ssh/config".into(), ..h });
             n += 1;
         }
@@ -852,6 +851,51 @@ pub fn import() {
     drop(v);
     hosts();
     toast(if n == 0 { tx("كل السيرفرات اللي بالملف موجودة عندك").to_string() } else { tr!("ضفنا {} سيرفر من \u{2066}~/.ssh/config\u{2069}", n) }, false);
+}
+
+/// Termius has no button that exports everything: say which files of its can be read, then choose them.
+pub fn termius() {
+    modal(
+        ModalSpec {
+            title: tx("استورد من Termius").into(),
+            body: tx("تطبيق Termius ما فيه زر بيصدّر كل شي، بس هالملفات منه بنعرف نقراها. اختار واحد أو أكثر مع بعض:").into(),
+            note: String::new(),
+            list: vec![
+                tx("ملف CSV بقالب Termius: سيرفرات ومجموعات ووسوم وكلمات سر").into(),
+                tx("\u{2066}~/.termius/sshconfig\u{2069}، بيكتبه الأمر \u{2066}termius export-ssh-config\u{2069}").into(),
+                tx("ملفات المفاتيح الخاصة (بيبلّشوا بـ \u{2066}-----BEGIN\u{2069})").into(),
+            ],
+            ok: tx("اختار الملفات").into(),
+            danger: false,
+        },
+        Pending::SshTermius,
+    );
+}
+
+pub fn termius_go() {
+    use crate::ssh::termius;
+    close_modal();
+    let paths = platform::pick_files(tx("اختار ملفات Termius"));
+    if paths.is_empty() {
+        return;
+    }
+    let mut found = termius::read(&paths);
+    let (skipped, open, errors) = (found.skipped, found.open_passwords, std::mem::take(&mut found.errors));
+    let mut v = vault::get();
+    let done = termius::add(&mut v, found);
+    let new = done.servers + done.keys > 0;
+    if new {
+        saved(&v);
+    }
+    drop(v);
+    hosts();
+    keys_list();
+    let (title, more) = termius::summary(&done, skipped, open, errors);
+    if more.is_empty() {
+        toast(title, !new);
+    } else {
+        info_modal(title, more.join("\n"), vec![]);
+    }
 }
 
 #[cfg(test)]

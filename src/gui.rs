@@ -232,6 +232,8 @@ enum Pending {
     SshDelete(String),
     /// remove a key, tunnel or snippet ("key" | "fwd" | "snip", id)
     SshForget(String, String),
+    /// choose files that came from Termius
+    SshTermius,
 }
 
 #[derive(Default)]
@@ -654,6 +656,7 @@ fn modal_ok() {
         Some(Pending::SshHostKey) => sshui::host_key(true),
         Some(Pending::SshDelete(id)) => sshui::delete_now(&id),
         Some(Pending::SshForget(kind, id)) => sshui::forget_now(&kind, &id),
+        Some(Pending::SshTermius) => sshui::termius_go(),
         Some(Pending::UpdAuto(on)) => upd::set_auto(on),
         Some(Pending::RemoteAccept(sid)) => {
             close_modal();
@@ -2439,6 +2442,7 @@ fn wire(w: &AppWindow) {
     api.on_ssh_save(sshui::save);
     api.on_ssh_edit_cancel(sshui::edit_cancel);
     api.on_ssh_import(sshui::import);
+    api.on_ssh_termius(sshui::termius);
     api.on_ssh_tab(sshui::tab);
     api.on_ssh_close(sshui::close);
     api.on_ssh_reconnect(sshui::reconnect);
@@ -2939,6 +2943,11 @@ mod shots {
             (100, Box::new(|| perf::set_tab("specs"))),
             (700, Box::new({ let d = dir.clone(); move || shot(&d.join("19_perf_specs.png")) })),
             (100, Box::new(|| perf::set_tab("live"))),
+            (100, Box::new(|| navigate("ssh"))),
+            (700, Box::new({ let d = dir.clone(); move || shot(&d.join("20_ssh.png")) })),
+            (100, Box::new(sshui::termius)),
+            (400, Box::new({ let d = dir.clone(); move || shot(&d.join("20b_ssh_termius.png")) })),
+            (100, Box::new(close_modal)),
             (100, Box::new(|| navigate("remote"))),
             (1500, Box::new({ let d = dir.clone(); move || shot(&d.join("22_remote.png")) })),
             (100, Box::new(|| {

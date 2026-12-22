@@ -7,5 +7,6 @@ pub mod keychain;
 pub mod keys;
 pub mod sync;
 pub mod term;
+pub mod termius;
 pub mod tunnel;
 pub mod vault;

@@ -366,9 +366,9 @@ mod imp {
         d.pick_folder()
     }
 
-    /// Choose files to send to the other computer.
-    pub fn pick_files() -> Vec<PathBuf> {
-        let mut d = rfd::FileDialog::new().set_title(tx("اختار الملفات اللي بدك تبعتها"));
+    /// Choose files (to send to the other computer, to import).
+    pub fn pick_files(title: &str) -> Vec<PathBuf> {
+        let mut d = rfd::FileDialog::new().set_title(title);
         let h = PARENT.load(Ordering::Relaxed);
         if h != 0 {
             d = d.set_parent(&Parent(h));

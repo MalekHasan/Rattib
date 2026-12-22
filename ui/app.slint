@@ -406,6 +406,7 @@ export global Api {
     callback ssh-save(bool);
     callback ssh-edit-cancel();
     callback ssh-import();
+    callback ssh-termius();
     callback ssh-tab(int);
     callback ssh-close(int);
     callback ssh-reconnect();
@@ -3504,6 +3505,7 @@ component SshHosts inherits VerticalLayout {
         spacing: 8px;
         height: 40px;
         if S.ssh-can-import && !Theme.narrow: Btn { text: @tr("استورد من \u{2066}~/.ssh/config\u{2069}"); clicked => { Api.ssh-import(); } }
+        if S.can-pick && (S.ssh-can-import ? Theme.cw >= 1060px : !Theme.narrow): Btn { text: @tr("استورد من Termius"); clicked => { Api.ssh-termius(); } }
         Btn { text: @tr("سيرفر جديد"); icon: "term"; clicked => { Api.ssh-new(); } }
         Btn { text: @tr("اتصل"); kind: "primary"; clicked => { Api.ssh-quick(S.ssh-quick); } }
         Input {
@@ -3528,6 +3530,7 @@ component SshHosts inherits VerticalLayout {
                 alignment: end;
                 spacing: 8px;
                 if S.ssh-can-import: Btn { text: @tr("استورد من \u{2066}~/.ssh/config\u{2069}"); clicked => { Api.ssh-import(); } }
+                if S.can-pick: Btn { text: @tr("استورد من Termius"); clicked => { Api.ssh-termius(); } }
                 Btn { text: @tr("ضيف أول سيرفر"); icon: "term"; kind: "primary"; clicked => { Api.ssh-new(); } }
             }
         }
