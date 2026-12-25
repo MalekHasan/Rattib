@@ -1455,6 +1455,19 @@ mod tests {
         }
     }
 
+    /// The next picture. The viewer announces a picture only once until it is taken,
+    /// and `wait` drops what it passes over: a "frame" that came before the message
+    /// waited for is gone. So look for a picture first, and only then wait for news of one.
+    #[cfg(not(windows))]
+    fn next_frame(rx: &smpsc::Receiver<String>) -> Picture {
+        loop {
+            if let Some(pic) = take_frame() {
+                return pic;
+            }
+            wait(rx, "frame");
+        }
+    }
+
     /// Host and viewer in one process over loopback: password check, approval,
     /// H.264 frames, monitor switch, input, clipboard and files both ways.
     /// (Not on Windows: it needs the made-up screen and the recorded input of the
@@ -1510,8 +1523,7 @@ mod tests {
         assert_eq!(wait(&crx, "connected"), "connected 1280x720 h264=true");
         assert_eq!(wait(&crx, "monitors"), "monitors 2 0");
         assert_eq!(wait(&hrx, "session"), "session true");
-        wait(&crx, "frame");
-        let pic = take_frame().unwrap();
+        let pic = next_frame(&crx);
         assert_eq!((pic.w, pic.h, pic.rgba.len(), pic.screen), (1280, 720, 1280 * 720 * 4, (1280, 720)));
         // the synthetic wallpaper is blue-ish on the first monitor
         let p = &pic.rgba[(100 * pic.w + 1000) * 4..][..3];
@@ -1522,15 +1534,13 @@ mod tests {
         set_view(640, 360, ui.clone());
         let t0 = Instant::now();
         loop {
-            wait(&crx, "frame");
-            if let Some(pic) = take_frame() {
-                let sent = CANVAS.lock().unwrap().as_ref().map(|c| (c.w, c.h));
-                if (pic.w, pic.h) == (640, 360) && sent == Some((640, 360)) {
-                    assert_eq!(pic.screen, (1280, 720));
-                    let p = &pic.rgba[(50 * pic.w + 500) * 4..][..3];
-                    assert!(p[2] > p[0], "{p:?}");
-                    break;
-                }
+            let pic = next_frame(&crx);
+            let sent = CANVAS.lock().unwrap().as_ref().map(|c| (c.w, c.h));
+            if (pic.w, pic.h) == (640, 360) && sent == Some((640, 360)) {
+                assert_eq!(pic.screen, (1280, 720));
+                let p = &pic.rgba[(50 * pic.w + 500) * 4..][..3];
+                assert!(p[2] > p[0], "{p:?}");
+                break;
             }
             assert!(t0.elapsed() < Duration::from_secs(10), "the host never sent the smaller picture");
         }
@@ -1541,13 +1551,11 @@ mod tests {
         assert_eq!(wait(&crx, "monitors"), "monitors 2 1");
         let t0 = Instant::now();
         loop {
-            wait(&crx, "frame");
-            if let Some(pic) = take_frame() {
-                if (pic.w, pic.h, pic.screen) == (1024, 768, (1024, 768)) {
-                    let p = &pic.rgba[(100 * pic.w + 800) * 4..][..3];
-                    assert!(p[0] > p[2], "{p:?}");
-                    break;
-                }
+            let pic = next_frame(&crx);
+            if (pic.w, pic.h, pic.screen) == (1024, 768, (1024, 768)) {
+                let p = &pic.rgba[(100 * pic.w + 800) * 4..][..3];
+                assert!(p[0] > p[2], "{p:?}");
+                break;
             }
             assert!(t0.elapsed() < Duration::from_secs(10));
         }
