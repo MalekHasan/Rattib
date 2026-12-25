@@ -4,7 +4,8 @@
 #
 # This repository keeps its history with SHA-256 object names, which
 # actions/checkout cannot fetch (it always starts a SHA-1 repository), so each
-# job checks the code out by hand with the same few git commands.
+# job checks the code out by hand with the same few git commands (trying the
+# download again if the runner's network fails, as actions/checkout does).
 name: build
 
 on:
@@ -28,7 +29,11 @@ jobs:
           git init -q --object-format=sha256 .
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
           auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
-          git -c http.extraheader="$auth" fetch -q --depth 1 origin "$GITHUB_SHA"
+          for try in 1 2 3 4; do
+            git -c http.extraheader="$auth" fetch -q --depth 1 origin "$GITHUB_SHA" && break
+            [ "$try" -lt 4 ] || exit 1
+            sleep $((try * 10))
+          done
           git checkout -q --detach FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
@@ -63,7 +68,11 @@ jobs:
           git init -q --object-format=sha256 .
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
           auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
-          git -c http.extraheader="$auth" fetch -q --depth 1 origin "$GITHUB_SHA"
+          for try in 1 2 3 4; do
+            git -c http.extraheader="$auth" fetch -q --depth 1 origin "$GITHUB_SHA" && break
+            [ "$try" -lt 4 ] || exit 1
+            sleep $((try * 10))
+          done
           git checkout -q --detach FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
@@ -91,6 +100,8 @@ jobs:
 
   macos:
     strategy:
+      # (one Mac failing says nothing about the other: let both finish)
+      fail-fast: false
       matrix:
         include:
           # (macos-13 and macos-14 are retired: 15 is the last image with an Intel build)
@@ -105,7 +116,11 @@ jobs:
           git init -q --object-format=sha256 .
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
           auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
-          git -c http.extraheader="$auth" fetch -q --depth 1 origin "$GITHUB_SHA"
+          for try in 1 2 3 4; do
+            git -c http.extraheader="$auth" fetch -q --depth 1 origin "$GITHUB_SHA" && break
+            [ "$try" -lt 4 ] || exit 1
+            sleep $((try * 10))
+          done
           git checkout -q --detach FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
@@ -140,7 +155,11 @@ jobs:
           git init -q --object-format=sha256 .
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
           auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
-          git -c http.extraheader="$auth" fetch -q --depth 1 origin "$GITHUB_SHA"
+          for try in 1 2 3 4; do
+            git -c http.extraheader="$auth" fetch -q --depth 1 origin "$GITHUB_SHA" && break
+            [ "$try" -lt 4 ] || exit 1
+            sleep $((try * 10))
+          done
           git checkout -q --detach FETCH_HEAD
       - uses: actions/download-artifact@v4
         with: { merge-multiple: true, path: out }
