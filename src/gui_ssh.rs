@@ -915,6 +915,14 @@ mod tests {
         assert!(parse_target("a b").is_none());
         assert!(parse_target("host:notaport").is_none());
     }
+
+    #[test]
+    fn line_ends() {
+        assert!(all_crlf("a\r\nb\r\n"));
+        assert!(!all_crlf("a\r\nb\n"));
+        assert!(!all_crlf("a\nb"));
+        assert!(!all_crlf("one line"));
+    }
 }
 
 // ------------------------------------------------------------------ sections
@@ -1698,10 +1706,14 @@ pub fn fl_enter(side: i32, i: i32) {
         }
     } else {
         let e = f.rlist.lock().unwrap().get(i as usize).cloned();
-        if let Some(e) = e.filter(|e| e.dir) {
-            let d = files::join(&f.rdir.lock().unwrap(), &e.name);
-            *f.rdir.lock().unwrap() = d;
-            reload(&f, 1);
+        if let Some(e) = e {
+            let path = files::join(&f.rdir.lock().unwrap(), &e.name);
+            if e.dir {
+                *f.rdir.lock().unwrap() = path;
+                reload(&f, 1);
+            } else {
+                text_open(&f, path);
+            }
         }
     }
 }
@@ -1825,6 +1837,37 @@ pub fn fl_mkdir() {
     });
 }
 
+/// "Open" in the menu: what is picked on the server.
+pub fn fl_open() {
+    if let Some(f) = files_tab() {
+        let i = *f.rsel.lock().unwrap();
+        fl_enter(1, i);
+    }
+}
+
+/// A new empty file on the server, opened right away to write in it.
+pub fn fl_new_file() {
+    let Some(f) = files_tab() else { return };
+    prompt(tx("ملف جديد عالسيرفر").into(), tx("اسم الملف").into(), String::new(), move |name| {
+        let name = name.trim().to_string();
+        if name.is_empty() || name.contains('/') {
+            return;
+        }
+        let Some(remote) = f.remote.lock().unwrap().clone() else { return };
+        let path = files::join(&f.rdir.lock().unwrap(), &name);
+        conn::rt().spawn(async move {
+            let r = remote.new_file(&path).await;
+            let _ = slint::invoke_from_event_loop(move || match r {
+                Ok(()) => {
+                    reload(&f, 1);
+                    text_open(&f, path);
+                }
+                Err(e) => toast(tr!("ما انعمل الملف: {}", e), true),
+            });
+        });
+    });
+}
+
 pub fn fl_rename() {
     let Some(f) = files_tab() else { return };
     let i = *f.rsel.lock().unwrap();
@@ -1862,6 +1905,147 @@ pub fn fl_delete() {
         },
         Pending::SshForget(if e.dir { "rdir".into() } else { "rfile".into() }, path),
     );
+}
+
+// ------------------------------------------------------------------ a text file of the server, to read and change
+
+struct Doc {
+    tab: Arc<Files>,
+    path: String,
+    /// as it was read, with \n line ends
+    text: String,
+    /// its lines end in \r\n, and will again when it is saved
+    crlf: bool,
+    stamp: files::Stamp,
+    /// the changes that "close" already warned about
+    warned: Option<String>,
+}
+
+thread_local! {
+    static DOC: RefCell<Option<Doc>> = const { RefCell::new(None) };
+}
+
+/// Do all its lines end in \r\n? (Mixed ones are left exactly as they are.)
+fn all_crlf(text: &str) -> bool {
+    let n = text.matches("\r\n").count();
+    n > 0 && n == text.matches('\n').count()
+}
+
+fn text_open(f: &Arc<Files>, path: String) {
+    let Some(remote) = f.remote.lock().unwrap().clone() else { return };
+    let name = path.rsplit('/').next().unwrap_or("").to_string();
+    let before = std::mem::replace(&mut *f.status.lock().unwrap(), tr!("عم نفتح «{}»…", iso(&name)));
+    files_ui();
+    let f = f.clone();
+    conn::rt().spawn(async move {
+        let r = remote.open_text(&path).await;
+        let _ = slint::invoke_from_event_loop(move || {
+            *f.status.lock().unwrap() = before;
+            match r {
+                Ok(files::Opened::Text(text, stamp)) => text_show(f, path, text, stamp),
+                Ok(files::Opened::Dir) => {
+                    *f.rdir.lock().unwrap() = path;
+                    reload(&f, 1);
+                }
+                Ok(files::Opened::Other) => toast(tr!("«{}» مش ملف نصّي، أو أكبر من {}. نزّله لهالجهاز وافتحه من هناك.", iso(&name), fmt_size(files::MAX_TEXT)), true),
+                Err(e) => toast(tr!("ما انفتح «{}»: {}", iso(&name), e), true),
+            }
+            files_ui();
+        });
+    });
+}
+
+fn text_show(tab: Arc<Files>, path: String, text: String, stamp: files::Stamp) {
+    let Some(w) = ui() else { return };
+    // (two quick double clicks: the first one is open, and maybe being written in)
+    if DOC.with(|d| d.borrow().is_some()) {
+        return;
+    }
+    let crlf = all_crlf(&text);
+    let text = if crlf { text.replace("\r\n", "\n") } else { text };
+    let s = w.global::<S>();
+    s.set_fe_title(ss(format!("{}  \u{2066}{path}\u{2069}", iso(&tab.host.title()))));
+    s.set_fe_text(ss(&text));
+    s.set_fe_error(ss(""));
+    s.set_fe_busy(false);
+    s.set_fe_open(true);
+    DOC.with(|d| *d.borrow_mut() = Some(Doc { tab, path, text, crlf, stamp, warned: None }));
+}
+
+fn text_close() {
+    DOC.with(|d| *d.borrow_mut() = None);
+    if let Some(w) = ui() {
+        let s = w.global::<S>();
+        s.set_fe_open(false);
+        s.set_fe_text(ss(""));
+    }
+}
+
+/// Close; changes that were not saved need a second press.
+pub fn fe_cancel() {
+    let Some(w) = ui() else { return };
+    let s = w.global::<S>();
+    if s.get_fe_busy() {
+        return;
+    }
+    let text = s.get_fe_text().to_string();
+    let stay = DOC.with(|d| {
+        d.borrow_mut().as_mut().is_some_and(|d| {
+            let stay = text != d.text && d.warned.as_ref() != Some(&text);
+            d.warned = Some(text);
+            stay
+        })
+    });
+    if stay {
+        s.set_fe_error(ss(tx("في تغييرات ما انحفظت. اكبس «سكّر» كمان مرة لتتركها.")));
+    } else {
+        text_close();
+    }
+}
+
+pub fn fe_save() {
+    let Some(w) = ui() else { return };
+    let s = w.global::<S>();
+    if s.get_fe_busy() {
+        return;
+    }
+    let text = s.get_fe_text().to_string();
+    let job = DOC.with(|d| {
+        d.borrow().as_ref().filter(|d| d.text != text).map(|d| {
+            let out = if d.crlf { text.replace("\r\n", "\n").replace('\n', "\r\n") } else { text.clone() };
+            (d.tab.clone(), d.path.clone(), out, d.stamp)
+        })
+    });
+    // nothing changed: nothing to write
+    let Some((f, path, out, stamp)) = job else { return text_close() };
+    let Some(remote) = f.remote.lock().unwrap().clone() else { return };
+    s.set_fe_busy(true);
+    s.set_fe_error(ss(""));
+    conn::rt().spawn(async move {
+        let r = remote.save_text(&path, &out, stamp).await;
+        let _ = slint::invoke_from_event_loop(move || {
+            let Some(w) = ui() else { return };
+            let s = w.global::<S>();
+            s.set_fe_busy(false);
+            match r {
+                Ok(None) => {
+                    text_close();
+                    toast(tx("انحفظ عالسيرفر ✓"), false);
+                    reload(&f, 1);
+                }
+                Ok(Some(now)) => {
+                    DOC.with(|d| {
+                        if let Some(d) = d.borrow_mut().as_mut() {
+                            d.stamp = now;
+                        }
+                    });
+                    s.set_fe_error(ss(tx("الملف تغيّر عالسيرفر من وقت ما فتحته، وما كتبنا شي. اكبس «احفظ» كمان مرة إذا بدك تكتب فوقه.")));
+                }
+                // (the text stays in the box: try again, or copy it)
+                Err(e) => s.set_fe_error(ss(tr!("ما انحفظ: {}", e))),
+            }
+        });
+    });
 }
 
 /// The modal's yes for deleting on the server.

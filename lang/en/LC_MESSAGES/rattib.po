@@ -3643,3 +3643,63 @@ msgstr "Anyone who opens the CSV file can read its passwords: delete it once you
 msgid "مفاتيح مذكورة بالملف وما لقيناها: {}. ضيفها من «المفاتيح»، وبعدها اختارها من «تعديل» السيرفر"
 msgstr "Keys named in the file but not found: {}. Add them under Keys, then choose them in the server's Edit window"
 
+#: menu of the server's files
+msgid "ملف جديد عالسيرفر"
+msgstr "New file on the server"
+
+#: menu of the server's files
+msgid "اسم الملف"
+msgstr "File name"
+
+#: menu of the server's files
+msgid "ما انعمل الملف: {}"
+msgstr "Could not make the file: {}"
+
+#: menu of the server's files
+msgid "عم نفتح «{}»…"
+msgstr "Opening “{}”…"
+
+#: menu of the server's files
+msgid "«{}» مش ملف نصّي، أو أكبر من {}. نزّله لهالجهاز وافتحه من هناك."
+msgstr "“{}” is not a text file, or is larger than {}. Download it to this computer and open it there."
+
+#: menu of the server's files
+msgid "ما انفتح «{}»: {}"
+msgstr "Could not open “{}”: {}"
+
+#: menu of the server's files
+msgid "في تغييرات ما انحفظت. اكبس «سكّر» كمان مرة لتتركها."
+msgstr "There are changes that were not saved. Press Close again to leave them."
+
+#: menu of the server's files
+msgid "انحفظ عالسيرفر ✓"
+msgstr "Saved on the server ✓"
+
+#: menu of the server's files
+msgid "الملف تغيّر عالسيرفر من وقت ما فتحته، وما كتبنا شي. اكبس «احفظ» كمان مرة إذا بدك تكتب فوقه."
+msgstr "The file changed on the server since you opened it, so nothing was written. Press Save again to write over it."
+
+#: menu of the server's files
+msgid "ما انحفظ: {}"
+msgstr "Could not save: {}"
+
+#: menu of the server's files
+msgid "امسح"
+msgstr "Delete"
+
+#: menu of the server's files
+msgid "ملف جديد"
+msgstr "New file"
+
+#: menu of the server's files
+msgid "حدّث القائمة"
+msgstr "Refresh the list"
+
+#: menu of the server's files
+msgid "سكّر"
+msgstr "Close"
+
+#: menu of the server's files
+msgid "عم نحفظ…"
+msgstr "Saving…"
+
