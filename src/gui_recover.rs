@@ -20,6 +20,10 @@ struct Rv {
     gen: u64,
     running: bool,
     saving: bool,
+    /// some drive could not be searched
+    failed: bool,
+    /// the language that what is said about the open file is in
+    lang: &'static str,
     /// only the newest answer is drawn: how often the list, and a single file, were asked for
     asked: u64,
     looked: u64,
@@ -48,6 +52,12 @@ pub fn open() {
             t.start(TimerMode::Repeated, Duration::from_millis(600), tick);
         }
     });
+    let lang = crate::i18n::current().code;
+    if rv(|r| std::mem::replace(&mut r.lang, lang)) != lang {
+        if let Some(w) = ui() {
+            w.global::<S>().set_rv_cur(-1);
+        }
+    }
     load_places();
     tick();
     if rv(|r| r.gen > 0) {
@@ -109,10 +119,12 @@ fn draw_places(w: &AppWindow) {
         let mut about: Vec<&str> = Vec::new();
         if beyond {
             about.push(tx("مساحة ما إلها حرف: أقسام انحذفت أو ويندوز ما بيقدر يقراها"));
-        } else if fs.is_empty() {
+        } else if !fs.is_empty() {
+            about.push(&fs);
+        } else if cfg!(windows) {
             about.push(tx("النظام ما بيقدر يقرا هالقرص. لا تفرمته قبل ما ندوّر فيه"));
         } else {
-            about.push(&fs);
+            about.push(tx("موجود بالجهاز، بس مش مفتوح هلق"));
         }
         if p["removable"] == true {
             about.push(tx("خارجي"));
@@ -340,10 +352,13 @@ fn draw_progress(w: &AppWindow, p: &Value) {
         notes.push(tr!("على {} بيطلعوا كمان ملفات لسا موجودة: ما بنقدر نعرف أي مساحة فيه فاضية.", mixed.join(tx("، "))));
     }
     s.set_rv_note(ss(notes.join("\n")));
+    rv(|r| r.failed = !failed.is_empty());
 
     if was_running && !running {
         refresh();
-        if s.get_page() == "recover" {
+        if s.get_page() == "recover" && found == 0 && !failed.is_empty() {
+            toast(tx("ما قدرنا ندوّر هون. السبب مكتوب فوق."), true);
+        } else if s.get_page() == "recover" {
             toast(tr!("خلص التدوير ✓ {}", clock(n("secs"))), false);
         } else {
             toast(tx("خلص التدوير على الملفات المحذوفة ✓ شوفها من «استعادة المحذوف»"), false);
@@ -471,6 +486,8 @@ fn draw_list(w: &AppWindow, l: &Value) {
         tx("ما في شي بهالفلتر. جرّب كلمة ثانية أو نوع ثاني.").to_string()
     } else if gone > 0 && !s.get_rv_gone() {
         tr!("لقينا أسماء {}، بس محتواهم ما عاد موجود على القرص: يا إما انكتب شي مكانه، يا إما القرص SSD ومسحه لحاله. هدول ما في برنامج بيرجّعهم.", files_text(gone))
+    } else if rv(|r| r.failed) {
+        tx("ما قدرنا ندوّر هون. السبب مكتوب فوق.").to_string()
     } else {
         tx("ما لقينا ملفات محذوفة هون. إذا ملفك كان على هالقرص جرّب الفحص العميق.").to_string()
     }));

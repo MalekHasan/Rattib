@@ -19,7 +19,15 @@ cleanup() {
 }
 trap cleanup EXIT
 
-run() { cargo test --release "$1" -- --ignored --nocapture --test-threads=1; }
+# (built once: cargo would build everything again for each check)
+tests=$(cargo test --release --no-run --message-format=json | python3 -c '
+import json, sys
+for line in sys.stdin:
+    m = json.loads(line)
+    if m.get("executable") and m["target"]["name"] == "rattib" and m["profile"]["test"]:
+        print(m["executable"])')
+[ -x "$tests" ]
+run() { "$tests" "$1" --ignored --nocapture --test-threads=1 | tee /dev/stderr | grep "1 passed" >/dev/null; }
 
 export RATTIB_SAMPLES=$work/samples
 run live_samples

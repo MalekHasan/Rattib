@@ -4187,3 +4187,11 @@ msgstr "Back to the results"
 msgid "على {} بيطلعوا كمان ملفات لسا موجودة: ما بنقدر نعرف أي مساحة فيه فاضية."
 msgstr "On {} files that are still there show up too: there is no telling which of its space is free."
 
+#: src/gui_recover.rs
+msgid "موجود بالجهاز، بس مش مفتوح هلق"
+msgstr "In the computer, but not mounted right now"
+
+#: src/gui_recover.rs
+msgid "ما قدرنا ندوّر هون. السبب مكتوب فوق."
+msgstr "We could not search here. The reason is above."
+

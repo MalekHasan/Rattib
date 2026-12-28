@@ -11,9 +11,14 @@ New-Item -ItemType Directory $work | Out-Null
 $vhd = Join-Path $work 'drive.vhd'
 $env:RATTIB_SAMPLES = Join-Path $work 'samples'
 
+# (built once: cargo would build everything again for each check)
+$tests = cargo test --release --no-run --message-format=json | ForEach-Object { ConvertFrom-Json $_ } |
+    Where-Object { $_.executable -and $_.target.name -eq 'rattib' -and $_.profile.test } | Select-Object -Last 1 -ExpandProperty executable
+if (-not $tests) { throw 'the tests could not be built' }
+
 function Invoke-Check([string]$test) {
-    cargo test --release $test -- --ignored --nocapture --test-threads=1
-    if ($LASTEXITCODE) { throw "$test failed" }
+    & $tests $test --ignored --nocapture --test-threads=1 | Tee-Object -Variable said | Out-Host
+    if ($LASTEXITCODE -or -not ($said -match '1 passed')) { throw "$test failed" }
 }
 
 # what to search, by name (1) or only by contents (0), deep (1) or quick (0)
