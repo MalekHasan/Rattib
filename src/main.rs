@@ -13,6 +13,7 @@ mod approve;
 mod junk;
 mod mcp;
 mod platform;
+mod recover;
 mod recs;
 mod remote;
 mod service;
@@ -48,6 +49,7 @@ struct App {
     scan: Mutex<ScanInfo>,
     dupes: Mutex<dupes::State>,
     dupe_ctl: Mutex<Arc<dupes::Ctl>>,
+    recover: recover::Shared,
     next_gen: AtomicU64,
     loading: AtomicBool,
     busy: AtomicBool,
@@ -765,7 +767,7 @@ fn tool(body: &Value) -> Res {
     let name = body["name"].as_str().unwrap_or("");
     match name {
         "elevate" => {
-            platform::elevate()?;
+            platform::elevate(body["page"].as_str().unwrap_or(""))?;
             std::thread::spawn(|| {
                 std::thread::sleep(Duration::from_millis(400));
                 std::process::exit(0);
@@ -827,6 +829,7 @@ fn new_app(token: String, port: u16) -> Arc<App> {
         scan: Mutex::new(ScanInfo { running: false, started: None, roots: vec![], expected: 0, progress: Arc::new(Progress::default()), last_error: None }),
         dupes: Mutex::new(dupes::State::default()),
         dupe_ctl: Mutex::new(Arc::new(dupes::Ctl::default())),
+        recover: Default::default(),
         next_gen: AtomicU64::new(1),
         loading: AtomicBool::new(true),
         busy: AtomicBool::new(false),
@@ -904,7 +907,7 @@ fn crash_report(show: bool) {
 fn main() {
     let mode = std::env::args().nth(1);
     // no message box where nobody is looking (a service, or a model talking to us through a pipe)
-    let quiet = matches!(mode.as_deref(), Some("--service" | "--agent" | "--mcp" | "--tools" | "--call" | "--help" | "-h" | "--approve" | "--update-sign" | "--update-check"));
+    let quiet = matches!(mode.as_deref(), Some("--service" | "--agent" | "--mcp" | "--tools" | "--call" | "--help" | "-h" | "--approve" | "--update-sign" | "--update-check" | "--read-disk"));
     crash_report(!quiet && std::env::var_os("RATTIB_SHOTS").is_none());
     match mode.as_deref() {
         // for language models (see mcp.rs)
@@ -919,6 +922,9 @@ fn main() {
         // publishing a release (signs the update list) / what an update check finds
         Some("--update-sign") => std::process::exit(update::sign_cli(&std::env::args().nth(2).unwrap_or_default())),
         Some("--update-check") => std::process::exit(update::check_cli()),
+        // started as root by the window, to read a drive for it (see recover/helper.rs)
+        #[cfg(unix)]
+        Some("--read-disk") => std::process::exit(recover::helper::main(&std::env::args().nth(2).unwrap_or_default())),
         _ => gui::run(),
     }
 }

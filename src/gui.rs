@@ -22,6 +22,8 @@ mod approve_window;
 mod upd;
 #[path = "gui_ssh.rs"]
 mod sshui;
+#[path = "gui_recover.rs"]
+mod back;
 
 /// `rattib --approve`: ask the person about a removal an AI requested.
 pub fn approve() -> i32 {
@@ -246,6 +248,10 @@ enum Pending {
     SshForget(String, String),
     /// choose files that came from Termius
     SshTermius,
+    /// save these deleted files in this folder, although it is on the drive they come from
+    RecoverSave(u64, Vec<u32>, std::path::PathBuf),
+    /// show the folder they were saved in
+    RecoverOpen(std::path::PathBuf),
 }
 
 #[derive(Default)]
@@ -680,6 +686,14 @@ fn modal_ok() {
         Some(Pending::SshForget(kind, id)) => sshui::forget_now(&kind, &id),
         Some(Pending::SshTermius) => sshui::termius_go(),
         Some(Pending::UpdAuto(on)) => upd::set_auto(on),
+        Some(Pending::RecoverSave(gen, ids, dir)) => {
+            close_modal();
+            back::save_to(gen, ids, dir);
+        }
+        Some(Pending::RecoverOpen(dir)) => {
+            close_modal();
+            back::open_folder(dir);
+        }
         Some(Pending::RemoteAccept(sid)) => {
             close_modal();
             rc::decide(sid, true);
@@ -888,6 +902,9 @@ fn navigate(page: &str) {
     }
     if page == "ssh" {
         sshui::open();
+    }
+    if page == "recover" {
+        back::open();
     }
     load_page(page);
 }
@@ -2103,17 +2120,7 @@ fn tool(name: &str) {
     let (win, admin) = g(|g| (g.os_windows, g.admin));
     let needs_admin = matches!(name, "hibernate_off" | "dism");
     if needs_admin && win && !admin {
-        modal(
-            ModalSpec {
-                title: tx("هاي العملية بدها صلاحيات المسؤول").into(),
-                body: tx("بنعيد تشغيل البرنامج كمسؤول (ويندوز رح يسألك موافقة)، وبعدها جرّب كمان مرة.").into(),
-                note: String::new(),
-                list: vec![],
-                ok: tx("أعد التشغيل كمسؤول").into(),
-                danger: false,
-            },
-            Pending::Elevate,
-        );
+        ask_admin();
         return;
     }
     if name == "hibernate_off" {
@@ -2133,10 +2140,27 @@ fn tool(name: &str) {
     run_tool(name.to_string());
 }
 
+/// Something only works as administrator: offer to start again as one.
+fn ask_admin() {
+    modal(
+        ModalSpec {
+            title: tx("هاي العملية بدها صلاحيات المسؤول").into(),
+            body: tx("بنعيد تشغيل البرنامج كمسؤول (ويندوز رح يسألك موافقة)، وبعدها جرّب كمان مرة.").into(),
+            note: String::new(),
+            list: vec![],
+            ok: tx("أعد التشغيل كمسؤول").into(),
+            danger: false,
+        },
+        Pending::Elevate,
+    );
+}
+
 fn run_tool(name: String) {
     let n2 = name.clone();
+    // (starting again as administrator comes back to this page)
+    let page = ui().map(|w| w.global::<S>().get_page().to_string()).unwrap_or_default();
     bg(
-        move |app| post(app, "/api/tool", json!({ "name": n2 })),
+        move |app| post(app, "/api/tool", json!({ "name": n2, "page": page })),
         move |_, r| match r {
             Ok(_) => match name.as_str() {
                 "elevate" => info_modal(tx("عم نعيد التشغيل كمسؤول…").into(), tx("رح تنفتح نافذة البرنامج من جديد بعد ثواني.").into(), vec![]),
@@ -2461,6 +2485,18 @@ fn wire(w: &AppWindow) {
     });
     api.on_insight(|act, key| insight_action(&act, &key));
     api.on_toggle_theme(toggle_theme);
+    api.on_rv_pick(back::pick);
+    api.on_rv_mode(back::mode);
+    api.on_rv_start(back::start);
+    api.on_rv_image(back::image);
+    api.on_rv_stop(back::stop);
+    api.on_rv_new(back::again);
+    api.on_rv_set_cat(back::set_cat);
+    api.on_rv_filter(back::filter);
+    api.on_rv_toggle(back::toggle);
+    api.on_rv_toggle_all(back::toggle_all);
+    api.on_rv_look(back::look);
+    api.on_rv_save(back::save);
     api.on_rc_host(rc::set_host);
     api.on_rc_new_pass(rc::new_pass);
     api.on_rc_copy(rc::copy_info);
@@ -2685,6 +2721,11 @@ pub fn run() {
 
     let w = setup(app);
     rc::init(&w, background);
+    // started again as administrator: back to the page that asked for it
+    // (a remote session is over by then)
+    if let Some(p) = args.iter().position(|a| a == "--page").and_then(|i| args.get(i + 1)).filter(|p| *p != "viewer") {
+        navigate(p);
+    }
     w.window().set_maximized(true);
     w.window().on_close_requested(on_close);
     platform::on_wake(|| {

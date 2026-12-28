@@ -21,7 +21,8 @@ slint = { version = "1.19", default-features = false, features = [
   "software-renderer-path",
   "raw-window-handle-06",
 ] }
-png = { version = "0.17", optional = true }
+# pictures: a look at a deleted photo before it is brought back
+png = "0.17"
 jpeg-encoder = { version = "0.7.1", features = ["simd"] }
 zune-jpeg = "0.5.15"
 iroh = "1.5"
@@ -48,7 +49,7 @@ base64 = "0.22"
 
 [features]
 # Dev tool: render every screen to PNG without a display (RATTIB_SHOTS=<dir>).
-shots = ["dep:png"]
+shots = []
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.55"

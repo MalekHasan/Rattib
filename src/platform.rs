@@ -171,6 +171,14 @@ mod imp {
         out
     }
 
+    /// How much more fits where this folder is (None: that cannot be told).
+    pub fn free_at(dir: &Path) -> Option<u64> {
+        let d = w(&dir.to_string_lossy());
+        let (mut avail, mut total, mut free) = (0u64, 0u64, 0u64);
+        let ok = unsafe { GetDiskFreeSpaceExW(d.as_ptr(), &mut avail, &mut total, &mut free) };
+        (ok != 0).then_some(avail)
+    }
+
     pub fn is_admin() -> bool {
         unsafe { IsUserAnAdmin() != 0 }
     }
@@ -292,9 +300,12 @@ mod imp {
         }
     }
 
-    pub fn elevate() -> Result<(), String> {
+    /// Start again as administrator, on the page of the window that needs it ("" = the first one).
+    pub fn elevate(page: &str) -> Result<(), String> {
         let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-        shell("runas", &exe.to_string_lossy(), Some("--elevated"))
+        let plain = !page.is_empty() && page.bytes().all(|b| b.is_ascii_lowercase());
+        let args = if plain { format!("--elevated --page {page}") } else { "--elevated".to_string() };
+        shell("runas", &exe.to_string_lossy(), Some(&args))
     }
 
     // ------------------------------------------------------------- desktop helpers
@@ -392,7 +403,11 @@ mod imp {
     }
 
     pub fn pick_folder() -> Option<PathBuf> {
-        let mut d = rfd::FileDialog::new().set_title(tx("اختار المجلد اللي بدك تفحصه"));
+        pick_folder_for(tx("اختار المجلد اللي بدك تفحصه"))
+    }
+
+    pub fn pick_folder_for(title: &str) -> Option<PathBuf> {
+        let mut d = rfd::FileDialog::new().set_title(title);
         let h = PARENT.load(Ordering::Relaxed);
         if h != 0 {
             d = d.set_parent(&Parent(h));

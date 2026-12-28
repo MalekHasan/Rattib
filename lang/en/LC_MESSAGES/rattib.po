@@ -3819,3 +3819,371 @@ msgstr "Close"
 msgid "عم نحفظ…"
 msgstr "Saving…"
 
+#: ui/app.slint
+msgid "استعادة المحذوف"
+msgstr "Recover deleted"
+
+#: ui/app.slint
+msgid "استعادة الملفات المحذوفة"
+msgstr "Recover deleted files"
+
+#: ui/app.slint
+msgid "الملف المحذوف بيضل محتواه على القرص لحد ما ينكتب شي مكانه. «رتّب» بيدوّر عليه حتى لو فرّغت السلة أو فرمتت القرص، وبيحفظه بالمكان اللي بتختاره. وما بيكتب ولا إشي على القرص اللي عم ندوّر فيه."
+msgstr "What was in a deleted file stays on the drive until something else is written there. Rattib looks for it even after the Recycle Bin was emptied or the drive was formatted, and saves it where you choose. It never writes to the drive it searches."
+
+#: ui/app.slint
+msgid "عشان نقرا القرص نفسه لازم «رتّب» يشتغل كمسؤول. بيفتح من جديد على نفس هالصفحة."
+msgstr "To read the drive itself, Rattib has to run as administrator. It opens again on this page."
+
+#: ui/app.slint
+msgid "وين كان الملف؟"
+msgstr "Where was the file?"
+
+#: ui/app.slint
+msgid "عم نشوف شو في أقراص…"
+msgstr "Looking for drives…"
+
+#: ui/app.slint
+msgid "فحص عميق"
+msgstr "Deep scan"
+
+#: ui/app.slint
+msgid "ساعة أو أكثر"
+msgstr "An hour or more"
+
+#: ui/app.slint
+msgid "بيعمل الفحص السريع، وبعده بيقرا كل المساحة الفاضية حتة حتة وبيتعرّف على الملفات من محتواها، وبيلاقي الأقسام اللي انحذفت. للقرص المفرمت أو الخربان، أو إذا السريع ما لقى ملفك."
+msgstr "Does the quick scan, then reads all of the free space piece by piece, recognises files by what is in them, and finds deleted partitions. For a drive that was formatted or is damaged, or when the quick scan did not find your file."
+
+#: ui/app.slint
+msgid "فحص سريع"
+msgstr "Quick scan"
+
+#: ui/app.slint
+msgid "دقايق"
+msgstr "Minutes"
+
+#: ui/app.slint
+msgid "بيقرا قائمة الملفات اللي بيحتفظ فيها القرص نفسه: الملفات المحذوفة بأسمائها ومجلداتها، وسلة المحذوفات، ونقاط استعادة ويندوز. ابدأ فيه."
+msgstr "Reads the list of files that the drive itself keeps: deleted files with their names and folders, the Recycle Bin, and Windows' restore points. Start with this one."
+
+#: ui/app.slint
+msgid "افتح صورة قرص…"
+msgstr "Open a disk image…"
+
+#: ui/app.slint
+msgid "ابدأ التدوير"
+msgstr "Start searching"
+
+#: ui/app.slint
+msgid "عشان ترجع أكبر عدد من ملفاتك"
+msgstr "To get back as much as possible"
+
+#: ui/app.slint
+msgid "وقّف استخدام القرص من هلق: أي تنزيل أو تثبيت أو نسخ عليه ممكن ينكتب فوق ملفك."
+msgstr "Stop using the drive now: anything you download, install or copy to it may be written over your file."
+
+#: ui/app.slint
+msgid "احفظ اللي بيرجع على قرص ثاني أو فلاشة USB، مش على نفس القرص."
+msgstr "Save what comes back on another drive or a USB stick, not on the same drive."
+
+#: ui/app.slint
+msgid "إذا القرص بيطلّع صوت غريب أو بيفصل لحاله، لا تفحصه كتير: كل قراءة ممكن تكون الأخيرة. خذه لمختص إذا الملفات غالية عليك."
+msgstr "If the drive makes odd noises or drops out by itself, do not search it much: every read may be its last. Take it to a specialist if the files matter to you."
+
+#: ui/app.slint
+msgid "كامل"
+msgstr "Intact"
+
+#: ui/app.slint
+msgid "غالباً كامل"
+msgstr "Likely intact"
+
+#: ui/app.slint
+msgid "ناقص"
+msgstr "Damaged"
+
+#: ui/app.slint
+msgid "ضايع"
+msgstr "Lost"
+
+#: ui/app.slint
+msgid "اكبس على ملف لتشوف شو فيه قبل ما ترجّعه"
+msgstr "Click a file to see what is in it before you bring it back"
+
+#: ui/app.slint
+msgid "رجّع هالملف"
+msgstr "Recover this file"
+
+#: ui/app.slint
+msgid "تدوير جديد"
+msgstr "New search"
+
+#: ui/app.slint
+msgid "الأحسن حالة"
+msgstr "Best chance"
+
+#: ui/app.slint
+msgid "فلتر بالاسم أو المجلد…"
+msgstr "Filter by name or folder…"
+
+#: ui/app.slint
+msgid "حدّد الكل"
+msgstr "Select all"
+
+#: ui/app.slint
+msgid "رجّع المحدد…"
+msgstr "Recover selected…"
+
+#: ui/app.slint
+msgid "بنفس المجلدات"
+msgstr "In their old folders"
+
+#: src/gui_recover.rs
+msgid "الجهاز كامل"
+msgstr "The whole computer"
+
+#: src/gui_recover.rs
+msgid "كل الأقراص مرة وحدة: {}"
+msgstr "All drives in one go: {}"
+
+#: src/gui_recover.rs
+msgid "مساحة ما إلها حرف: أقسام انحذفت أو ويندوز ما بيقدر يقراها"
+msgstr "Space without a drive letter: partitions that were deleted, or that Windows cannot read"
+
+#: src/gui_recover.rs
+msgid "النظام ما بيقدر يقرا هالقرص. لا تفرمته قبل ما ندوّر فيه"
+msgstr "The system cannot read this drive. Do not format it before we have searched it"
+
+#: src/gui_recover.rs
+msgid "خارجي"
+msgstr "removable"
+
+#: src/gui_recover.rs
+msgid "هالقرص SSD، وهيك أقراص بتمسح محتوى الملف بعد دقايق من حذفه، فأغلب الملفات ما بترجع منه. اللي بيرجع غالباً: اللي بسلة المحذوفات، والملفات الصغيرة، واللي إلها نسخة بنقاط استعادة ويندوز، و«رتّب» بيدوّر فيهم كلهم."
+msgstr "This drive is an SSD. Those wipe a file within minutes of its deletion, so most files cannot be brought back from it. What usually can: files in the Recycle Bin, very small files, and files that Windows' restore points have a copy of. Rattib looks in all of these."
+
+#: src/gui_recover.rs
+msgid "في عندك قرص SSD، وهيك أقراص بتمسح محتوى الملف بعد دقايق من حذفه، فأغلب الملفات ما بترجع منها. اللي بيرجع غالباً: اللي بسلة المحذوفات، والملفات الصغيرة، واللي إلها نسخة بنقاط استعادة ويندوز، و«رتّب» بيدوّر فيهم كلهم."
+msgstr "You have an SSD. Those wipe a file within minutes of its deletion, so most files cannot be brought back from one. What usually can: files in the Recycle Bin, very small files, and files that Windows' restore points have a copy of. Rattib looks in all of these."
+
+#: src/gui_recover.rs
+msgid "اختار صورة القرص (img أو dd أو iso)"
+msgstr "Choose the disk image (img, dd or iso)"
+
+#: src/gui_recover.rs
+msgid "عم نبلّش…"
+msgstr "Starting…"
+
+#: src/gui_recover.rs
+msgid "لسا عم ندوّر…"
+msgstr "Still searching…"
+
+#: src/gui_recover.rs
+msgid "عم نوقّف…"
+msgstr "Stopping…"
+
+#: src/gui_recover.rs
+msgid "بده صلاحيات المسؤول"
+msgstr "needs administrator rights"
+
+#: src/gui_recover.rs
+msgid "ما فيه قائمة ملفات بنعرف نقراها، جرّب الفحص العميق"
+msgstr "it has no list of files that we can read, try the deep scan"
+
+#: src/gui_recover.rs
+msgid "القرص ما عاد يرد، يمكن انفصل"
+msgstr "the drive stopped answering, it may have been unplugged"
+
+#: src/gui_recover.rs
+msgid "ما ضل مساحة بالمكان اللي اخترته"
+msgstr "there is no space left where you chose to save"
+
+#: src/gui_recover.rs
+msgid "عم نشوف شو اللي لسا محتواه موجود على {}"
+msgstr "Checking what is still there on {}"
+
+#: src/gui_recover.rs
+msgid "عم نفتّش المساحة الفاضية على {} حتة حتة"
+msgstr "Searching the free space of {} piece by piece"
+
+#: src/gui_recover.rs
+msgid "عم ندوّر بنقاط استعادة ويندوز على {}"
+msgstr "Looking in Windows' restore points of {}"
+
+#: src/gui_recover.rs
+msgid "عم نرجّع {}"
+msgstr "Recovering {}"
+
+#: src/gui_recover.rs
+msgid "عم نقرا قائمة الملفات على {}"
+msgstr "Reading the list of files on {}"
+
+#: src/gui_recover.rs
+msgid "ملف {} من {}"
+msgstr "file {} of {}"
+
+#: src/gui_recover.rs
+msgid "قرص {} من {}"
+msgstr "drive {} of {}"
+
+#: src/gui_recover.rs
+msgid "لقينا {}"
+msgstr "found {}"
+
+#: src/gui_recover.rs
+msgid "صار إلنا {}"
+msgstr "{} so far"
+
+#: src/gui_recover.rs
+msgid "باقي تقريباً {}"
+msgstr "about {} left"
+
+#: src/gui_recover.rs
+msgid "{} ما انقرت (القرص فيه خراب)"
+msgstr "{} could not be read (the drive is damaged)"
+
+#: src/gui_recover.rs
+msgid "ما قدرنا نفتّش: {}"
+msgstr "Could not search: {}"
+
+#: src/gui_recover.rs
+msgid "خلص التدوير ✓ {}"
+msgstr "Search finished ✓ {}"
+
+#: src/gui_recover.rs
+msgid "خلص التدوير على الملفات المحذوفة ✓ شوفها من «استعادة المحذوف»"
+msgstr "The search for deleted files is done ✓ See them under Recover deleted"
+
+#: src/gui_recover.rs
+msgid "لقيناه من محتواه، بدون اسم ({})"
+msgstr "Found by its contents, without a name ({})"
+
+#: src/gui_recover.rs
+msgid "من قسم انحذف أو انفرمت"
+msgstr "from a deleted or formatted partition"
+
+#: src/gui_recover.rs
+msgid "لسا بسلة المحذوفات"
+msgstr "still in the Recycle Bin"
+
+#: src/gui_recover.rs
+msgid "من نقطة استعادة"
+msgstr "from a restore point"
+
+#: src/gui_recover.rs
+msgid "انحذف {}"
+msgstr "deleted {}"
+
+#: src/gui_recover.rs
+msgid "بنعرض أول {} من {}"
+msgstr "Showing the first {} of {}"
+
+#: src/gui_recover.rs
+msgid "ملفات النظام والبرامج ({})"
+msgstr "System and program files ({})"
+
+#: src/gui_recover.rs
+msgid "اللي محتواها ضاع ({})"
+msgstr "Contents lost ({})"
+
+#: src/gui_recover.rs
+msgid "ما في شي بهالفلتر. جرّب كلمة ثانية أو نوع ثاني."
+msgstr "Nothing matches. Try another word or another kind."
+
+#: src/gui_recover.rs
+msgid "لقينا أسماء {}، بس محتواهم ما عاد موجود على القرص: يا إما انكتب شي مكانه، يا إما القرص SSD ومسحه لحاله. هدول ما في برنامج بيرجّعهم."
+msgstr "We found the names of {}, but what was in them is no longer on the drive: either something was written over it, or the drive is an SSD and wiped it by itself. No program can bring these back."
+
+#: src/gui_recover.rs
+msgid "ما لقينا ملفات محذوفة هون. إذا ملفك كان على هالقرص جرّب الفحص العميق."
+msgstr "No deleted files found here. If your file was on this drive, try the deep scan."
+
+#: src/gui_recover.rs
+msgid "علّم على الملفات اللي بدك ترجّعها"
+msgstr "Tick the files you want back"
+
+#: src/gui_recover.rs
+msgid "شفنا محتواه: موجود، ومطابق لنوع الملف."
+msgstr "We looked into it: the contents are there, and they are what the file type says."
+
+#: src/gui_recover.rs
+msgid "مكانه على القرص لسا فاضي، فالأغلب إنه كامل."
+msgstr "Nothing else was written where it was, so it is most likely intact."
+
+#: src/gui_recover.rs
+msgid "في قسم منه انكتب مكانه شي ثاني، أو مش أكيدين إنه محتواه. ممكن يفتح وممكن لأ."
+msgstr "Something else was written over part of it, or it is not certain that this is its content. It may open, or it may not."
+
+#: src/gui_recover.rs
+msgid "محتواه ما عاد موجود على القرص. ما في شي نرجّعه."
+msgstr "What was in it is no longer on the drive. There is nothing to bring back."
+
+#: src/gui_recover.rs
+msgid "وين نحفظ الملفات اللي بترجع؟ (الأحسن على قرص ثاني)"
+msgstr "Where to save the recovered files? (Best on another drive)"
+
+#: src/gui_recover.rs
+msgid "هالمجلد على نفس القرص اللي عم نسترجع منه"
+msgstr "This folder is on the drive you are recovering from"
+
+#: src/gui_recover.rs
+msgid "كل شي بينكتب هلق على {} ممكن ينكتب فوق ملفات لسا ما رجعت، ووقتها بتضيع عن جد. الأحسن تختار قرص ثاني أو فلاشة USB."
+msgstr "Whatever is written to {} now may be written over files that are not back yet, and then they are lost for real. Better choose another drive or a USB stick."
+
+#: src/gui_recover.rs
+msgid "إذا ما عندك غير هالقرص، رجّع أهم ملفاتك أول."
+msgstr "If this is the only drive you have, recover your most important files first."
+
+#: src/gui_recover.rs
+msgid "احفظ هون على أي حال"
+msgstr "Save here anyway"
+
+#: src/gui_recover.rs
+msgid "{} ما حفظناهم: ما كان ضايل فيهم ولا إشي (القرص مسح محتواهم)."
+msgstr "{} not saved: there was nothing left in them (the drive has wiped them)."
+
+#: src/gui_recover.rs
+msgid "{} يمكن يكونوا ناقصين أو ما يفتحوا."
+msgstr "{} may be damaged or not open."
+
+#: src/gui_recover.rs
+msgid "وقّفنا قبل ما نخلّصهم كلهم."
+msgstr "Stopped before all of them were done."
+
+#: src/gui_recover.rs
+msgid "{} ما انحفظوا:"
+msgstr "{} could not be saved:"
+
+#: src/gui_recover.rs
+msgid "رجع {} ✓"
+msgstr "Recovered {} ✓"
+
+#: src/gui_recover.rs
+msgid "ما رجع ولا ملف"
+msgstr "No file came back"
+
+#: src/gui_recover.rs
+msgid "{} بهالمجلد: {}"
+msgstr "{} in this folder: {}"
+
+#: src/gui_recover.rs
+msgid "افتح المجلد"
+msgstr "Open the folder"
+
+#: src/recover/helper.rs
+msgid "ما قدرنا ناخد صلاحية المسؤول لقراءة القرص."
+msgstr "Could not get administrator rights to read the drive."
+
+#: src/recover/helper.rs
+msgid "عشان نقرأ القرص لازم pkexec (من polkit) يكون مركّب، أو شغّل «رتّب» كـ root."
+msgstr "Reading the drive needs pkexec (part of polkit), or run Rattib as root."
+
+#: ui/app.slint
+msgid "ارجع للنتائج"
+msgstr "Back to the results"
+
+#: src/gui_recover.rs
+msgid "على {} بيطلعوا كمان ملفات لسا موجودة: ما بنقدر نعرف أي مساحة فيه فاضية."
+msgstr "On {} files that are still there show up too: there is no telling which of its space is free."
+

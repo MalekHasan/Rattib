@@ -26,6 +26,12 @@ fn space(p: &Path) -> (u64, u64) {
     (0, 0)
 }
 
+/// How much more fits where this folder is (None: that cannot be told).
+pub fn free_at(dir: &Path) -> Option<u64> {
+    let (total, free) = space(dir);
+    (total > 0).then_some(free)
+}
+
 /// Is there a program with this name on the PATH?
 pub fn has(cmd: &str) -> bool {
     std::env::var_os("PATH").is_some_and(|p| std::env::split_paths(&p).any(|d| d.join(cmd).is_file()))
@@ -133,6 +139,37 @@ fn mounts() -> Vec<Drive> {
         let (total, free) = space(&p);
         if total > 0 {
             v.push(Drive { root: p.to_string_lossy().into_owned(), label: n, fs: String::new(), total, free, kind: "removable" });
+        }
+    }
+    v
+}
+
+/// What is in use: (device, where, file system).
+#[cfg(target_os = "linux")]
+pub fn volumes() -> Vec<(String, String, String)> {
+    let text = std::fs::read_to_string("/proc/self/mounts").unwrap_or_default();
+    let mut v: Vec<(String, String, String)> = Vec::new();
+    for line in text.lines() {
+        let mut f = line.split(' ');
+        let (Some(dev), Some(mp), Some(fs)) = (f.next(), f.next(), f.next()) else { continue };
+        let dev = unescape_mount(dev);
+        // (the first place is the real one, further ones are views of it)
+        if dev.starts_with("/dev/") && !dev.starts_with("/dev/loop") && !v.iter().any(|x| x.0 == dev) {
+            v.push((dev, unescape_mount(mp), fs.to_string()));
+        }
+    }
+    v
+}
+
+#[cfg(target_os = "macos")]
+pub fn volumes() -> Vec<(String, String, String)> {
+    let text = |b: &[libc::c_char]| unsafe { std::ffi::CStr::from_ptr(b.as_ptr()) }.to_string_lossy().into_owned();
+    let mut v = Vec::new();
+    for d in mounts() {
+        let Ok(c) = std::ffi::CString::new(d.root.as_bytes()) else { continue };
+        let mut s: libc::statfs = unsafe { std::mem::zeroed() };
+        if unsafe { libc::statfs(c.as_ptr(), &mut s) } == 0 {
+            v.push((text(&s.f_mntfromname), d.root, text(&s.f_fstypename)));
         }
     }
     v
@@ -256,7 +293,7 @@ pub fn empty_recycle_bin() -> Result<(), String> {
     Ok(())
 }
 
-pub fn elevate() -> Result<(), String> {
+pub fn elevate(_page: &str) -> Result<(), String> {
     Err("not supported".into())
 }
 
@@ -288,14 +325,18 @@ pub fn can_pick() -> bool {
 }
 
 pub fn pick_folder() -> Option<PathBuf> {
+    pick_folder_for("Rattib")
+}
+
+pub fn pick_folder_for(title: &str) -> Option<PathBuf> {
     #[cfg(target_os = "macos")]
     {
-        rfd::FileDialog::new().pick_folder()
+        rfd::FileDialog::new().set_title(title).pick_folder()
     }
     #[cfg(not(target_os = "macos"))]
     {
         let h = home().to_string_lossy().into_owned();
-        dialog(&["--file-selection", "--directory", "--title=Rattib"], &["--getexistingdirectory", &h]).map(PathBuf::from)
+        dialog(&["--file-selection", "--directory", "--title", title], &["--title", title, "--getexistingdirectory", &h]).map(PathBuf::from)
     }
 }
 

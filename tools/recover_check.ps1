@@ -1,0 +1,80 @@
+# Deleted files on a real NTFS drive: makes a virtual disk (R:), fills it, deletes from it,
+# and has Rattib bring the files back, byte for byte, reading the drive the way it does on
+# somebody's computer. Windows, as administrator. Only the virtual disk is written to; for
+# the length of the check, Windows does not tell drives what was deleted (TRIM).
+#
+#   pwsh tools/recover_check.ps1
+$ErrorActionPreference = 'Stop'
+Set-Location (Join-Path $PSScriptRoot '..')
+$work = Join-Path ([IO.Path]::GetTempPath()) "rattib-check-$PID"
+New-Item -ItemType Directory $work | Out-Null
+$vhd = Join-Path $work 'drive.vhd'
+$env:RATTIB_SAMPLES = Join-Path $work 'samples'
+
+function Invoke-Check([string]$test) {
+    cargo test --release $test -- --ignored --nocapture --test-threads=1
+    if ($LASTEXITCODE) { throw "$test failed" }
+}
+
+# what to search, by name (1) or only by contents (0), deep (1) or quick (0)
+function Test-Recovery([string]$what, [string]$look, [string]$names, [string]$deep) {
+    Write-Host "::group::$what ($look), names=$names deep=$deep"
+    $env:RATTIB_LOOK = $look; $env:RATTIB_WANT = $env:RATTIB_SAMPLES; $env:RATTIB_NAMES = $names; $env:RATTIB_DEEP = $deep
+    Invoke-Check live_recover
+    Write-Host '::endgroup::'
+}
+
+function Invoke-DiskPart([string[]]$lines) {
+    $script = Join-Path $work 'diskpart.txt'
+    Set-Content -Path $script -Value $lines -Encoding ascii
+    diskpart /s $script
+    if ($LASTEXITCODE) { throw 'diskpart failed' }
+}
+
+function Copy-Samples {
+    Copy-Item -Recurse -Force (Join-Path $env:RATTIB_SAMPLES 'Users') 'R:\'
+    Write-VolumeCache R
+}
+
+function Remove-Samples {
+    Remove-Item -Recurse -Force 'R:\Users'
+    Write-VolumeCache R
+}
+
+fsutil behavior set DisableDeleteNotify 1
+try {
+    Invoke-Check live_samples
+    Invoke-DiskPart "create vdisk file=`"$vhd`" maximum=1500 type=expandable", "select vdisk file=`"$vhd`"", 'attach vdisk', 'create partition primary', 'format fs=ntfs label=RATTIB quick', 'assign letter=R'
+    # the same files once more: these stay, so the deleted ones are not alone
+    New-Item -ItemType Directory 'R:\keep' | Out-Null
+    Copy-Item -Recurse (Join-Path $env:RATTIB_SAMPLES 'Users') 'R:\keep'
+    Invoke-Check places_here
+
+    Copy-Samples
+    Remove-Samples
+    Test-Recovery 'deleted' 'vol:R' 1 0
+    Test-Recovery 'deleted' 'vol:R' 0 1
+
+    # a restore point is made, then the files are deleted and overwritten: only the copy has them
+    Copy-Samples
+    $made = Invoke-CimMethod -ClassName Win32_ShadowCopy -MethodName Create -Arguments @{ Volume = 'R:\'; Context = 'ClientAccessible' }
+    if ($made.ReturnValue -eq 0) {
+        Remove-Samples
+        cipher /w:R:\ | Out-Null
+        Test-Recovery 'overwritten, with a restore point' 'vol:R' 1 0
+        Get-CimInstance Win32_ShadowCopy | Where-Object ID -EQ $made.ShadowID | Remove-CimInstance
+    } else {
+        Write-Host "::notice::no restore point could be made here ($($made.ReturnValue)), so that was not checked"
+    }
+
+    # the partition itself is deleted, with the files still on it
+    Copy-Samples
+    $disk = (Get-Partition -DriveLetter R).DiskNumber
+    Invoke-DiskPart "select disk $disk", 'select partition 1', 'delete partition override'
+    Test-Recovery 'partition deleted' "disk:$disk" 1 1
+    Write-Host 'every deleted file came back'
+} finally {
+    fsutil behavior set DisableDeleteNotify 0
+    Dismount-DiskImage -ImagePath $vhd -ErrorAction SilentlyContinue | Out-Null
+    Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
+}
