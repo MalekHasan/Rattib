@@ -13,7 +13,12 @@ fn mirrored_ui() -> PathBuf {
         println!("cargo:rerun-if-changed={f}");
         let src = std::fs::read_to_string(f).unwrap();
         let full = mirror::extend_imports(&mirror::generate(&src, &mut needs), &needs);
-        std::fs::write(out.join(f), full).unwrap();
+        let to = out.join(f);
+        std::fs::write(&to, full).unwrap();
+        // As old as the file it is made from: cargo watches this one too, and would build
+        // everything again every time if it was newer than the build itself.
+        let made = std::fs::metadata(f).and_then(|m| m.modified()).unwrap();
+        std::fs::File::options().write(true).open(&to).and_then(|t| t.set_modified(made)).unwrap();
     }
     println!("cargo:rerun-if-changed=../build/mirror.rs");
     out.join("app.slint")

@@ -81,12 +81,13 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: sudo apt-get update && sudo apt-get install -y nasm libfontconfig1-dev xvfb ntfs-3g dosfstools exfatprogs
       - run: cargo test --release
-      # deleted files on real file systems (disk images): NTFS, FAT32, exFAT, ext4
+      # deleted files on real file systems (disk images): NTFS, FAT32, ext4 (exFAT cannot be mounted here: see Windows)
       - run: bash tools/recover_check.sh
       # screen capture and input against a real X server
-      - run: xvfb-run -a cargo test --release x11_live -- --ignored
+      # (-noreset: it starts over when its last program leaves, and takes nobody in for that moment)
+      - run: xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" cargo test --release x11_live -- --ignored
       # a whole session (real capture, encoder, network, decoder, pointer) on that X server
-      - run: xvfb-run -a -s "-screen 0 1366x768x24" env RATTIB_RC_REAL=1 cargo test --release live_session -- --ignored --nocapture
+      - run: xvfb-run -a -s "-screen 0 1366x768x24 -noreset" env RATTIB_RC_REAL=1 cargo test --release live_session -- --ignored --nocapture
       - run: cargo build --release && cargo build --release -p rattib-server
       - run: python3 tools/mcp_check.py target/release/rattib
       - run: |
