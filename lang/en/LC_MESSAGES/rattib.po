@@ -60,6 +60,22 @@ msgid "تنظيف سريع"
 msgstr "Quick clean"
 
 #: ui/app.slint
+msgid "الملفات والمساحة"
+msgstr "Files & space"
+
+#: ui/app.slint
+msgid "التنظيف"
+msgstr "Clean up"
+
+#: ui/app.slint
+msgid "جهازي"
+msgstr "My computer"
+
+#: ui/app.slint
+msgid "أجهزة وسيرفرات"
+msgstr "Computers & servers"
+
+#: ui/app.slint
 msgid "البرامج المثبتة"
 msgstr "Installed programs"
 
@@ -824,6 +840,18 @@ msgid "{} ملف"
 msgstr "{} files"
 
 #: src/gui.rs
+msgid "ملف واحد"
+msgstr "1 file"
+
+#: src/gui.rs
+msgid "ملفين"
+msgstr "2 files"
+
+#: src/gui.rs
+msgid "{} ملفات"
+msgstr "{} files"
+
+#: src/gui.rs
 msgid "على السحابة"
 msgstr "In the cloud"
 
@@ -1008,8 +1036,8 @@ msgid "تنظيف {} عناصر — {}"
 msgstr "Clean {} items — {}"
 
 #: src/gui.rs
-msgid "الحذف هون نهائي وبيرجّع المساحة فوراً. الملفات المفتوحة ببرامج ثانية بنتخطاها."
-msgstr "Deletion here is permanent and frees the space right away. Files open in other programs are skipped."
+msgid "المساحة بترجع فوراً. الملفات المفتوحة ببرامج ثانية بنتخطاها."
+msgstr "The space comes back right away. Files open in other programs are skipped."
 
 #: src/gui.rs
 msgid "في {} عناصر من «راجع أول»: {}. تأكد إنك ما بدك إياهم."
@@ -1300,8 +1328,12 @@ msgid "نقل لسلة المحذوفات"
 msgstr "Move to Recycle Bin"
 
 #: src/gui.rs
-msgid "الحذف النهائي بيحرر المساحة فوراً، بس ما فيك ترجّع الملفات بعدين."
-msgstr "Permanent deletion frees the space right away, but the files can’t be restored afterwards."
+msgid "المساحة بترجع فوراً، بس الملفات لأ."
+msgstr "The space comes back right away, the files do not."
+
+#: src/gui.rs
+msgid "{} من اللي حددته ما بيروح على السلة: يا إما على قرص ما إله سلة (USB أو شبكة أو السلة مطفية)، يا إما أكبر منها."
+msgstr "{} of the selected items cannot go to the bin: either their drive has none (USB, network, or the bin is switched off) or they are too big for it."
 
 #: src/gui.rs
 msgid "الملفات بتضل بسلة المحذوفات وفيك ترجّعها. المساحة ما بترجع إلا لما تفرّغ السلة (من «تنظيف سريع»)."
@@ -1384,8 +1416,12 @@ msgid "تنظيف {} أقسام — {}"
 msgstr "Clean {} categories — {}"
 
 #: src/gui.rs
-msgid "الملفات المؤقتة والكاش بينحذفوا نهائياً. اللي مستخدم هلق بنتخطاه."
-msgstr "Temporary files and caches are deleted permanently. Anything in use is skipped."
+msgid "المساحة بترجع فوراً، واللي مستخدم هلق بنتخطاه."
+msgstr "The space comes back right away, and anything in use is skipped."
+
+#: src/gui.rs
+msgid "من ضمنهم سلة المحذوفات: فيها ملفاتك اللي حذفتها قبل، وبعد هالتنظيف ما بترجع."
+msgstr "This includes the Recycle Bin: the files you deleted before are in it, and they cannot be restored after this."
 
 #: src/gui.rs
 msgid "فتحنا برنامج إزالة «{}». كمّل من نافذته."
@@ -2543,9 +2579,13 @@ msgstr "Black desktop background during a session (faster and sharper); your wal
 msgid "مشغّل: بيقدر يطلب حذف ملفات، وما بينحذف شي إلا اللي إنت بتعلّم عليه وبتوافق"
 msgstr "On: it can ask to remove files, and nothing is removed except what you tick and approve"
 
-#: v3.8
-msgid "حتى وهو مشغّل، ما بيقدر يحذف شي لحاله: كل طلب حذف بيفتحلك «رتّب» شبّاك على شاشتك فيه كل ملف لحاله، وما في شي معلَّم مسبقاً. اللي بتعلّم عليه وبتوافق عليه بس هو اللي بينحذف، وإذا رفضت أو سكّرت الشبّاك أو ما جاوبت ما بينحذف شي. وما بيقدر يقرّب على ملفات النظام والبرامج ومجلداتك الأساسية، وملفاتك بتروح على سلة المحذوفات وبترجع منها (الكاش والملفات المؤقتة بس هنّي اللي بينحذفوا نهائي)."
-msgstr "Even when on, it cannot remove anything by itself: every request opens a Rattib window on your screen that lists each file, with nothing ticked in advance. Only what you tick and approve is removed; if you refuse, close the window or do not answer, nothing is removed. It also cannot touch system files, programs or your main folders, and your files go to the Recycle Bin and can be restored from it (only caches and temporary files are deleted for good)."
+#: ui/app.slint
+msgid "حتى وهو مشغّل، ما بيقدر يحذف شي لحاله. كل طلب حذف بيفتحلك «رتّب» شبّاك على شاشتك: أول شي بتشوف أثر حذف كل ملف أو مجلد (كم ملف جوّاه، إيمتى آخر تعديل، وشو بيروح معه) وبتعلّم على اللي موافق عليه، وبعدها بتكبس زر التأكيد. إذا الحذف نهائي بيطلعلك تنبيه أحمر إنك رح تفقد الملفات. وإذا رفضت أو سكّرت الشبّاك أو ما جاوبت ما بينحذف شي."
+msgstr "Even when on, it cannot remove anything by itself. Every request opens a Rattib window on your screen: first you see what removing each file or folder does (how many files it holds, when they were last changed, what goes with them) and tick what you agree to, then you press the button that confirms it. If the deletion is permanent, a red warning tells you that you will lose the files. If you refuse, close the window or do not answer, nothing is removed."
+
+#: ui/app.slint
+msgid "وما بيقدر يقرّب على ملفات النظام والبرامج ومجلداتك الأساسية. ملفاتك بتروح على سلة المحذوفات وبترجع منها، واللي بينحذف نهائي بس الكاش والملفات المؤقتة واللي بالسلة."
+msgstr "It also cannot touch system files, programs or your main folders. Your files go to the Recycle Bin and can be restored from it; only caches, temporary files and what is already in the bin are deleted for good."
 
 #: v3.8
 msgid "الذكاء الاصطناعي بده يحذف هدول نهائياً"
@@ -2555,13 +2595,73 @@ msgstr "The AI wants to delete these for good"
 msgid "الذكاء الاصطناعي بده ينقل هدول لسلة المحذوفات"
 msgstr "The AI wants to move these to the Recycle Bin"
 
-#: v3.8
-msgid "الحذف نهائي وما بيرجع. علّم بس على اللي إنت موافق عليه."
-msgstr "This is permanent and cannot be undone. Tick only what you agree to."
+#: ui/app.slint
+msgid "تحت كل واحد مكتوب شو بيصير إذا انحذف. علّم على اللي إنت موافق عليه وكمّل، وما بينحذف شي قبل ما تأكّد."
+msgstr "Under each one it says what removing it does. Tick what you agree to and continue; nothing is removed before you confirm."
 
-#: v3.8
-msgid "بترجع من السلة إذا غيّرت رأيك. علّم بس على اللي إنت موافق عليه."
-msgstr "You can restore them from the bin if you change your mind. Tick only what you agree to."
+#: src/gui_approve.rs
+msgid "مجلد فاضي"
+msgstr "Empty folder"
+
+#: src/gui_approve.rs
+msgid "مجلد فيه {}"
+msgstr "Folder with {}"
+
+#: src/gui_approve.rs
+msgid "أكثر من {}"
+msgstr "more than {}"
+
+#: src/gui_approve.rs
+msgid "{} عنصر"
+msgstr "{} items"
+
+#: src/gui_approve.rs
+msgid "آخر تعديل: {}"
+msgstr "Last changed: {}"
+
+#: src/gui_approve.rs
+msgid "انعدّل {}: يمكن لسا بتستخدمه."
+msgstr "Changed {}: you may still be using it."
+
+#: src/gui_approve.rs
+msgid "في شي جوّاه انعدّل {}: يمكن لسا بتستخدمه."
+msgstr "Something in it was changed {}: you may still be using it."
+
+#: src/gui_approve.rs
+msgid "فيه مشروع برمجة (git): أي شغل ما رفعته بيروح معه."
+msgstr "It holds a code project (git): work you have not pushed goes with it."
+
+#: src/gui_approve.rs
+msgid "في برنامج بيحفظ بياناته هون: حذفه ممكن يمسح إعداداته."
+msgstr "A program keeps its data here: removing it may wipe its settings."
+
+#: src/gui_approve.rs
+msgid "بمجلد {}: إذا المزامنة شغّالة بينحذف كمان من السحابة ومن أجهزتك الثانية."
+msgstr "In your {} folder: with sync on, it is also deleted from the cloud and your other devices."
+
+#: src/gui_approve.rs
+msgid "كاش أدوات برمجة: بينزل من جديد من الإنترنت وقت ما تحتاجه."
+msgstr "A cache of programming tools: it is downloaded again when needed."
+
+#: src/gui_approve.rs
+msgid "مخرجات بناء: بتنعمل من جديد أول ما تبني المشروع."
+msgstr "Build output: it is made again the next time you build the project."
+
+#: ui/app.slint
+msgid "رح تفقد هالملفات نهائياً: {}"
+msgstr "You will lose these files for good: {}"
+
+#: ui/app.slint
+msgid "ما بتروح على سلة المحذوفات، وبعد ما تأكّد ما في طريقة ترجّعها."
+msgstr "They do not go to the Recycle Bin. Once you confirm, there is no way to get them back."
+
+#: ui/app.slint
+msgid "رح ينتقل لسلة المحذوفات: {}"
+msgstr "Moves to the Recycle Bin: {}"
+
+#: ui/app.slint
+msgid "فيك ترجّعها من السلة إذا غيّرت رأيك. المساحة بترجع بس لما تفرّغ السلة."
+msgstr "You can restore them from the bin if you change your mind. The space comes back only when you empty it."
 
 #: v3.8
 msgid "علّم على الكل"
@@ -2571,13 +2671,33 @@ msgstr "Tick all"
 msgid "علّم على شي أول"
 msgstr "Tick something first"
 
-#: v3.8
-msgid "احذف اللي علّمت عليه"
-msgstr "Delete what I ticked"
+#: ui/app.slint
+msgid "كمّل للتأكيد"
+msgstr "Continue to confirm"
 
-#: v3.8
-msgid "انقل اللي علّمت عليه للسلة"
-msgstr "Move what I ticked to the bin"
+#: ui/app.slint
+msgid "متأكد؟ هالحذف نهائي"
+msgstr "Are you sure? This is permanent"
+
+#: ui/app.slint
+msgid "أكّد النقل لسلة المحذوفات"
+msgstr "Confirm the move to the Recycle Bin"
+
+#: ui/app.slint
+msgid "هدول اللي علّمت عليهم. الباقي بيضل مكانه."
+msgstr "This is what you ticked. Everything else stays where it is."
+
+#: ui/app.slint
+msgid "أكّد: احذف نهائياً"
+msgstr "Confirm: delete permanently"
+
+#: ui/app.slint
+msgid "أكّد: انقل للسلة"
+msgstr "Confirm: move to bin"
+
+#: ui/app.slint
+msgid "رجوع"
+msgstr "Back"
 
 #: v3.8
 msgid "ارفض، لا تحذف شي"
@@ -3419,13 +3539,9 @@ msgstr "New name"
 msgid "نمسح «{}» من السيرفر؟"
 msgstr "Delete \"{}\" from the server?"
 
-#: v3.9
-msgid "المجلد مع كل اللي جوّاه بينمسح نهائياً من السيرفر. ما في سلة محذوفات هناك."
-msgstr "The folder and everything in it is deleted from the server for good. There is no recycle bin there."
-
-#: v3.9
-msgid "الملف بينمسح نهائياً من السيرفر. ما في سلة محذوفات هناك."
-msgstr "The file is deleted from the server for good. There is no recycle bin there."
+#: src/gui_ssh.rs
+msgid "المجلد بينمسح مع كل اللي جوّاه."
+msgstr "The folder is deleted with everything in it."
 
 #: v3.9
 msgid "امسح من السيرفر"

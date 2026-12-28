@@ -22,6 +22,7 @@
 //! (2026-07-28: every request carries its version in `_meta`, `server/discover`)
 //! and the older `initialize` handshake.
 
+use crate::impact::Impact;
 use crate::index::Index;
 use crate::{junk, platform, sysmon, App, Res};
 use serde_json::{json, Value};
@@ -46,10 +47,12 @@ disk space and clean-up are answered in milliseconds without walking the disk. S
 when the last scan ran; call `rescan` if there is no scan yet or it is old. `search_files` matches file and folder names, \
 not what is inside files. Every result gives full paths (pass them back as `under` or `path`) and sizes as text plus exact \
 bytes. You cannot remove anything by yourself. `move_to_trash` and `clean_up` exist only while the user has \"Let the AI make \
-changes\" switched on in Rattib (`status` says whether it is), and each call opens a Rattib window on the user's own screen \
-that lists every item with a tick box, none ticked: only what the user ticks and approves there is removed, and the result \
-tells you which items those were. So first tell the user what you are going to ask for and how much space it frees, then call \
-the tool once and wait. If they refuse or leave items unticked, accept it: do not ask again unless they tell you to.";
+changes\" switched on in Rattib (`status` says whether it is), and each call opens a Rattib window on the user's own screen. It \
+shows what removing each item would do, with a tick box next to it, none ticked; then, for what the user ticked, it says once \
+more what is about to happen (with a red warning when the files are lost for good) and asks them to confirm. Only what they \
+tick and confirm there is removed, and the result tells you which items those were. So first tell the user what you are going \
+to ask for, what goes with it, whether it can be restored and how much space it frees, then call the tool once and wait. If \
+they refuse or leave items unticked, accept it: do not ask again unless they tell you to.";
 
 const NO_INDEX: &str = "There is no scan of this computer yet. Call `rescan` first (a whole disk usually takes under a minute), \
 or ask the user to open Rattib and press Scan.";
@@ -60,8 +63,14 @@ const CHANGES_OFF: &str = "Changes are switched off, so nothing was removed. The
 const NOT_APPROVED: &str = "The user was shown the list on their screen and did not approve it, so nothing was removed. \
 Tell them so, and do not ask again unless they tell you to.";
 
+const NO_BIN: &str = "there is no Recycle Bin for it (a USB stick, a network folder, a bin that is switched off or too small), so it \
+would be lost for good: the user can delete it themselves in Rattib";
+
 /// After a refusal, a model that asks again straight away gets no window.
 const COOL_DOWN: Duration = Duration::from_secs(10);
+
+/// How long to count what would go before asking; past that, the scan's numbers do.
+const LOOK: Duration = Duration::from_secs(4);
 
 // ------------------------------------------------------------------ small helpers
 
@@ -292,9 +301,9 @@ impl Engine {
     }
 
     /// The only way anything is removed for a model: the person at this computer
-    /// sees every item in a window of Rattib's own, ticks what may go, and approves.
-    /// Returns the ids they approved; an error means they could not be asked, and
-    /// in both cases whatever is not in the answer stays where it is.
+    /// reads in a window of Rattib's own what removing each item would do, ticks what
+    /// may go, and confirms. Returns the ids they approved; an error means they could
+    /// not be asked, and in both cases whatever is not in the answer stays where it is.
     fn approval(&self, c: &Ctx, forever: bool, items: Vec<crate::approve::Item>) -> Result<Vec<String>, String> {
         if items.is_empty() {
             return Ok(vec![]);
@@ -696,9 +705,10 @@ pub static TOOLS: &[Tool] = &[
         name: "move_to_trash",
         title: "Move files or folders to the Recycle Bin",
         about: "Ask the user to let the given files or folders go to the Recycle Bin / Trash, from where they can be restored. \
-                The call opens a Rattib window on the user's screen listing every item with a tick box (none ticked) and waits, \
-                up to five minutes; only the items they tick and approve are moved, and the result says which. Tell the user what \
-                you are about to ask for before calling. System folders, programs and the user's main folders are refused. \
+                The call opens a Rattib window on the user's screen that shows what removing each item would do, with a tick box \
+                (none ticked), then asks them to confirm, and waits up to five minutes; only the items they tick and confirm are \
+                moved, and the result says which. Tell the user what you are about to ask for before calling. System folders, \
+                programs, the user's main folders and anything on a drive without a Recycle Bin are refused. \
                 Only listed while the user has \"Let the AI make changes\" switched on in Rattib.",
         props: || json!({"paths": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 200, "description": "Full paths, exactly as other tools returned them."}}),
         required: &["paths"],
@@ -710,9 +720,10 @@ pub static TOOLS: &[Tool] = &[
         title: "Empty caches and temporary files",
         about: "Ask the user to let Rattib permanently delete the contents of suggestions from `cleanup_plan` whose `safety` is \
                 \"safe\" (temporary files, browser and app caches, package-manager caches, build outputs, the Recycle Bin). The call \
-                opens a Rattib window on the user's screen listing each suggestion with a tick box (none ticked) and waits, up to \
-                five minutes; only what they tick and approve is deleted, and that cannot be undone. Tell the user what you are \
-                about to ask for before calling. \"review\" suggestions are refused: use `move_to_trash` on chosen paths instead. \
+                opens a Rattib window on the user's screen that shows what deleting each suggestion does, with a tick box (none \
+                ticked), then warns that it is for good and asks them to confirm, and waits up to five minutes; only what they \
+                tick and confirm is deleted, and that cannot be undone. Tell the user what you are about to ask for before \
+                calling. \"review\" suggestions are refused: use `move_to_trash` on chosen paths instead. \
                 Only listed while the user has \"Let the AI make changes\" switched on in Rattib.",
         props: || json!({"ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "`id` values from `cleanup_plan`, e.g. [\"temp\", \"browser\"]."}}),
         required: &["ids"],
@@ -769,7 +780,7 @@ fn status(e: &Engine, _a: &Value, _c: &Ctx) -> Res {
         "drives": drives, "scan": scan, "scan_running": running,
         "changes_allowed": allowed,
         "changes_note": if allowed {
-            "The user allowed removing files. Still list exactly what would go and get a clear yes first."
+            "The user allowed asking for removals. Still say first exactly what would go and what that means, and get a clear yes."
         } else {
             "Read-only: nothing can be removed. The user can switch this on in Rattib (Connect to AI page -> Let the AI make changes)."
         },
@@ -1274,7 +1285,7 @@ fn move_to_trash(e: &Engine, a: &Value, c: &Ctx) -> Res {
     }
     e.sync();
     let mut refused: Vec<Value> = Vec::new();
-    let mut ok: Vec<(PathBuf, u64)> = Vec::new();
+    let mut found: Vec<PathBuf> = Vec::new();
     for g in &given {
         let p = expand(g);
         let no = |why: String| json!({"path": p.to_string_lossy(), "reason": why});
@@ -1282,51 +1293,57 @@ fn move_to_trash(e: &Engine, a: &Value, c: &Ctx) -> Res {
             refused.push(no(why));
             continue;
         }
-        let Ok(meta) = std::fs::symlink_metadata(&p) else {
+        if std::fs::symlink_metadata(&p).is_err() {
             refused.push(no("it does not exist (any more)".into()));
             continue;
-        };
-        if ok.iter().any(|(o, _)| p.starts_with(o)) {
+        }
+        if found.iter().any(|o| p.starts_with(o)) {
             continue; // already going, or inside a folder that is
         }
-        // the size it has in the scan (what the user was shown), else what is on disk now
-        let known = {
-            let g = e.app.index.read().unwrap();
-            let k = g.as_ref().and_then(|ix| ix.find_path(&p).map(|h| if h.0 { ix.dirs[h.1 as usize].size } else { ix.files[h.1 as usize].size }));
-            k
-        };
-        let size = known.unwrap_or_else(|| if meta.is_dir() { junk::tree_size(&p).0 } else { meta.len() });
-        ok.push((p, size));
+        found.push(p);
     }
     // a folder given after something inside it: the folder is the question to ask
-    let all = ok.clone();
-    ok.retain(|(p, _)| !all.iter().any(|(o, _)| o != p && p.starts_with(o)));
+    let all = found.clone();
+    found.retain(|p| !all.iter().any(|o| o != p && p.starts_with(o)));
+
+    // ---- what removing each of them would do
+    let until = Instant::now() + LOOK;
+    let mut ok: Vec<(PathBuf, Impact)> = Vec::new();
+    for p in found {
+        let what = crate::impact::of(&p, &e.app.index, until);
+        // (this tool only ever moves to the bin: what would really be destroyed is not even asked about)
+        if platform::bin_takes(&p, what.bytes) {
+            ok.push((p, what));
+        } else {
+            refused.push(json!({"path": p.to_string_lossy(), "reason": NO_BIN}));
+        }
+    }
 
     // ---- the person at the computer decides, item by item
     let items: Vec<crate::approve::Item> = ok
         .iter()
         .enumerate()
-        .map(|(i, (p, size))| crate::approve::Item {
+        .map(|(i, (p, what))| crate::approve::Item {
             // (by position: two paths can look the same as text)
             id: i.to_string(),
             name: p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| p.to_string_lossy().into_owned()),
             detail: p.parent().map(|d| d.to_string_lossy().into_owned()).unwrap_or_default(),
-            bytes: *size,
             label: false,
+            impact: what.clone(),
         })
         .collect();
     let asked = ok.len();
     let yes: HashSet<String> = e.approval(c, false, items)?.into_iter().collect();
     let mut left: Vec<String> = Vec::new();
     let mut go: Vec<(PathBuf, u64)> = Vec::new();
-    for (i, (p, size)) in ok.into_iter().enumerate() {
+    for (i, (p, what)) in ok.into_iter().enumerate() {
         if !yes.contains(&i.to_string()) {
             left.push(p.to_string_lossy().into_owned());
         } else if let Some(why) = keep_reason(e, &p) {
             // (looked at again: minutes may have passed while the window was open)
             refused.push(json!({"path": p.to_string_lossy(), "reason": why}));
         } else {
-            go.push((p, size));
+            go.push((p, what.bytes));
         }
     }
 
@@ -1415,8 +1432,13 @@ fn clean_up(e: &Engine, a: &Value, c: &Ctx) -> Res {
                 // (one of Rattib's own names: the window shows it in the user's language)
                 name: k["title"].as_str().unwrap_or("").to_string(),
                 detail: if more > 0 && !first.is_empty() { format!("{first}  (+{more})") } else { first.to_string() },
-                bytes: k["size"].as_u64().unwrap_or(0),
                 label: true,
+                impact: Impact {
+                    plan: k["id"].as_str().unwrap_or("").to_string(),
+                    files: k["count"].as_u64().unwrap_or(0),
+                    bytes: k["size"].as_u64().unwrap_or(0),
+                    ..Default::default()
+                },
             }
         })
         .collect();
@@ -1899,7 +1921,8 @@ const USAGE: &str = "Rattib for language models
 
 Removing files is off unless the user allowed it in the app (Connect to AI page) or --allow-changes is given.
 Either way, move_to_trash and clean_up remove nothing by themselves: each call opens a window on this
-computer's screen and only what the person there ticks and approves is removed. No flag skips that.
+computer's screen that shows what would go, and only what the person there ticks and confirms is
+removed. No flag skips that.
 ";
 
 /// `rattib --mcp | --tools | --call …`; returns the exit code.
@@ -2226,7 +2249,11 @@ mod tests {
         if let Some(id) = safe.first() {
             let err = run(&e, "clean_up", json!({"ids": [id]})).unwrap_err();
             assert!(err.contains("nothing was removed"), "{err}");
-            let seen = person(&e, |_| Ok(vec![]));
+            let plan_id = id.clone();
+            let seen = person(&e, move |req| {
+                assert_eq!(req.items[0].impact.plan, plan_id, "the window explains each suggestion by its id");
+                Ok(vec![])
+            });
             let r = run(&e, "clean_up", json!({"ids": [id, "old_big"]})).unwrap();
             assert_eq!(r["cleaned"], json!([]), "{r}");
             assert!(r["note"].as_str().unwrap().contains("did not approve"), "{r}");
@@ -2234,6 +2261,28 @@ mod tests {
             assert!(seen[0].1, "clean-up is for good, and the window says so");
             assert_eq!(seen[0].2.len(), 1);
         }
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Before they can tick anything, the person reads what would go: as it is now, not as it was scanned.
+    #[test]
+    fn the_person_is_told_what_removing_does() {
+        let (e, d) = engine("impact", true);
+        let told: Arc<Mutex<Vec<Impact>>> = Arc::default();
+        let log = told.clone();
+        *e.answer.lock().unwrap() = Some(Box::new(move |req| {
+            log.lock().unwrap().extend(req.items.iter().map(|i| i.impact.clone()));
+            Ok(vec![])
+        }));
+        let (media, notes) = (d.join("media"), d.join("notes.txt"));
+        std::fs::write(media.join("added later.jpg"), vec![4u8; 10]).unwrap();
+        run(&e, "move_to_trash", json!({"paths": [media.to_str().unwrap(), notes.to_str().unwrap()]})).unwrap();
+        let told = told.lock().unwrap();
+        assert_eq!((told[0].folder, told[0].files, told[0].bytes), (true, 3, 100_010), "{told:?}");
+        assert_eq!((told[0].videos, told[0].images, told[0].docs), (2, 1, 0), "{told:?}");
+        assert_eq!((told[1].folder, told[1].files, told[1].bytes, told[1].docs), (false, 1, 5, 1), "{told:?}");
+        assert!(told.iter().all(|i| i.changed > 0 && i.plan.is_empty()), "{told:?}");
+        assert!(notes.exists() && media.join("added later.jpg").exists());
         let _ = std::fs::remove_dir_all(&d);
     }
 

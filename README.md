@@ -9,7 +9,7 @@ A native desktop app written in Rust with a Slint UI (no browser, no WebView). I
 
 - **Search** any file or folder instantly (`*.pdf`, several words, Arabic letter variants).
 - See **where your space went**: a space map, largest files, forgotten files, duplicates.
-- **Clean up safely**: temp files, browser and app caches, Recycle Bin, Windows updates — nothing is deleted until you confirm.
+- **Clean up safely**: temp files, browser and app caches, Recycle Bin, Windows updates — nothing is deleted until you confirm, and whatever would not go to the Recycle Bin says in red that you will lose it.
 - Work on your servers over **SSH** like Termius: tabbed terminal, saved hosts, keys, tunnels, SFTP files, snippets, split view, encrypted sync (below).
 - **Update itself** with one click; releases are signed (below).
 - Watch **performance** like Task Manager (CPU, memory, each disk, network, each GPU), read the **full device specs**, and check **disk health** (e.g. 92% healthy, 8% worn or faulty).
@@ -37,6 +37,8 @@ Not sure which Mac you have? Apple menu → **About This Mac**: "Chip: Apple M�
 1. Unzip and run `rattib.exe`. If Windows shows "Windows protected your PC", click **More info → Run anyway** (the app isn't code-signed).
 2. Click **Start scan**. Most PCs take one to three minutes.
 3. Click **Install** (bottom of the sidebar) to add Desktop and Start-menu shortcuts.
+
+Pages that belong together share a row in the sidebar: **Files & space**, **Clean up**, **My computer** and **Computers & servers**. Click a row to see its pages and click it again to close it; opening one closes the other, so the menu stays short.
 
 The two buttons at the bottom of the sidebar switch the **language** (عربي / English) and the **theme** (dark / light). Your choice is saved in `%LOCALAPPDATA%\Rattib\settings.json`.
 
@@ -125,8 +127,8 @@ def call(name, args):                                                           
 **Permissions and privacy**
 
 - **Read-only by default.** `move_to_trash` and `clean_up` are not even listed unless you switch on **Let the AI make changes** on the Connect to AI page (or start the server with `--allow-changes`); `--read-only` forces it off.
-- **No model can remove anything by itself, even when allowed.** Every `move_to_trash` / `clean_up` call opens a window of Rattib's own (not the AI program's) on your screen, listing each item with its name, place and size and a tick box that is **not ticked**. Only what you tick and approve is removed, and the model is told what you approved and what you did not. Refusing, closing the window, not answering for five minutes, or having no screen to show it on all mean nothing is removed. No flag or command skips the window (`--allow-changes` does not), and after a refusal the model cannot pop it up again straight away.
-- Even with your approval: your files only ever go to the Recycle Bin / Trash, system files, programs and your main folders (home, Desktop, Documents…) are refused, and uninstalling programs and remote control are not exposed at all. `clean_up` permanently empties only the "safe" suggestions (caches, temporary files).
+- **No model can remove anything by itself, even when allowed.** Every `move_to_trash` / `clean_up` call opens a window of Rattib's own (not the AI program's) on your screen. It takes two steps. First you see **what removing each item would do**: its name, place and size, how many files it holds and of what kind, when it was last changed, and what goes with it (a code project with work you have not pushed, a program's settings, the copy in OneDrive), next to a tick box that is **not ticked**. Then, for what you ticked, it says once more what is about to happen, with a **red warning if you will lose the files for good**, and shows the button that confirms it. Only what you tick and confirm is removed, and the model is told what you approved and what you did not. Refusing, closing the window, not answering for five minutes, or having no screen to show it on all mean nothing is removed. No flag or command skips the window (`--allow-changes` does not), and after a refusal the model cannot pop it up again straight away.
+- Even with your approval: your files only ever go to the Recycle Bin / Trash (what has no bin to go to, for example on a USB stick, is refused), system files, programs and your main folders (home, Desktop, Documents…) are refused, and uninstalling programs and remote control are not exposed at all. `clean_up` permanently empties only the "safe" suggestions (caches, temporary files, the Recycle Bin itself).
 - The link is a local pipe on your computer (stdin/stdout between the two programs). Rattib opens no network port for it, so nothing outside the computer can reach it.
 - The model only ever gets file **names**, paths, sizes and dates, never file contents (finding duplicates reads files on your computer to compare them; nothing of their contents leaves it). Rattib itself sends nothing anywhere. But whatever the model asks for (names, paths, sizes) goes to the AI program you connected, which passes it to the model's provider. Use a local model if nothing may leave the computer.
 - If the model runs `rescan` while Rattib's window is open, the window keeps showing its older scan until you rescan there or reopen it. If you move the Rattib file, connect again (the path changed) — best click **Install** first.

@@ -7,6 +7,7 @@
 mod i18n;
 mod dupes;
 mod gui;
+mod impact;
 mod index;
 mod approve;
 mod junk;

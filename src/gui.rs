@@ -72,6 +72,16 @@ fn n0(n: u64) -> String {
     out
 }
 
+/// "1 file", "2 files", "1,250 files" (Arabic has a form of its own for 1, for 2 and for 3 to 10).
+fn files_text(n: u64) -> String {
+    match n {
+        1 => tx("ملف واحد").into(),
+        2 => tx("ملفين").into(),
+        3..=10 => tr!("{} ملفات", n),
+        _ => tr!("{} ملف", n0(n)),
+    }
+}
+
 fn ago(sec: i64) -> String {
     if sec <= 0 {
         return "—".into();
@@ -209,6 +219,8 @@ struct SelEntry {
     k: String,
     id: u64,
     size: u64,
+    /// files that go with it (1 for a file)
+    files: u64,
     name: String,
     loc: String,
 }
@@ -500,8 +512,9 @@ fn item_from(v: &Value, parent: Option<u64>) -> Item {
         String::new()
     };
     let pct = parent.map(|p| size as f64 / p.max(1) as f64).unwrap_or(0.0);
+    let files = if k == "d" { v["n"].as_u64().unwrap_or(0) } else { 1 };
     let sel = g(|g| {
-        g.known.insert(key.clone(), SelEntry { k: k.clone(), id, size, name: name.clone(), loc: loc.clone() });
+        g.known.insert(key.clone(), SelEntry { k: k.clone(), id, size, files, name: name.clone(), loc: loc.clone() });
         g.sel.contains_key(&key)
     });
     Item {
@@ -597,6 +610,7 @@ fn modal(spec: ModalSpec, pending: Pending) {
     let s = w.global::<S>();
     s.set_modal_title(ss(spec.title));
     s.set_modal_body(ss(spec.body));
+    s.set_modal_loss(ss(""));
     s.set_modal_note(ss(spec.note));
     s.set_modal_list(vm(spec.list.into_iter().map(SharedString::from).collect()));
     s.set_modal_ok(ss(spec.ok));
@@ -605,6 +619,14 @@ fn modal(spec: ModalSpec, pending: Pending) {
     s.set_modal_busy(false);
     s.set_modal(true);
     g(|g| g.pending = Some(pending));
+}
+
+/// The question that was just put is about deleting for good: say in red, before
+/// they answer, that they will lose these files (`what`: how much goes).
+fn modal_loss(what: String) {
+    if let Some(w) = ui() {
+        w.global::<S>().set_modal_loss(ss(what));
+    }
 }
 
 fn modal_busy(text: &str) {
@@ -1413,11 +1435,12 @@ fn confirm_rec_clean() {
         return;
     }
     let tot: u64 = list.iter().map(|r| r["size"].as_u64().unwrap_or(0)).sum();
+    let files: u64 = list.iter().map(|r| r["count"].as_u64().unwrap_or(0)).sum();
     let rev: Vec<String> = list.iter().filter(|r| r["group"] == "review").map(|r| r["title"].as_str().unwrap_or("").to_string()).collect();
     modal(
         ModalSpec {
             title: tr!("تنظيف {} عناصر — {}", n0(list.len() as u64), sz(tot)),
-            body: tx("الحذف هون نهائي وبيرجّع المساحة فوراً. الملفات المفتوحة ببرامج ثانية بنتخطاها.").into(),
+            body: tx("المساحة بترجع فوراً. الملفات المفتوحة ببرامج ثانية بنتخطاها.").into(),
             note: if rev.is_empty() { String::new() } else { tr!("في {} عناصر من «راجع أول»: {}. تأكد إنك ما بدك إياهم.", rev.len(), rev.join(tx("، "))) },
             list: list.iter().map(|r| format!("{} — {}", r["title"].as_str().unwrap_or(""), sz(r["size"].as_u64().unwrap_or(0)))).collect(),
             ok: tx("نظّف").into(),
@@ -1425,6 +1448,7 @@ fn confirm_rec_clean() {
         },
         Pending::RecClean,
     );
+    modal_loss(format!("{} ({})", files_text(files), sz(tot)));
 }
 
 fn run_rec_clean() {
@@ -1571,7 +1595,7 @@ fn load_dash() {
                     .collect();
                 for c in &cards {
                     let (k, id) = parse_key(&c.key).unwrap_or_default();
-                    g(|g| g.known.insert(c.key.to_string(), SelEntry { k, id, size: 0, name: c.title.to_string(), loc: String::new() }));
+                    g(|g| g.known.insert(c.key.to_string(), SelEntry { k, id, size: 0, files: 0, name: c.title.to_string(), loc: String::new() }));
                 }
                 let rows: Vec<InsightRow> = cards
                     .chunks(3)
@@ -1697,7 +1721,8 @@ fn load_dir() {
                 s.set_ex_parent(r["parent"].as_i64().map(|p| p as i32).unwrap_or(-1));
                 s.set_ex_denied(r["denied"].as_bool().unwrap_or(false));
                 let path = r["path"].as_str().unwrap_or("").to_string();
-                g(|g| g.known.insert(format!("d:{id}"), SelEntry { k: "d".into(), id, size, name: path, loc: String::new() }));
+                let files = r["n"].as_u64().unwrap_or(0);
+                g(|g| g.known.insert(format!("d:{id}"), SelEntry { k: "d".into(), id, size, files, name: path, loc: String::new() }));
             }
             Err(e) => {
                 g(|g| g.dir = 0);
@@ -1997,26 +2022,40 @@ fn confirm_delete(mode: String) {
     }
     let total: u64 = items.iter().map(|i| i.size).sum();
     let perm = mode == "perm";
+    // what the bin cannot take is deleted for good, whichever of the two was asked for
+    let lost: Vec<&SelEntry> = items.iter().filter(|i| perm || !platform::bin_takes(&std::path::Path::new(&i.loc).join(&i.name), i.size)).collect();
+    let lost_text = format!("{} ({})", files_text(lost.iter().map(|i| i.files).sum()), sz(lost.iter().map(|i| i.size).sum()));
+    let all_lost = lost.len() == items.len();
     let appdata = items.iter().any(|i| format!("{}\\", i.loc).to_lowercase().contains("\\appdata\\"));
+    let mut notes: Vec<String> = Vec::new();
+    if !perm && !lost.is_empty() {
+        notes.push(tr!("{} من اللي حددته ما بيروح على السلة: يا إما على قرص ما إله سلة (USB أو شبكة أو السلة مطفية)، يا إما أكبر منها.", n0(lost.len() as u64)));
+    }
+    if appdata {
+        notes.push(tx("بعض العناصر داخل AppData — هاي بيانات برامج. حذفها ممكن يمسح إعدادات أو ملفات البرنامج.").into());
+    }
     let mut list: Vec<String> = items.iter().take(12).map(|i| format!("{} — {}", i.name, sz(i.size))).collect();
     if items.len() > 12 {
         list.push(tr!("و {} غيرهم…", n0(items.len() as u64 - 12)));
     }
     modal(
         ModalSpec {
-            title: tr!("{} — {} عنصر ({})", if perm { tx("حذف نهائي") } else { tx("نقل لسلة المحذوفات") }, n0(items.len() as u64), sz(total)),
-            body: if perm {
-                tx("الحذف النهائي بيحرر المساحة فوراً، بس ما فيك ترجّع الملفات بعدين.").into()
+            title: tr!("{} — {} عنصر ({})", if all_lost { tx("حذف نهائي") } else { tx("نقل لسلة المحذوفات") }, n0(items.len() as u64), sz(total)),
+            body: if all_lost {
+                tx("المساحة بترجع فوراً، بس الملفات لأ.").into()
             } else {
                 tx("الملفات بتضل بسلة المحذوفات وفيك ترجّعها. المساحة ما بترجع إلا لما تفرّغ السلة (من «تنظيف سريع»).").into()
             },
-            note: if appdata { tx("بعض العناصر داخل AppData — هاي بيانات برامج. حذفها ممكن يمسح إعدادات أو ملفات البرنامج.").into() } else { String::new() },
+            note: notes.join("\n"),
             list,
-            ok: if perm { tx("احذف نهائياً").into() } else { tx("انقل للسلة").into() },
-            danger: perm,
+            ok: if all_lost { tx("احذف نهائياً").into() } else { tx("انقل للسلة").into() },
+            danger: !lost.is_empty(),
         },
         Pending::Delete(mode),
     );
+    if !lost.is_empty() {
+        modal_loss(lost_text);
+    }
 }
 
 fn run_delete(mode: String) {
@@ -2380,10 +2419,10 @@ fn wire(w: &AppWindow) {
         draw_junk();
     });
     api.on_junk_clean(|| {
-        let (n, total) = g(|g| {
+        let (n, total, files, bin) = g(|g| {
             let rows = junk_rows(g);
             let sel: Vec<&(String, u64, u64, bool, Vec<String>)> = rows.iter().filter(|r| g.junk_sel.contains(&r.0) && r.1 > 0).collect();
-            (sel.len(), sel.iter().map(|r| r.1).sum::<u64>())
+            (sel.len(), sel.iter().map(|r| r.1).sum::<u64>(), sel.iter().map(|r| r.2).sum::<u64>(), sel.iter().any(|r| r.0 == "recycle"))
         });
         if n == 0 {
             toast(tx("حدّد شي أول"), true);
@@ -2392,14 +2431,16 @@ fn wire(w: &AppWindow) {
         modal(
             ModalSpec {
                 title: tr!("تنظيف {} أقسام — {}", n0(n as u64), sz(total)),
-                body: tx("الملفات المؤقتة والكاش بينحذفوا نهائياً. اللي مستخدم هلق بنتخطاه.").into(),
-                note: String::new(),
+                body: tx("المساحة بترجع فوراً، واللي مستخدم هلق بنتخطاه.").into(),
+                // (the rest are caches that programs make again; what is in the bin is the person's own)
+                note: if bin { tx("من ضمنهم سلة المحذوفات: فيها ملفاتك اللي حذفتها قبل، وبعد هالتنظيف ما بترجع.").into() } else { String::new() },
                 list: vec![],
                 ok: tx("نظّف").into(),
-                danger: false,
+                danger: true,
             },
             Pending::JunkClean,
         );
+        modal_loss(format!("{} ({})", files_text(files), sz(total)));
     });
     api.on_junk_refresh(|| {
         g(|g| g.junk_init = false);

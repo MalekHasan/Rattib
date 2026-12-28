@@ -218,6 +218,11 @@ pub fn trash(paths: &[PathBuf]) -> Result<(), String> {
     trash::delete_all(paths).map_err(|e| e.to_string())
 }
 
+/// The trash takes everything here: what cannot go there is an error, and stays.
+pub fn bin_takes(_p: &Path, _size: u64) -> bool {
+    true
+}
+
 fn trash_dir() -> PathBuf {
     if MAC {
         home().join(".Trash")

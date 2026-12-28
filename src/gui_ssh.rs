@@ -1897,7 +1897,7 @@ pub fn fl_delete() {
     modal(
         ModalSpec {
             title: tr!("نمسح «{}» من السيرفر؟", iso(&e.name)),
-            body: if e.dir { tx("المجلد مع كل اللي جوّاه بينمسح نهائياً من السيرفر. ما في سلة محذوفات هناك.").to_string() } else { tx("الملف بينمسح نهائياً من السيرفر. ما في سلة محذوفات هناك.").to_string() },
+            body: if e.dir { tx("المجلد بينمسح مع كل اللي جوّاه.").to_string() } else { String::new() },
             note: String::new(),
             list: vec![format!("\u{2066}{path}\u{2069}")],
             ok: tx("امسح من السيرفر").to_string(),
@@ -1905,6 +1905,8 @@ pub fn fl_delete() {
         },
         Pending::SshForget(if e.dir { "rdir".into() } else { "rfile".into() }, path),
     );
+    // (there is no recycle bin on the server)
+    modal_loss(iso(&e.name));
 }
 
 // ------------------------------------------------------------------ a text file of the server, to read and change

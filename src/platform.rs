@@ -238,6 +238,40 @@ mod imp {
         }
     }
 
+    /// Would the Recycle Bin take this? If not, Windows deletes it for good even when
+    /// asked to recycle it: USB sticks and network folders have no bin, the person can
+    /// switch it off for a drive, and what is bigger than the bin does not fit.
+    pub fn bin_takes(p: &Path, size: u64) -> bool {
+        use std::path::{Component, Prefix};
+        let letter = match p.components().next() {
+            Some(Component::Prefix(x)) => match x.kind() {
+                Prefix::Disk(d) | Prefix::VerbatimDisk(d) => d as char,
+                _ => return false, // \\server\share
+            },
+            _ => return true,
+        };
+        let root = w(&format!("{letter}:\\"));
+        const DRIVE_FIXED: u32 = 3;
+        if unsafe { GetDriveTypeW(root.as_ptr()) } != DRIVE_FIXED {
+            return false;
+        }
+        let user = RegKey::predef(HKEY_CURRENT_USER);
+        let number = |key: &str, name: &str| user.open_subkey_with_flags(key, KEY_READ).and_then(|k| k.get_value::<u32, _>(name)).ok();
+        if number(r"Software\Microsoft\Windows\CurrentVersion\Policies\Explorer", "NoRecycleFiles").unwrap_or(0) != 0 {
+            return false;
+        }
+        // the settings of each drive's bin are kept under the volume's own name: \\?\Volume{...}\
+        let mut name = [0u16; 64];
+        if unsafe { GetVolumeNameForVolumeMountPointW(root.as_ptr(), name.as_mut_ptr(), name.len() as u32) } == 0 {
+            return true;
+        }
+        let name = from_w(&name);
+        let (Some(a), Some(b)) = (name.find('{'), name.rfind('}')) else { return true };
+        let bin = format!(r"Software\Microsoft\Windows\CurrentVersion\Explorer\BitBucket\Volume\{}", &name[a..=b]);
+        // (no settings yet: Windows' own defaults, and it still asks before it destroys anything)
+        number(&bin, "NukeOnDelete").unwrap_or(0) == 0 && number(&bin, "MaxCapacity").is_none_or(|mb| size <= (mb as u64) << 20)
+    }
+
     pub fn recycle_bin_info() -> (u64, u64) {
         let mut info = SHQUERYRBINFO { cbSize: std::mem::size_of::<SHQUERYRBINFO>() as u32, i64Size: 0, i64NumItems: 0 };
         let hr = unsafe { SHQueryRecycleBinW(null(), &mut info) };

@@ -37,7 +37,6 @@ export struct AppRow { key: string, name: string, sub: string, size: string, dat
 export struct DupGroup { header: string, save: string, files: [Item] }
 export struct ChipDef { id: string, text: string, c: color }
 export struct KV { k: string, v: string }
-// one thing an AI asked to remove, in the approval window
 export struct SshTab { id: int, title: string, state: int }
 export struct SshHost { id: string, title: string, target: string, tags: string, key: bool }
 export struct SshGroup { name: string, hosts: [SshHost] }
@@ -46,7 +45,8 @@ export struct SshKey { id: string, label: string, kind: string, fp: string }
 export struct SshFwd { id: string, label: string, desc: string, state: int, info: string }
 export struct SshSnip { id: string, label: string, preview: string }
 export struct SshFile { name: string, dir: bool, size: string, date: string }
-export struct Ask { name: string, where: string, size: string, checked: bool }
+// one thing an AI asked to remove, in the approval window: what removing it does, and what to think of first
+export struct Ask { name: string, where: string, size: string, effect: string, warn: string, checked: bool }
 export struct KVRow { items: [KV] }
 export struct PerfDev { id: string, title: string, sub: string, sub2: string, area: string, line: string, c: color }
 export struct Seg { label: string, value: string, frac: float, c: color }
@@ -83,6 +83,7 @@ export global S {
     in-out property <bool> modal;
     in-out property <string> modal-title;
     in-out property <string> modal-body;
+    in-out property <string> modal-loss; // deleting for good: how much is lost ("" = nothing is)
     in-out property <string> modal-note;
     in-out property <[string]> modal-list;
     in-out property <string> modal-ok;
@@ -175,7 +176,11 @@ export global S {
     in-out property <string> ai-json;
     in-out property <string> ai-cli;
     in-out property <bool> ai-write;
-    // the approval window: what an AI asked to remove, and what the person ticked
+    // the approval window: what an AI asked to remove, and what the person ticked;
+    // then (ap-sure) only that, with how much it is, to be confirmed
+    in-out property <bool> ap-sure;
+    in-out property <[Ask]> ap-chosen;
+    in-out property <string> ap-total;
     in-out property <[Ask]> ap-items;
     in-out property <string> ap-who;
     in-out property <bool> ap-forever;
@@ -494,6 +499,8 @@ export global Api {
     // the approval window (its own little program: `rattib --approve`)
     callback ap-toggle(int);
     callback ap-all(bool);
+    callback ap-next();
+    callback ap-back();
     callback ap-ok();
     callback ap-no();
     callback next-lang();
@@ -786,15 +793,32 @@ component ItemList inherits Card {
 }
 
 // ------------------------------------------------------------------ sidebar
+// Pages that belong together share one row that opens and closes (NavGroup).
+// Only one group is open at a time, so the menu stays short whatever is opened.
+global Nav {
+    // the open group ("" = all closed)
+    in-out property <string> open;
+    // the group a page is in ("" = it has a row of its own)
+    public pure function group-of(page: string) -> string {
+        page == "search" || page == "explore" || page == "big" ? "files"
+            : page == "clean" || page == "old" || page == "dupes" ? "clean"
+            : page == "dash" || page == "perf" || page == "apps" ? "pc"
+            : page == "remote" || page == "viewer" || page == "ssh" ? "far"
+            : ""
+    }
+}
+
 component NavItem inherits Rectangle {
     in property <string> id;
     in property <string> text;
     in property <string> icon;
+    // inside a group: a little smaller, and only its name (the group has the icon)
+    in property <bool> sub;
     property <bool> on: S.page == id;
     // (a little tighter on laptop-height windows, so every page is in sight)
-    height: Theme.wh < 900px ? 34px : 38px;
-    border-radius: 10px;
-    background: on ? Theme.accent-soft : ta.has-hover ? Theme.panel2 : transparent;
+    height: sub ? 32px : Theme.wh < 900px ? 34px : 38px;
+    border-radius: sub ? 8px : 10px;
+    background: on ? Theme.accent-soft : !ta.has-hover ? transparent : sub && Theme.rail ? Theme.line : Theme.panel2;
     if !Theme.rail: HorizontalLayout {
         padding-left: 10px;
         padding-right: 10px;
@@ -804,21 +828,101 @@ component NavItem inherits Rectangle {
             text: root.text;
             color: on ? Theme.accent : ta.has-hover ? Theme.ink : Theme.muted;
             font-weight: on ? 650 : 450;
-            font-size: 14px;
+            font-size: root.sub ? 13.5px : 14px;
             vertical-alignment: center;
             horizontal-alignment: Theme.start;
             overflow: elide;
         }
-        VerticalLayout {
+        if !root.sub: VerticalLayout {
             alignment: center;
             Icon { name: root.icon; tint: on ? Theme.accent : Theme.muted; }
         }
     }
-    if Theme.rail: Icon { name: root.icon; tint: on ? Theme.accent : ta.has-hover ? Theme.ink : Theme.muted; }
+    if Theme.rail: Icon {
+        name: root.icon;
+        width: root.sub ? 16px : 18px;
+        height: root.sub ? 16px : 18px;
+        tint: on ? Theme.accent : ta.has-hover ? Theme.ink : Theme.muted;
+    }
     ta := TouchArea {
         mouse-cursor: pointer;
         clicked => {
             Api.navigate(root.id);
+        }
+    }
+}
+
+// a row that opens to show the pages under it, and closes again
+component NavGroup inherits VerticalLayout {
+    in property <string> id;
+    in property <string> text;
+    in property <string> icon;
+    property <bool> open: Nav.open == id;
+    // closed over the page on screen: then this row says where you are
+    property <bool> on: !open && Nav.group-of(S.page) == id;
+    Rectangle {
+        height: Theme.wh < 900px ? 34px : 38px;
+        border-radius: 10px;
+        background: root.on ? Theme.accent-soft : gta.has-hover ? Theme.panel2 : transparent;
+        if !Theme.rail: HorizontalLayout {
+            padding-left: 10px;
+            padding-right: 10px;
+            spacing: 10px;
+            VerticalLayout {
+                alignment: center;
+                Icon { name: root.open ? "down" : Theme.rtl ? "chev" : "next"; width: 14px; height: 14px; tint: root.on ? Theme.accent : Theme.faint; }
+            }
+            Text {
+                horizontal-stretch: 1;
+                text: root.text;
+                color: root.on ? Theme.accent : root.open || gta.has-hover ? Theme.ink : Theme.muted;
+                font-weight: root.on ? 650 : 450;
+                font-size: 14px;
+                vertical-alignment: center;
+                horizontal-alignment: Theme.start;
+                overflow: elide;
+            }
+            VerticalLayout {
+                alignment: center;
+                Icon { name: root.icon; tint: root.on ? Theme.accent : root.open ? Theme.ink : Theme.muted; }
+            }
+        }
+        if Theme.rail: Icon { name: root.icon; tint: root.on ? Theme.accent : root.open || gta.has-hover ? Theme.ink : Theme.muted; }
+        if Theme.rail: Icon {
+            x: Theme.rtl ? 1px : parent.width - self.width - 1px;
+            name: root.open ? "down" : Theme.rtl ? "chev" : "next";
+            width: 9px;
+            height: 9px;
+            tint: Theme.faint;
+        }
+        gta := TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                Nav.open = root.open ? "" : root.id;
+            }
+        }
+    }
+    Rectangle {
+        height: root.open ? pages.preferred-height : 0px;
+        clip: true;
+        animate height { duration: 140ms; easing: ease-out; }
+        // a line down from the group's icon (or a tray, in the strip of icons): these belong to it
+        Rectangle {
+            x: Theme.rail ? 0px : Theme.rtl ? parent.width - 20px : 19px;
+            y: 3px;
+            width: Theme.rail ? parent.width : 1px;
+            height: max(0px, parent.height - 3px);
+            border-radius: Theme.rail ? 10px : 0px;
+            background: Theme.rail ? Theme.panel2 : Theme.line;
+        }
+        pages := VerticalLayout {
+            y: 0;
+            height: self.preferred-height;
+            padding-top: 3px;
+            padding-left: Theme.rail || Theme.rtl ? 0px : 28px;
+            padding-right: Theme.rail || !Theme.rtl ? 0px : 28px;
+            spacing: 2px;
+            @children
         }
     }
 }
@@ -869,6 +973,13 @@ component SideLogo inherits Rectangle {
 component Sidebar inherits Rectangle {
     width: Theme.side-w;
     background: Theme.panel;
+    // whichever way a page was reached (a card, the search box), its group opens
+    property <string> page: S.page;
+    changed page => {
+        if Nav.group-of(self.page) != "" {
+            Nav.open = Nav.group-of(self.page);
+        }
+    }
     Rectangle { x: Theme.rtl ? 0 : parent.width - 1px; width: 1px; background: Theme.line; }
     VerticalLayout {
         padding: Theme.rail ? 10px : 14px;
@@ -900,18 +1011,39 @@ component Sidebar inherits Rectangle {
                 alignment: start;
                 spacing: 3px;
                 NavItem { id: "home"; text: @tr("الرئيسية"); icon: "home"; }
-                NavItem { id: "dash"; text: "Dashboard"; icon: "dash"; }
-                NavItem { id: "perf"; text: @tr("أداء الجهاز"); icon: "pulse"; }
-                NavItem { id: "remote"; text: @tr("التحكم عن بعد"); icon: "remote"; }
-                NavItem { id: "ssh"; text: "SSH"; icon: "term"; }
+                // (which page is in which group: Nav.group-of says the same)
+                NavGroup {
+                    id: "files";
+                    text: @tr("الملفات والمساحة");
+                    icon: "folder";
+                    NavItem { sub: true; id: "search"; text: @tr("بحث سريع"); icon: "search"; }
+                    NavItem { sub: true; id: "explore"; text: @tr("وين راحت المساحة؟"); icon: "pie"; }
+                    NavItem { sub: true; id: "big"; text: @tr("أكبر الملفات"); icon: "bars"; }
+                }
+                NavGroup {
+                    id: "clean";
+                    text: @tr("التنظيف");
+                    icon: "broom";
+                    NavItem { sub: true; id: "clean"; text: @tr("تنظيف سريع"); icon: "sparkle"; }
+                    NavItem { sub: true; id: "old"; text: @tr("ملفات منسية"); icon: "clock"; }
+                    NavItem { sub: true; id: "dupes"; text: @tr("ملفات مكررة"); icon: "copy"; }
+                }
+                NavGroup {
+                    id: "pc";
+                    text: @tr("جهازي");
+                    icon: "monitor";
+                    NavItem { sub: true; id: "dash"; text: "Dashboard"; icon: "dash"; }
+                    NavItem { sub: true; id: "perf"; text: @tr("أداء الجهاز"); icon: "pulse"; }
+                    NavItem { sub: true; id: "apps"; text: @tr("البرامج المثبتة"); icon: "apps"; }
+                }
+                NavGroup {
+                    id: "far";
+                    text: @tr("أجهزة وسيرفرات");
+                    icon: "net";
+                    NavItem { sub: true; id: "remote"; text: @tr("التحكم عن بعد"); icon: "remote"; }
+                    NavItem { sub: true; id: "ssh"; text: "SSH"; icon: "term"; }
+                }
                 NavItem { id: "ai"; text: @tr("الذكاء الاصطناعي"); icon: "ai"; }
-                NavItem { id: "search"; text: @tr("بحث سريع"); icon: "search"; }
-                NavItem { id: "explore"; text: @tr("وين راحت المساحة؟"); icon: "pie"; }
-                NavItem { id: "big"; text: @tr("أكبر الملفات"); icon: "bars"; }
-                NavItem { id: "old"; text: @tr("ملفات منسية"); icon: "clock"; }
-                NavItem { id: "dupes"; text: @tr("ملفات مكررة"); icon: "copy"; }
-                NavItem { id: "clean"; text: @tr("تنظيف سريع"); icon: "sparkle"; }
-                NavItem { id: "apps"; text: @tr("البرامج المثبتة"); icon: "apps"; }
             }
             }
             // more pages further down: say so
@@ -3157,7 +3289,8 @@ component AiAllow inherits Card {
         }
         if !S.ai-write: StatusLine { text: @tr("مطفي: بيقدر يشوف ويحلّل بس، وما بيقدر يحذف ولا يغيّر شي"); }
         if S.ai-write: StatusLine { text: @tr("مشغّل: بيقدر يطلب حذف ملفات، وما بينحذف شي إلا اللي إنت بتعلّم عليه وبتوافق"); c: #f59e0b; }
-        Sub { text: @tr("حتى وهو مشغّل، ما بيقدر يحذف شي لحاله: كل طلب حذف بيفتحلك «رتّب» شبّاك على شاشتك فيه كل ملف لحاله، وما في شي معلَّم مسبقاً. اللي بتعلّم عليه وبتوافق عليه بس هو اللي بينحذف، وإذا رفضت أو سكّرت الشبّاك أو ما جاوبت ما بينحذف شي. وما بيقدر يقرّب على ملفات النظام والبرامج ومجلداتك الأساسية، وملفاتك بتروح على سلة المحذوفات وبترجع منها (الكاش والملفات المؤقتة بس هنّي اللي بينحذفوا نهائي)."); font-size: 12.5px; }
+        Sub { text: @tr("حتى وهو مشغّل، ما بيقدر يحذف شي لحاله. كل طلب حذف بيفتحلك «رتّب» شبّاك على شاشتك: أول شي بتشوف أثر حذف كل ملف أو مجلد (كم ملف جوّاه، إيمتى آخر تعديل، وشو بيروح معه) وبتعلّم على اللي موافق عليه، وبعدها بتكبس زر التأكيد. إذا الحذف نهائي بيطلعلك تنبيه أحمر إنك رح تفقد الملفات. وإذا رفضت أو سكّرت الشبّاك أو ما جاوبت ما بينحذف شي."); font-size: 12.5px; }
+        Sub { text: @tr("وما بيقدر يقرّب على ملفات النظام والبرامج ومجلداتك الأساسية. ملفاتك بتروح على سلة المحذوفات وبترجع منها، واللي بينحذف نهائي بس الكاش والملفات المؤقتة واللي بالسلة."); font-size: 12.5px; }
         Text {
             text: @tr("للعلم: «رتّب» نفسه ما بيبعت شي لأي مكان. بس أسماء الملفات ومساراتها وأحجامها اللي بيطلبها النموذج بتوصل للبرنامج اللي ربطته، وهو بيبعتها لمزوّد النموذج. محتوى ملفاتك ما بيوصل للنموذج أبداً.");
             font-size: 12px;
@@ -4437,6 +4570,46 @@ component SelBar inherits Rectangle {
     }
 }
 
+// What is about to happen to the files, to be read before the button is pressed:
+// in red when they are lost for good. (Also in the approval window.)
+component FateBox inherits Rectangle {
+    in property <bool> forever;
+    in property <string> what; // how much: "1,250 files (4.2 GB)"
+    height: fate.preferred-height;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: forever ? Theme.danger : Theme.accent;
+    background: forever ? Theme.danger-soft : Theme.accent-soft;
+    fate := HorizontalLayout {
+        padding: 12px;
+        spacing: 10px;
+        VerticalLayout {
+            horizontal-stretch: 1;
+            min-width: 0;
+            spacing: 4px;
+            Text {
+                text: root.forever ? @tr("رح تفقد هالملفات نهائياً: {}", root.what) : @tr("رح ينتقل لسلة المحذوفات: {}", root.what);
+                font-size: 14.5px;
+                font-weight: 700;
+                color: root.forever ? Theme.danger : Theme.accent;
+                wrap: word-wrap;
+                horizontal-alignment: Theme.start;
+            }
+            Text {
+                text: root.forever ? @tr("ما بتروح على سلة المحذوفات، وبعد ما تأكّد ما في طريقة ترجّعها.") : @tr("فيك ترجّعها من السلة إذا غيّرت رأيك. المساحة بترجع بس لما تفرّغ السلة.");
+                font-size: 13px;
+                color: Theme.ink;
+                wrap: word-wrap;
+                horizontal-alignment: Theme.start;
+            }
+        }
+        VerticalLayout {
+            alignment: start;
+            Icon { name: root.forever ? "alert" : "trash"; tint: root.forever ? Theme.danger : Theme.accent; width: 20px; height: 20px; }
+        }
+    }
+}
+
 component Modal inherits Rectangle {
     background: #0a0e1473;
     TouchArea { clicked => { if !S.modal-busy { Api.modal-cancel(); } } }
@@ -4465,6 +4638,7 @@ component Modal inherits Rectangle {
                     alignment: start;
                     spacing: 10px;
                     if S.modal-body != "": Sub { text: S.modal-body; }
+                    if S.modal-loss != "": FateBox { forever: true; what: S.modal-loss; }
                     if S.modal-note != "": Rectangle {
                         height: nt.preferred-height + 20px;
                         border-radius: 10px;
@@ -4633,63 +4807,63 @@ component Shell inherits Rectangle {
 // ------------------------------------------------------------------ "an AI wants to remove this": the person decides
 //
 // Shown by `rattib --approve`, a separate little program, whenever a language model
-// asks to remove something. Nothing is ticked to begin with: only what the person
-// ticks, and then approves, goes.
+// asks to remove something. It takes two steps: first what removing each thing does,
+// with a box to tick and nothing ticked to begin with (ApprovePick); then what is
+// about to happen to what was ticked, and the button that does it (ApproveSure).
 
 component AskRow inherits Rectangle {
     in property <Ask> item;
+    // with a box to tick, or only to be read again before confirming
+    in property <bool> pick: true;
     callback toggled();
-    height: 46px;
+    height: asked.preferred-height;
     border-radius: 9px;
-    background: item.checked ? Theme.accent.with-alpha(0.09) : rta.has-hover ? Theme.panel2 : transparent;
-    rta := TouchArea { mouse-cursor: pointer; clicked => { root.toggled(); } }
-    HorizontalLayout {
+    background: !pick ? transparent : item.checked ? Theme.accent.with-alpha(0.09) : rta.has-hover ? Theme.panel2 : transparent;
+    rta := TouchArea { enabled: root.pick; mouse-cursor: root.pick ? pointer : default; clicked => { root.toggled(); } }
+    asked := HorizontalLayout {
+        padding: 9px;
         padding-left: 12px;
         padding-right: 12px;
         spacing: 12px;
-        Text { text: root.item.size; font-size: 12.5px; color: Theme.muted; vertical-alignment: center; }
+        Text { text: root.item.size; font-size: 12.5px; color: Theme.muted; vertical-alignment: top; }
         VerticalLayout {
             horizontal-stretch: 1;
             min-width: 0;
-            alignment: center;
-            spacing: 1px;
+            alignment: start;
+            spacing: 2px;
             Text { text: root.item.name; font-size: 13.5px; font-weight: 600; color: Theme.ink; overflow: elide; horizontal-alignment: Theme.start; }
-            Text { text: root.item.where; font-size: 11.5px; color: Theme.faint; overflow: elide; horizontal-alignment: Theme.start; }
+            if root.item.where != "": Text { text: root.item.where; font-size: 11.5px; color: Theme.faint; overflow: elide; horizontal-alignment: Theme.start; }
+            if root.item.effect != "": Text { text: root.item.effect; font-size: 12.5px; color: Theme.ink; wrap: word-wrap; horizontal-alignment: Theme.start; }
+            if root.item.warn != "": Text { text: root.item.warn; font-size: 12.5px; font-weight: 600; color: Theme.warn; wrap: word-wrap; horizontal-alignment: Theme.start; }
         }
-        VerticalLayout { alignment: center; Check { checked: root.item.checked; toggled(v) => { root.toggled(); } } }
+        if root.pick: VerticalLayout { alignment: start; Check { checked: root.item.checked; toggled(v) => { root.toggled(); } } }
     }
 }
 
-component ApproveBody inherits Rectangle {
-    background: Theme.bg;
+// the top of both steps: the question, and who asks
+component ApproveHead inherits HorizontalLayout {
+    in property <string> title;
+    in property <string> sub;
+    spacing: 12px;
+    VerticalLayout {
+        horizontal-stretch: 1;
+        min-width: 0;
+        spacing: 4px;
+        Text { text: root.title; font-size: 17px; font-weight: 750; color: Theme.ink; wrap: word-wrap; horizontal-alignment: Theme.start; }
+        Text { text: root.sub; font-size: 12.5px; color: Theme.muted; wrap: word-wrap; horizontal-alignment: Theme.start; }
+        if S.ap-who != "": Text { text: S.ap-who; font-size: 12px; color: Theme.faint; overflow: elide; horizontal-alignment: Theme.start; }
+    }
+    VerticalLayout { alignment: start; IconBox { icon: "shield"; tint: S.ap-forever ? #ef4444 : #f59e0b; } }
+}
+
+component ApprovePick inherits Rectangle {
     property <bool> all: S.ap-picked == S.ap-items.length && S.ap-items.length > 0;
     VerticalLayout {
         padding: 18px;
         spacing: 12px;
-        HorizontalLayout {
-            spacing: 12px;
-            VerticalLayout {
-                horizontal-stretch: 1;
-                min-width: 0;
-                spacing: 4px;
-                Text {
-                    text: S.ap-forever ? @tr("الذكاء الاصطناعي بده يحذف هدول نهائياً") : @tr("الذكاء الاصطناعي بده ينقل هدول لسلة المحذوفات");
-                    font-size: 17px;
-                    font-weight: 750;
-                    color: Theme.ink;
-                    wrap: word-wrap;
-                    horizontal-alignment: Theme.start;
-                }
-                Text {
-                    text: S.ap-forever ? @tr("الحذف نهائي وما بيرجع. علّم بس على اللي إنت موافق عليه.") : @tr("بترجع من السلة إذا غيّرت رأيك. علّم بس على اللي إنت موافق عليه.");
-                    font-size: 12.5px;
-                    color: Theme.muted;
-                    wrap: word-wrap;
-                    horizontal-alignment: Theme.start;
-                }
-                Text { text: S.ap-who; font-size: 12px; color: Theme.faint; overflow: elide; horizontal-alignment: Theme.start; }
-            }
-            VerticalLayout { alignment: start; IconBox { icon: "shield"; tint: S.ap-forever ? #ef4444 : #f59e0b; } }
+        ApproveHead {
+            title: S.ap-forever ? @tr("الذكاء الاصطناعي بده يحذف هدول نهائياً") : @tr("الذكاء الاصطناعي بده ينقل هدول لسلة المحذوفات");
+            sub: @tr("تحت كل واحد مكتوب شو بيصير إذا انحذف. علّم على اللي إنت موافق عليه وكمّل، وما بينحذف شي قبل ما تأكّد.");
         }
         Card {
             vertical-stretch: 1;
@@ -4727,16 +4901,64 @@ component ApproveBody inherits Rectangle {
         HorizontalLayout {
             spacing: 10px;
             Btn {
-                text: S.ap-picked == 0 ? @tr("علّم على شي أول") : S.ap-forever ? @tr("احذف اللي علّمت عليه") : @tr("انقل اللي علّمت عليه للسلة");
-                icon: "check";
-                kind: S.ap-forever ? "danger" : "primary";
+                text: S.ap-picked == 0 ? @tr("علّم على شي أول") : @tr("كمّل للتأكيد");
+                kind: "primary";
                 enabled: S.ap-picked > 0 && S.ap-ready;
-                clicked => { Api.ap-ok(); }
+                clicked => { Api.ap-next(); }
             }
             Rectangle { horizontal-stretch: 1; }
             Btn { text: @tr("ارفض، لا تحذف شي"); kind: "ghost"; clicked => { Api.ap-no(); } }
         }
     }
+}
+
+component ApproveSure inherits Rectangle {
+    VerticalLayout {
+        padding: 18px;
+        spacing: 12px;
+        ApproveHead {
+            title: S.ap-forever ? @tr("متأكد؟ هالحذف نهائي") : @tr("أكّد النقل لسلة المحذوفات");
+            sub: S.ap-forever ? @tr("المساحة بترجع فوراً، بس الملفات لأ.") : @tr("هدول اللي علّمت عليهم. الباقي بيضل مكانه.");
+        }
+        FateBox { forever: S.ap-forever; what: S.ap-total; }
+        Card {
+            vertical-stretch: 1;
+            min-height: 80px;
+            clip: true;
+            VerticalLayout {
+                padding: 6px;
+                ScrollView {
+                    vertical-stretch: 1;
+                    content-height: sure.preferred-height;
+                    sure := VerticalLayout {
+                        width: parent.visible-width;
+                        alignment: start;
+                        spacing: 2px;
+                        for it in S.ap-chosen: AskRow { item: it; pick: false; }
+                    }
+                }
+            }
+        }
+        HorizontalLayout {
+            spacing: 10px;
+            Btn {
+                text: S.ap-forever ? @tr("أكّد: احذف نهائياً") : @tr("أكّد: انقل للسلة");
+                icon: S.ap-forever ? "trash" : "check";
+                kind: S.ap-forever ? "danger" : "primary";
+                enabled: S.ap-ready;
+                clicked => { Api.ap-ok(); }
+            }
+            Btn { text: @tr("رجوع"); clicked => { Api.ap-back(); } }
+            Rectangle { horizontal-stretch: 1; }
+            Btn { text: @tr("ارفض، لا تحذف شي"); kind: "ghost"; clicked => { Api.ap-no(); } }
+        }
+    }
+}
+
+component ApproveBody inherits Rectangle {
+    background: Theme.bg;
+    if !S.ap-sure: ApprovePick { width: root.width; height: root.height; }
+    if S.ap-sure: ApproveSure { width: root.width; height: root.height; }
 }
 
 export component ApproveWindow inherits Window {
@@ -4755,7 +4977,8 @@ export component ApproveWindow inherits Window {
     }
     FocusScope {
         key-pressed(e) => {
-            if e.text == Key.Escape { Api.ap-no(); }
+            // one step back; from the first step, a no
+            if e.text == Key.Escape { if S.ap-sure { Api.ap-back(); } else { Api.ap-no(); } }
             accept
         }
         if Theme.rtl: ApproveBody { width: root.width; height: root.height; }
