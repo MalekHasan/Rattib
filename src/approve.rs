@@ -2,10 +2,13 @@
 //!
 //! Whatever asks (an MCP client such as Claude Code, or `rattib --call`), the
 //! request is put in front of the person at this computer, in a window of
-//! Rattib's own: every item with a tick box, nothing ticked. Only what they
-//! tick and then approve is removed. Closing the window, pressing "refuse",
-//! not answering for five minutes, or having no screen to show it on all mean
-//! the same thing: nothing is removed.
+//! Rattib's own. First it shows what removing each item would do (see
+//! `impact`), with a tick box next to it and nothing ticked. Then, for what they
+//! ticked, it says once more what is about to happen, in red when the files are
+//! lost for good, and shows the button that confirms it. Only what they ticked
+//! and then confirmed is removed. Closing the window, pressing "refuse", not
+//! answering for five minutes, or having no screen to show it on all mean the
+//! same thing: nothing is removed.
 //!
 //! The window is a separate run of this program (`rattib --approve`), talking
 //! to the one that asked over a pipe. The model cannot reach into that: it can
@@ -15,6 +18,7 @@
 //! There is deliberately no switch, flag or environment variable that skips
 //! the question, in any build.
 
+use crate::impact::Impact;
 use serde_json::{json, Value};
 use std::io::{Read, Write};
 use std::process::{Command, Stdio};
@@ -31,10 +35,11 @@ pub struct Item {
     pub name: String,
     /// shown small under it (the folder it is in, what it is)
     pub detail: String,
-    pub bytes: u64,
     /// `name` is one of Rattib's own English labels ("Temporary files"), not a
     /// file's name: the window shows it in the person's language
     pub label: bool,
+    /// what removing it would do: they read it before they can tick anything
+    pub impact: Impact,
 }
 
 pub struct Request {
@@ -63,7 +68,7 @@ pub fn ask(req: &Request, cancel: &AtomicBool, waiting: &dyn Fn()) -> Result<Vec
     let body = json!({
         "who": req.who,
         "forever": req.forever,
-        "items": req.items.iter().map(|i| json!({"name": i.name, "detail": i.detail, "bytes": i.bytes, "label": i.label})).collect::<Vec<_>>(),
+        "items": req.items.iter().map(|i| json!({"name": i.name, "detail": i.detail, "bytes": i.impact.bytes, "label": i.label, "impact": i.impact})).collect::<Vec<_>>(),
     });
     if let Some(mut stdin) = child.stdin.take() {
         let _ = stdin.write_all(body.to_string().as_bytes());
@@ -101,22 +106,42 @@ pub fn ask(req: &Request, cancel: &AtomicBool, waiting: &dyn Fn()) -> Result<Vec
     Ok(picked.iter().filter_map(|i| i.as_u64()).filter_map(|i| req.items.get(i as usize)).map(|i| i.id.clone()).collect())
 }
 
+/// One item, as the window gets it.
+pub struct Row {
+    pub name: String,
+    pub detail: String,
+    pub bytes: u64,
+    /// the name is a label of ours
+    pub label: bool,
+    /// not there when an older copy of Rattib asks: a client can keep one running through an update
+    pub impact: Option<Impact>,
+}
+
 /// What `rattib --approve` reads from its input.
 pub struct Shown {
     pub who: String,
     pub forever: bool,
-    /// (name, detail, bytes, the name is a label of ours)
-    pub items: Vec<(String, String, u64, bool)>,
+    pub items: Vec<Row>,
 }
 
 pub fn read_request() -> Option<Shown> {
     let mut text = String::new();
     std::io::stdin().read_to_string(&mut text).ok()?;
-    let v: Value = serde_json::from_str(&text).ok()?;
-    let items: Vec<(String, String, u64, bool)> = v["items"]
+    parse(&text)
+}
+
+fn parse(text: &str) -> Option<Shown> {
+    let v: Value = serde_json::from_str(text).ok()?;
+    let items: Vec<Row> = v["items"]
         .as_array()?
         .iter()
-        .map(|i| (i["name"].as_str().unwrap_or("").to_string(), i["detail"].as_str().unwrap_or("").to_string(), i["bytes"].as_u64().unwrap_or(0), i["label"] == true))
+        .map(|i| Row {
+            name: i["name"].as_str().unwrap_or("").to_string(),
+            detail: i["detail"].as_str().unwrap_or("").to_string(),
+            bytes: i["bytes"].as_u64().unwrap_or(0),
+            label: i["label"] == true,
+            impact: i.get("impact").and_then(|x| serde_json::from_value(x.clone()).ok()),
+        })
         .collect();
     (!items.is_empty()).then(|| Shown { who: v["who"].as_str().unwrap_or("").to_string(), forever: v["forever"] == true, items })
 }
@@ -126,4 +151,20 @@ pub fn answer(picked: &[usize]) {
     let mut o = std::io::stdout().lock();
     let _ = writeln!(o, "{}", json!({"approved": picked}));
     let _ = o.flush();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_window_reads_new_and_old_requests() {
+        let r = parse(r#"{"who":"Claude Code","forever":true,"items":[{"name":"a","detail":"/x","bytes":5,"label":false,"impact":{"folder":true,"files":7}}]}"#).unwrap();
+        assert!(r.forever && r.who == "Claude Code");
+        assert_eq!(r.items[0].impact, Some(Impact { folder: true, files: 7, ..Default::default() }));
+        // from a copy of Rattib that was started before an update: shown all the same
+        let r = parse(r#"{"who":"","forever":false,"items":[{"name":"a","detail":"/x","bytes":5,"label":false}]}"#).unwrap();
+        assert_eq!((r.items.len(), r.items[0].bytes, r.items[0].impact.is_none()), (1, 5, true));
+        assert!(parse(r#"{"items":[]}"#).is_none() && parse("").is_none());
+    }
 }

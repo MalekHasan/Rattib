@@ -40,6 +40,9 @@ jobs:
       - uses: ilammy/setup-nasm@v1
       # (the end-to-end remote tests need the made-up screen of the other systems)
       - run: cargo test --release -- --skip end_to_end_local
+      # deleted files on real drives (virtual disks with NTFS, exFAT and FAT32): deleted, overwritten, partition gone
+      - run: ./tools/recover_check.ps1
+        shell: pwsh
       - run: cargo build --release
       # Claude Code and other models talk to this binary: check both protocol versions and the JSON commands
       - run: python tools/mcp_check.py target/release/rattib.exe
@@ -76,12 +79,15 @@ jobs:
           git checkout -q --detach FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - run: sudo apt-get update && sudo apt-get install -y nasm libfontconfig1-dev xvfb
+      - run: sudo apt-get update && sudo apt-get install -y nasm libfontconfig1-dev xvfb ntfs-3g dosfstools exfatprogs
       - run: cargo test --release
+      # deleted files on real file systems (disk images): NTFS, FAT32, ext4 (exFAT cannot be mounted here: see Windows)
+      - run: bash tools/recover_check.sh
       # screen capture and input against a real X server
-      - run: xvfb-run -a cargo test --release x11_live -- --ignored
+      # (-noreset: it starts over when its last program leaves, and takes nobody in for that moment)
+      - run: xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" cargo test --release x11_live -- --ignored
       # a whole session (real capture, encoder, network, decoder, pointer) on that X server
-      - run: xvfb-run -a -s "-screen 0 1366x768x24" env RATTIB_RC_REAL=1 cargo test --release live_session -- --ignored --nocapture
+      - run: xvfb-run -a -s "-screen 0 1366x768x24 -noreset" env RATTIB_RC_REAL=1 cargo test --release live_session -- --ignored --nocapture
       - run: cargo build --release && cargo build --release -p rattib-server
       - run: python3 tools/mcp_check.py target/release/rattib
       - run: |

@@ -9,10 +9,10 @@ then talks to it the way an MCP client does: once with the `initialize`
 handshake (protocol 2025-11-25) and once statelessly (2026-07-28).
 
 Removing needs a person: Rattib shows its own window and removes only what is
-ticked and approved there. The check asks for a removal and makes sure that,
+ticked and confirmed there. The check asks for a removal and makes sure that,
 with nobody approving, the file is still there. With `--trash` it waits for you
-instead: tick the sample file in the window and approve, and it checks that the
-file went to the Recycle Bin / Trash.
+instead: tick the sample file in the window, continue and confirm, and it checks
+that the file went to the Recycle Bin / Trash.
 Needs only the Python standard library. Exit code 0 = everything passed.
 """
 import json, os, queue, shutil, subprocess, sys, tempfile, threading, time
@@ -205,7 +205,7 @@ def main():
     ok("with changes allowed: protected and unknown paths are still refused")
     victim = os.path.join(TREE, "photos", "beach (copy).jpg")
     if TRASH:
-        print("     >>> a Rattib window is open: tick the file and approve <<<", flush=True)
+        print("     >>> a Rattib window is open: tick the file, continue and confirm <<<", flush=True)
         _, b, _ = s.call(5, "move_to_trash", {"paths": [victim]})
         assert b["moved"] == 1 and not os.path.exists(victim), b
         _, b, _ = s.call(6, "search_files", {"query": "beach"})

@@ -107,7 +107,7 @@ struct Sub {
 }
 
 #[cfg(windows)]
-fn cloud_flag(md: &fs::Metadata) -> u8 {
+pub fn cloud_flag(md: &fs::Metadata) -> u8 {
     use std::os::windows::fs::MetadataExt;
     const OFFLINE: u32 = 0x1000;
     const RECALL_ON_OPEN: u32 = 0x40000;
@@ -120,7 +120,7 @@ fn cloud_flag(md: &fs::Metadata) -> u8 {
 }
 
 #[cfg(not(windows))]
-fn cloud_flag(_md: &fs::Metadata) -> u8 {
+pub fn cloud_flag(_md: &fs::Metadata) -> u8 {
     0
 }
 
@@ -160,7 +160,7 @@ fn dev_of(_p: &Path) -> Option<u64> {
 /// The space a file really takes. Sparse files (disk images, some logs) claim
 /// far more than they use.
 #[cfg(unix)]
-fn file_size(m: &fs::Metadata) -> u64 {
+pub fn file_size(m: &fs::Metadata) -> u64 {
     use std::os::unix::fs::MetadataExt;
     let used = m.blocks() * 512;
     if used + (1 << 20) < m.len() {
@@ -170,7 +170,7 @@ fn file_size(m: &fs::Metadata) -> u64 {
     }
 }
 #[cfg(not(unix))]
-fn file_size(m: &fs::Metadata) -> u64 {
+pub fn file_size(m: &fs::Metadata) -> u64 {
     m.len()
 }
 #[cfg(windows)]

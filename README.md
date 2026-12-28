@@ -9,7 +9,8 @@ A native desktop app written in Rust with a Slint UI (no browser, no WebView). I
 
 - **Search** any file or folder instantly (`*.pdf`, several words, Arabic letter variants).
 - See **where your space went**: a space map, largest files, forgotten files, duplicates.
-- **Clean up safely**: temp files, browser and app caches, Recycle Bin, Windows updates — nothing is deleted until you confirm.
+- **Clean up safely**: temp files, browser and app caches, Recycle Bin, Windows updates — nothing is deleted until you confirm, and whatever would not go to the Recycle Bin says in red that you will lose it.
+- **Bring deleted files back** (like Recuva, PhotoRec with TestDisk, and Disk Drill): by name from the drive's own lists, by contents from its free space, and from deleted partitions (below).
 - Work on your servers over **SSH** like Termius: tabbed terminal, saved hosts, keys, tunnels, SFTP files, snippets, split view, encrypted sync (below).
 - **Update itself** with one click; releases are signed (below).
 - Watch **performance** like Task Manager (CPU, memory, each disk, network, each GPU), read the **full device specs**, and check **disk health** (e.g. 92% healthy, 8% worn or faulty).
@@ -38,6 +39,8 @@ Not sure which Mac you have? Apple menu → **About This Mac**: "Chip: Apple M�
 2. Click **Start scan**. Most PCs take one to three minutes.
 3. Click **Install** (bottom of the sidebar) to add Desktop and Start-menu shortcuts.
 
+Pages that belong together share a row in the sidebar: **Files & space**, **Clean up**, **My computer** and **Computers & servers**. Click a row to see its pages and click it again to close it; opening one closes the other, so the menu stays short.
+
 The two buttons at the bottom of the sidebar switch the **language** (عربي / English) and the **theme** (dark / light). Your choice is saved in `%LOCALAPPDATA%\Rattib\settings.json`.
 
 Some features (Windows Update files, component cleanup, health of some drives) need **administrator** rights: use the in-app "Restart as admin" button.
@@ -50,6 +53,20 @@ Works on Windows 10 and 11 (64-bit).
 - **macOS (11 or later):** download `rattib-macos-arm64.dmg` for Apple silicon (M1 and later) or `rattib-macos-x86_64.dmg` for Intel from [Download](#download), open it and drag Rattib to Applications. Open it the first time with right-click → Open (it isn't notarised). To build it yourself on a Mac: `cargo build --release && packaging/macos-bundle.sh target/release/rattib`. Being controlled needs the **Screen Recording** and **Accessibility** permissions. The Mac code type-checks but has **not been run on a real Mac yet** — treat it as experimental.
 - There is no tray icon on Linux and macOS: with unattended access on, closing the window keeps Rattib running minimized; "Quit Rattib" is in Access settings.
 - The window adapts to any screen size and display scaling (the sidebar collapses to icons, cards stack). If Rattib ever closes because of an error it says so and writes `crash.log` in its data folder (`%LOCALAPPDATA%\Rattib`, `~/.local/share/rattib`, `~/Library/Application Support/Rattib`).
+
+## Recover deleted files (like Recuva, PhotoRec and Disk Drill)
+
+What was in a deleted file stays on the drive until something else is written there. **Files & space → Recover deleted** looks for it, shows you what is still whole, and saves what you pick somewhere else. **Rattib never writes to the drive it searches.**
+
+- **Quick scan (minutes):** reads the lists the drive itself keeps, so files come back with their names, folders and dates. NTFS, FAT32/FAT16/FAT12 and exFAT. Files that went through the Recycle Bin get their old name and folder back, even after it was emptied. On Windows it also looks in the Recycle Bin itself and in **restore points**.
+- **Deep scan (an hour or more on a large drive):** does the quick scan, then reads all of the free space and recognises files by what is in them: photos (JPEG, PNG, GIF, WebP, HEIC, TIFF, PSD, and raw files such as CR2, CR3, NEF, ARW, DNG), video and sound (MP4, MOV, MKV, AVI, WMV, MTS, MP3, WAV, M4A, OGG/Opus, FLAC), documents (PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, RTF), archives (ZIP, RAR, 7z), SQLite and Outlook files. These have no name, but photos and videos keep the date they were taken. It is the one for a drive that was **formatted** or is damaged; on NTFS it also finds names left over from before formatting.
+- **Deleted partitions:** the space of a disk that no drive letter covers is listed separately. The deep scan finds the volumes that used to be there and lists their files. (It reads files out of them; it does not repair the partition table.)
+- **The whole computer** searches every drive in one go. You can also open a **disk image** (`.img`, `.dd`, `.iso`), which needs no administrator rights.
+- **Before saving** you see what to expect of each file (intact, likely intact, damaged, lost) and a look at photos and text files. Files whose contents are gone are counted but not offered. Saving keeps the old folders if you like, never writes over an existing file, and warns you when the folder is on the drive you are recovering from.
+- **SSDs are different.** Windows has them wipe a file within minutes of its deletion (TRIM), and no program can bring that back. What usually can be: files in the Recycle Bin, very small files, and files that a restore point has a copy of. Rattib says so instead of listing files that would come back empty.
+- **Stop using the drive** as soon as you miss a file: every download or installation may be written over it. If the drive makes odd noises, take it to a specialist first.
+
+Reading a drive below its files needs administrator rights: on Windows Rattib restarts as administrator and comes back to this page; on Linux it asks for the password (through `pkexec`) and only a small helper that can do nothing but read runs as root. On Linux's own file systems (ext4 and others) deleting wipes the names, so only the deep scan finds files there. On macOS only drives you plug in are listed (the Mac's own disk is encrypted), and this has not been tried on a real Mac yet.
 
 ## Remote control (like TeamViewer)
 
@@ -125,8 +142,8 @@ def call(name, args):                                                           
 **Permissions and privacy**
 
 - **Read-only by default.** `move_to_trash` and `clean_up` are not even listed unless you switch on **Let the AI make changes** on the Connect to AI page (or start the server with `--allow-changes`); `--read-only` forces it off.
-- **No model can remove anything by itself, even when allowed.** Every `move_to_trash` / `clean_up` call opens a window of Rattib's own (not the AI program's) on your screen, listing each item with its name, place and size and a tick box that is **not ticked**. Only what you tick and approve is removed, and the model is told what you approved and what you did not. Refusing, closing the window, not answering for five minutes, or having no screen to show it on all mean nothing is removed. No flag or command skips the window (`--allow-changes` does not), and after a refusal the model cannot pop it up again straight away.
-- Even with your approval: your files only ever go to the Recycle Bin / Trash, system files, programs and your main folders (home, Desktop, Documents…) are refused, and uninstalling programs and remote control are not exposed at all. `clean_up` permanently empties only the "safe" suggestions (caches, temporary files).
+- **No model can remove anything by itself, even when allowed.** Every `move_to_trash` / `clean_up` call opens a window of Rattib's own (not the AI program's) on your screen. It takes two steps. First you see **what removing each item would do**: its name, place and size, how many files it holds and of what kind, when it was last changed, and what goes with it (a code project with work you have not pushed, a program's settings, the copy in OneDrive), next to a tick box that is **not ticked**. Then, for what you ticked, it says once more what is about to happen, with a **red warning if you will lose the files for good**, and shows the button that confirms it. Only what you tick and confirm is removed, and the model is told what you approved and what you did not. Refusing, closing the window, not answering for five minutes, or having no screen to show it on all mean nothing is removed. No flag or command skips the window (`--allow-changes` does not), and after a refusal the model cannot pop it up again straight away.
+- Even with your approval: your files only ever go to the Recycle Bin / Trash (what has no bin to go to, for example on a USB stick, is refused), system files, programs and your main folders (home, Desktop, Documents…) are refused, and uninstalling programs and remote control are not exposed at all. `clean_up` permanently empties only the "safe" suggestions (caches, temporary files, the Recycle Bin itself).
 - The link is a local pipe on your computer (stdin/stdout between the two programs). Rattib opens no network port for it, so nothing outside the computer can reach it.
 - The model only ever gets file **names**, paths, sizes and dates, never file contents (finding duplicates reads files on your computer to compare them; nothing of their contents leaves it). Rattib itself sends nothing anywhere. But whatever the model asks for (names, paths, sizes) goes to the AI program you connected, which passes it to the model's provider. Use a local model if nothing may leave the computer.
 - If the model runs `rescan` while Rattib's window is open, the window keeps showing its older scan until you rescan there or reopen it. If you move the Rattib file, connect again (the path changed) — best click **Install** first.
