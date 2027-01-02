@@ -1264,7 +1264,7 @@ msgid "كاش المتصفحات"
 msgstr "Browser caches"
 
 #: src/gui.rs
-msgid "Chrome وEdge وBrave وFirefox وOpera. ما بيمسح كلمات السر ولا السجل ولا تسجيل الدخول."
+msgid "⁦Chrome⁩ وEdge وBrave وFirefox وOpera. ما بيمسح كلمات السر ولا السجل ولا تسجيل الدخول."
 msgstr "Chrome, Edge, Brave, Firefox and Opera. Doesn’t touch passwords, history or logins."
 
 #: src/gui.rs
@@ -1288,7 +1288,7 @@ msgid "كاش التطبيقات"
 msgstr "App caches"
 
 #: src/gui.rs
-msgid "Spotify وDiscord وTeams وSlack وVS Code وكاش كرت الشاشة. بيرجع ينبني لحاله."
+msgid "⁦Spotify⁩ وDiscord وTeams وSlack وVS Code وكاش كرت الشاشة. بيرجع ينبني لحاله."
 msgstr "Spotify, Discord, Teams, Slack, VS Code and the graphics shader cache. They rebuild themselves."
 
 #: src/gui.rs
@@ -1296,7 +1296,7 @@ msgid "كاش أدوات البرمجة"
 msgstr "Developer tool caches"
 
 #: src/gui.rs
-msgid "npm وpip وyarn وNuGet وGradle وCargo. بينزل من جديد وقت الحاجة."
+msgid "⁦npm⁩ وpip وyarn وNuGet وGradle وCargo. بينزل من جديد وقت الحاجة."
 msgstr "npm, pip, yarn, NuGet, Gradle and Cargo. Downloaded again when needed."
 
 #: src/gui.rs
@@ -2040,7 +2040,7 @@ msgid "CrashDumps، WER، Minidump"
 msgstr "CrashDumps, WER, Minidump"
 
 #: src/recs.rs
-msgid "Spotify، Discord، Teams، Slack، كرت الشاشة"
+msgid "⁦Spotify⁩، ⁦Discord⁩، ⁦Teams⁩، ⁦Slack⁩، كرت الشاشة"
 msgstr "Spotify, Discord, Teams, Slack, GPU cache"
 
 #: src/recs.rs
@@ -2084,7 +2084,7 @@ msgid "ملفات تثبيت ومضغوطات بالتنزيلات"
 msgstr "Installers & archives in Downloads"
 
 #: src/recs.rs
-msgid "~\\Downloads · أقدم من شهر"
+msgid "⁦~\\Downloads⁩ · أقدم من شهر"
 msgstr "~\\Downloads · older than a month"
 
 #: src/recs.rs
@@ -2096,7 +2096,7 @@ msgid "أكبر من 200 MB وما انعدّلت من سنتين"
 msgstr "Over 200 MB and unchanged for 2 years"
 
 #: src/recs.rs
-msgid "node_modules بمشاريع نايمة"
+msgid "⁦node_modules⁩ بمشاريع نايمة"
 msgstr "node_modules in dormant projects"
 
 #: src/recs.rs
@@ -2104,7 +2104,7 @@ msgid "مشاريع ما انلمست من 3 شهور — بترجع بـ npm in
 msgstr "Projects untouched for 3 months — npm install brings them back"
 
 #: src/recs.rs
-msgid "Android SDK والمحاكيات"
+msgid "⁦Android SDK⁩ والمحاكيات"
 msgstr "Android SDK & emulators"
 
 #: src/recs.rs
@@ -2144,7 +2144,7 @@ msgid "نسخة ويندوز القديمة"
 msgstr "Previous Windows installation"
 
 #: src/recs.rs
-msgid "Windows.old — بتنحذف من إعدادات التخزين"
+msgid "⁦Windows.old⁩ — بتنحذف من إعدادات التخزين"
 msgstr "Windows.old — removed from Storage settings"
 
 #: phase3
@@ -2240,7 +2240,7 @@ msgid "جهازك بيستخدم سيرفرك ✓"
 msgstr "This computer uses your server ✓"
 
 #: phase3
-msgid "rattib://… الصق رمز السيرفر هون"
+msgid "⁦rattib://…⁩ الصق رمز السيرفر هون"
 msgstr "rattib://… paste the server code here"
 
 #: phase3
