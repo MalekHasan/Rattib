@@ -5,8 +5,8 @@
 //!   RATTIB_GUARD_PASSWORD  this user's: for sudo, and to sign in where the key does not do
 //!   RATTIB_GUARD_ROOT  "1" if the check should end up with root's rights, "0" if not
 //!   RATTIB_GUARD_DEEP  "1" for the slow part too (all files; on Windows its updates)
-//! What they print in the end are the lines a report shows in English: most are facts, to be
-//! read as they are, but a sentence among them is missing in serverguard/lang/ar.po.
+//! They print what the check found. A line with a "*" is shown in English in an Arabic report
+//! too: most are facts, to be read as they are, but a sentence is missing in serverguard/lang/ar.po.
 
 use super::super::conn::{self, Ev, Ui};
 use super::super::vault::{self, Host, Key};
@@ -118,7 +118,8 @@ fn guard_live_report() {
         assert_eq!(done.last().map(|(d, t)| d == t), Some(true));
         assert_eq!(left_behind(&c, &s).await, "");
         for f in &r.findings {
-            f.details.iter().filter(|d| !text::translated(d)).for_each(|d| eprintln!("  {}: {d}", f.id));
+            eprintln!("  {} {:?}", f.id, f.status);
+            f.details.iter().for_each(|d| eprintln!("    {} {d}", if text::translated(d) { ' ' } else { '*' }));
         }
         if let Ok(dir) = std::env::var("RATTIB_GUARD_OUT") {
             let me = text::Me { host: "web01".into(), user: host().user, port: host().port };

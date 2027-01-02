@@ -29,7 +29,10 @@ function Test-Server([string]$what, [string]$user, [string]$password, [string]$r
     $env:RATTIB_GUARD_SSH = "$user@127.0.0.1:22"; $env:RATTIB_GUARD_KEY = "$work\key"; $env:RATTIB_GUARD_PASSWORD = $password
     $env:RATTIB_GUARD_ROOT = $root; $env:RATTIB_GUARD_DEEP = '0'
     & $tests guard_live --ignored --nocapture --test-threads=1 | Tee-Object -Variable said | Out-Host
-    if ($LASTEXITCODE -or -not ($said -match '3 passed')) { throw "$what failed" }
+    if ($LASTEXITCODE -or -not ($said -match '3 passed')) {
+        Get-WinEvent -LogName OpenSSH/Operational -MaxEvents 30 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "sshd: $($_.Message)" }
+        throw "$what failed"
+    }
     Write-Host '::endgroup::'
 }
 
@@ -57,6 +60,8 @@ try {
     $password = -join ((1..24 | ForEach-Object { [char](Get-Random -Minimum 97 -Maximum 122) }) + 'A9!')
     New-LocalUser $plain -Password (ConvertTo-SecureString $password -AsPlainText -Force) | Out-Null
     Add-LocalGroupMember -SID 'S-1-5-32-545' -Member $plain
+    # (since Windows Server 2025, SSH is for administrators and for this group)
+    if (Get-LocalGroup 'OpenSSH Users' -ErrorAction SilentlyContinue) { Add-LocalGroupMember 'OpenSSH Users' -Member $plain }
     Test-Server 'ordinary user' $plain $password 0
 
     # (that user cannot look into the folder that all users share)

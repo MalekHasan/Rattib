@@ -41,6 +41,9 @@ jobs:
       # (the security check, serverguard/, is written in Go: build.rs builds it into Rattib)
       - uses: actions/setup-go@v6
         with: { go-version: stable, cache: false }
+      # what the security check reads from Windows, read from a real one
+      - run: go test -v -run TestCollectFromThisComputer ./internal/wincollect && go test ./...
+        working-directory: serverguard
       # (the end-to-end remote tests need the made-up screen of the other systems)
       - run: cargo test --release -- --skip end_to_end_local
       # deleted files on real drives (virtual disks with NTFS, exFAT and FAT32): deleted, overwritten, partition gone
