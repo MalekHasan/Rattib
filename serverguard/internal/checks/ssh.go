@@ -4,7 +4,11 @@ package checks
 
 import (
 	"fmt"
+	"net"
+	"os"
 	"path/filepath"
+	"sort"
+	"strconv"
 	"strings"
 
 	"serverguard/internal/core"
@@ -13,7 +17,7 @@ import (
 // SSHDConfig holds sshd settings with sshd's "first value wins" semantics.
 type SSHDConfig struct {
 	Values     map[string]string   // lower-case key -> value
-	Multi      map[string][]string // allowusers/allowgroups/denyusers/denygroups
+	Multi      map[string][]string // allowusers/allowgroups/denyusers/denygroups, port, listenaddress
 	Origin     map[string]string   // key -> file that set it
 	Effective  bool                // true when obtained from `sshd -T`
 	Files      []string
@@ -22,7 +26,8 @@ type SSHDConfig struct {
 	Unreadable []string // config files that exist but could not be read
 }
 
-var sshMulti = map[string]bool{"allowusers": true, "allowgroups": true, "denyusers": true, "denygroups": true}
+var sshMulti = map[string]bool{"allowusers": true, "allowgroups": true, "denyusers": true, "denygroups": true,
+	"port": true, "listenaddress": true}
 
 var sshAlias = map[string]string{"challengeresponseauthentication": "kbdinteractiveauthentication"}
 
@@ -164,6 +169,53 @@ func sshConfig(e *E) *SSHDConfig {
 		}
 		return files
 	}).(*SSHDConfig)
+}
+
+// sshPorts returns the ports sshd is reached on, so that no suggested firewall
+// rule locks the administrator out: what the configuration says, what sshd
+// listens on right now, and the port this very session came in through (which
+// is all there is to go by when the SSH server is another one, like dropbear).
+func sshPorts(e *E) []string {
+	seen := map[int]bool{}
+	add := func(p string) {
+		if n := core.Atoi(p, 0); n > 0 && n < 65536 {
+			seen[n] = true
+		}
+	}
+	if sshInstalled(e) {
+		c := sshConfig(e)
+		for _, p := range c.Multi["port"] {
+			add(p)
+		}
+		for _, a := range c.Multi["listenaddress"] {
+			// "host:port" and "[v6]:port" name a port; a bare address does not
+			if _, p, err := net.SplitHostPort(a); err == nil {
+				add(p)
+			}
+		}
+	}
+	for _, l := range listeners(e) {
+		if l.Process == "sshd" && strings.HasPrefix(l.Proto, "tcp") && !l.Loopback() {
+			seen[l.Port] = true
+		}
+	}
+	if f := strings.Fields(os.Getenv("SSH_CONNECTION")); len(f) == 4 && e.Root == "/" {
+		add(f[3])
+	}
+	add(strconv.Itoa(e.SSHPort))
+	if len(seen) == 0 {
+		return []string{"22"}
+	}
+	var ns []int
+	for n := range seen {
+		ns = append(ns, n)
+	}
+	sort.Ints(ns)
+	out := make([]string, len(ns))
+	for i, n := range ns {
+		out[i] = strconv.Itoa(n)
+	}
+	return out
 }
 
 func sshService(e *E) string {
@@ -500,7 +552,7 @@ func sshChecks() []C {
 				if fi, err := e.Stat(f); err == nil && e.GroupName(fi.GID) == "root" && fi.Mode&0040 != 0 {
 					res.Status = core.StatusFail
 					res.Details = append(res.Details, f+": group-readable by root group; should be 0600")
-					res.Remediation = strings.TrimSpace(res.Remediation + "\nchmod 0600 " + f)
+					res.Remediation = strings.TrimSpace(res.Remediation + "\nchmod 0600 " + core.ShellQuote(f))
 				}
 			}
 			return res

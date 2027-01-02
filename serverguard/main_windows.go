@@ -115,6 +115,8 @@ Data collection:
 CI / automation:
   -fail-under N         exit 1 if the score is below N
   -fail-on SEV          exit 1 if any check of severity >= SEV fails
+  -progress             report progress on stderr for the calling program: SGPROGRESS <done> <total> <next>
+  -stop-with-stdin      stop as soon as standard input closes (for running over SSH)
 
 Categories: %s
 
@@ -169,6 +171,8 @@ func run() int {
 		failUnder = fs.Float64("fail-under", -1, "")
 		failOn    = fs.String("fail-on", "", "")
 		version   = fs.Bool("version", false, "")
+		lines     = fs.Bool("progress", false, "")
+		stopStdin = fs.Bool("stop-with-stdin", false, "")
 	)
 	fs.BoolVar(verbose, "v", false, "")
 	fs.BoolVar(quiet, "q", false, "")
@@ -181,6 +185,9 @@ func run() int {
 	if *version {
 		fmt.Println("serverguard", core.Version, "(windows)")
 		return 0
+	}
+	if *stopStdin {
+		stopWithStdin()
 	}
 	color := !*noColor && os.Getenv("NO_COLOR") == "" && isConsole(os.Stdout) && enableVT()
 	pal := report.Palette{On: color, ASCII: true}
@@ -244,8 +251,11 @@ func run() int {
 			fmt.Fprintln(os.Stderr, pal.Yellow("! Not running elevated: many controls cannot be verified. Right-click > Run as administrator."))
 		}
 		start := time.Now()
-		snap = wincollect.Collect(wincollect.Options{SkipWU: *noWU, WUTimeout: *wuTO, Progress: func(m string) {
-			if tty && !*quiet {
+		snap = wincollect.Collect(wincollect.Options{SkipWU: *noWU, WUTimeout: *wuTO, Progress: func(done, total int, m string) {
+			switch {
+			case *lines:
+				progressLine(done, total, m)
+			case tty && !*quiet:
 				fmt.Fprintf(os.Stderr, "\r  collecting: %-60s", m)
 			}
 		}})

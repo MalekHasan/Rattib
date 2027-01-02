@@ -161,7 +161,16 @@ sudo ./serverguard-linux-amd64 -fix-script fix.sh    # + سكربت إصلاح (
 -min-severity high                              تجاهل الأقل خطورة
 -fail-under 85 / -fail-on high                  للأتمتة و CI (exit code 1)
 -verbose / -quiet / -no-color / -list
+-progress                                       سطر على stderr لكل خطوة: SGPROGRESS <خلص> <المجموع> <الجاي>
+-stop-with-stdin                                بيوقف لما يتسكّر الإدخال (لما ينقطع اتصال SSH مثلاً)، بكود 130
+-ssh-port N                                     (لينكس) المنفذ اللي إنت داخل منه: حلول الجدار الناري بتتركه مفتوح
 ```
+
+## جوّا «رتّب»
+
+تطبيق «رتّب» بيستعمل الأداة لزر «فحص أمان» بصفحة SSH: `build.rs` تبعه بيبنيها (لينكس amd64 و arm64، وويندوز amd64) وبيحطها جوّاه. وقت الفحص بينسخها للسيرفر على اتصال SSH لمجلد مؤقت، بيشغّلها بـ `-json - -quiet -progress -stop-with-stdin -ssh-port N`، وبيمسحها.
+
+النصوص بالكود إنجليزي، والعربي اللي بيعرضه «رتّب» بملف `lang/ar.po`. كل فحص جديد بده ترجمة هناك، و`go test ./...` بيقول إذا ناقص شي.
 
 ## البناء من المصدر
 
@@ -180,6 +189,8 @@ internal/checks/            فحوصات لينكس
 internal/wincheck/          فحوصات ويندوز (بتقيّم Snapshot، وبتنفحص على أي نظام)
 internal/wincollect/        جمع البيانات على ويندوز (Registry، secedit، auditpol، PowerShell)
 internal/report/            التقارير: الشاشة، JSON، HTML، سكربت الإصلاح
+remote.go                   لما برنامج ثاني بيشغّلها من بعيد: التقدّم والتوقيف
+lang/ar.po                  العربي اللي بيعرضه «رتّب»
 ```
 
 ## المراجع

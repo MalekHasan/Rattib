@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -35,6 +36,9 @@ type Env struct {
 	CmdTimeout   time.Duration
 	SkipFSScan   bool
 	FSScanBudget time.Duration
+	// SSHPort is the port the administrator is connected through (0: not told).
+	// sudo drops SSH_CONNECTION, which would say it.
+	SSHPort int
 
 	mu    sync.Mutex
 	cache map[string]*cacheEntry
@@ -259,7 +263,7 @@ func (e *Env) RunT(timeout time.Duration, name string, args ...string) CmdResult
 	var so, se bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &so, &se
 	cmd.Stdin = nil
-	err := cmd.Run()
+	err := Started.Run(cmd)
 	res := CmdResult{Out: so.String(), Stderr: se.String()}
 	if ctx.Err() == context.DeadlineExceeded {
 		res.Err, res.TimedOut, res.Code = ctx.Err(), true, -1
@@ -799,6 +803,26 @@ func Atoi(s string, def int) int {
 		return def
 	}
 	return v
+}
+
+var shellSafe = regexp.MustCompile(`^[A-Za-z0-9_@%+=:,./-]+$`)
+
+// ShellQuote makes s one literal word for a POSIX shell. Suggested commands are
+// pasted into a root shell, and any user can create a file called "$(command)".
+func ShellQuote(s string) string {
+	if shellSafe.MatchString(s) {
+		return s
+	}
+	return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'"
+}
+
+// ShellQuoteAll quotes every item.
+func ShellQuoteAll(items []string) []string {
+	out := make([]string, len(items))
+	for i, s := range items {
+		out[i] = ShellQuote(s)
+	}
+	return out
 }
 
 // Octal formats a mode as 4-digit octal.

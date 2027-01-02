@@ -38,7 +38,7 @@ const (
 type Options struct {
 	SkipWU    bool
 	WUTimeout time.Duration
-	Progress  func(msg string)
+	Progress  func(done, total int, msg string)
 }
 
 func systemRoot() string {
@@ -55,9 +55,14 @@ func Collect(opt Options) *wincheck.Snapshot {
 	s.CollectedAt = time.Now()
 	s.Hostname, _ = os.Hostname()
 	s.IsAdmin = isElevated()
+	// the registry, secedit, auditpol, and then one step for every PowerShell query
+	step, steps := 0, 3+len(Sections)
+	if !opt.SkipWU {
+		steps++
+	}
 	say := func(m string) {
 		if opt.Progress != nil {
-			opt.Progress(m)
+			opt.Progress(step, steps, m)
 		}
 	}
 
@@ -74,6 +79,7 @@ func Collect(opt Options) *wincheck.Snapshot {
 		}
 	}
 
+	step++
 	say("exporting security policy (secedit)")
 	if sp, err := exportSecPol(); err != nil {
 		s.Errors["secedit"] = err.Error()
@@ -81,6 +87,7 @@ func Collect(opt Options) *wincheck.Snapshot {
 		s.SecPol = sp
 	}
 
+	step++
 	say("reading audit policy (auditpol)")
 	if a, err := exportAudit(); err != nil {
 		s.Errors["auditpol"] = err.Error()
@@ -92,6 +99,7 @@ func Collect(opt Options) *wincheck.Snapshot {
 	var secs []Section
 	for _, sec := range Sections {
 		if sec.NotOnDC && isDC {
+			steps--
 			s.Skipped["ps:"+sec.Name] = "not collected on domain controllers"
 			continue
 		}
@@ -107,6 +115,8 @@ func Collect(opt Options) *wincheck.Snapshot {
 		secs = append([]Section{w}, secs...) // start the slow one first
 	}
 
+	step++
+	say(fmt.Sprintf("PowerShell queries 0/%d", len(secs)))
 	var mu sync.Mutex
 	var wg sync.WaitGroup
 	sem := make(chan struct{}, 4)
@@ -121,6 +131,7 @@ func Collect(opt Options) *wincheck.Snapshot {
 			mu.Lock()
 			defer mu.Unlock()
 			done++
+			step++
 			if err != nil {
 				s.Errors["ps:"+sec.Name] = err.Error()
 			} else {
@@ -148,7 +159,7 @@ func runPS(sec Section) ([]byte, error) {
 	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: createNoWindow}
 	var so, se bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &so, &se
-	err := cmd.Run()
+	err := core.Started.Run(cmd)
 	if ctx.Err() == context.DeadlineExceeded {
 		return nil, fmt.Errorf("timed out after %s", sec.Timeout)
 	}
@@ -185,8 +196,10 @@ func runQuiet(timeout time.Duration, exe string, args ...string) (string, error)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, exe, args...)
 	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: createNoWindow}
-	out, err := cmd.CombinedOutput()
-	return DecodeText(out), err
+	var out bytes.Buffer
+	cmd.Stdout, cmd.Stderr = &out, &out
+	err := core.Started.Run(cmd)
+	return DecodeText(out.Bytes()), err
 }
 
 func exportSecPol() (map[string]map[string]string, error) {

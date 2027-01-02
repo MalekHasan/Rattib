@@ -232,17 +232,26 @@ func detectIptables(e *E) (fwState, bool) {
 	return s, true
 }
 
+// sshAllow returns one line per SSH port: format gets the port ("22").
+func sshAllow(e *E, format string) string {
+	var b strings.Builder
+	for _, p := range sshPorts(e) {
+		fmt.Fprintf(&b, format+"\n", p)
+	}
+	return b.String()
+}
+
 func fwEnableFix(e *E) string {
 	if e.OS.Family == "rhel" || e.OS.Family == "suse" {
+		// (--offline: in the rules before the firewall starts filtering)
 		return e.Install("firewalld", "firewalld") + "\n" +
-			"systemctl enable --now firewalld\n" +
-			"firewall-cmd --permanent --add-service=ssh   # keep remote access!\n" +
-			"firewall-cmd --reload"
+			sshAllow(e, "firewall-offline-cmd --add-port=%s/tcp   # SSH: keep remote access BEFORE enabling!") +
+			"systemctl enable --now firewalld"
 	}
 	return e.Install("ufw", "ufw") + "\n" +
 		"ufw default deny incoming\n" +
 		"ufw default allow outgoing\n" +
-		"ufw allow OpenSSH            # keep remote access BEFORE enabling!\n" +
+		sshAllow(e, "ufw allow %s/tcp   # SSH: keep remote access BEFORE enabling!") +
 		"ufw enable"
 }
 
@@ -295,10 +304,11 @@ func firewallChecks() []C {
 					return pass(d...)
 				}
 				fix := map[string]string{
-					"ufw":       "ufw allow OpenSSH && ufw default deny incoming && ufw reload",
-					"firewalld": "firewall-cmd --set-default-zone=public\nfirewall-cmd --permanent --zone=public --set-target=DROP   # or default (REJECT)\nfirewall-cmd --reload",
-					"nftables":  "# in /etc/nftables.conf set the input chain to:\n#   type filter hook input priority 0; policy drop;\n# and allow established, lo and ssh first:\n#   ct state established,related accept; iif lo accept; tcp dport 22 accept\nnft -f /etc/nftables.conf",
-					"iptables":  "iptables -A INPUT -i lo -j ACCEPT\niptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A INPUT -p tcp --dport 22 -j ACCEPT\niptables -P INPUT DROP",
+					"ufw": sshAllow(e, "ufw allow %s/tcp   # SSH: keep remote access!") + "ufw default deny incoming && ufw reload",
+					"firewalld": sshAllow(e, "firewall-cmd --permanent --zone=public --add-port=%s/tcp   # SSH: keep remote access!") +
+						"firewall-cmd --permanent --zone=public --set-target=DROP   # or default (REJECT)\nfirewall-cmd --reload\nfirewall-cmd --set-default-zone=public",
+					"nftables": "# in /etc/nftables.conf set the input chain to:\n#   type filter hook input priority 0; policy drop;\n# and allow established, lo and ssh first:\n#   ct state established,related accept; iif lo accept; tcp dport { " + strings.Join(sshPorts(e), ", ") + " } accept\nnft -f /etc/nftables.conf",
+					"iptables": "iptables -A INPUT -i lo -j ACCEPT\niptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\n" + sshAllow(e, "iptables -A INPUT -p tcp --dport %s -j ACCEPT   # SSH") + "iptables -P INPUT DROP",
 				}[s.Tool]
 				return fail(d...).WithFix(fix)
 			},
@@ -325,7 +335,7 @@ func firewallChecks() []C {
 				fix := map[string]string{
 					"ufw":      "sed -i 's/^IPV6=.*/IPV6=yes/' /etc/default/ufw && ufw reload",
 					"nftables": "# use 'table inet filter' instead of 'table ip filter' in /etc/nftables.conf",
-					"iptables": "ip6tables -A INPUT -i lo -j ACCEPT\nip6tables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\nip6tables -A INPUT -p tcp --dport 22 -j ACCEPT\nip6tables -A INPUT -p ipv6-icmp -j ACCEPT\nip6tables -P INPUT DROP",
+					"iptables": "ip6tables -A INPUT -i lo -j ACCEPT\nip6tables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\n" + sshAllow(e, "ip6tables -A INPUT -p tcp --dport %s -j ACCEPT   # SSH") + "ip6tables -A INPUT -p ipv6-icmp -j ACCEPT\nip6tables -P INPUT DROP",
 				}[s.Tool]
 				return fail(s.IPv6Detail).WithFix(fix)
 			},

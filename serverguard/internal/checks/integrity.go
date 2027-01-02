@@ -124,7 +124,7 @@ func integrityChecks() []C {
 							if strings.Contains(l, "Jail list") {
 								d = append(d, strings.TrimSpace(strings.TrimLeft(l, "`|- ")))
 								if !strings.Contains(l, "ssh") && sshInstalled(e) {
-									return warn(append(d, "no sshd jail enabled")...).WithFix("printf '[sshd]\\nenabled = true\\nmaxretry = 5\\nbantime = 1h\\n' > /etc/fail2ban/jail.d/sshd.local && systemctl restart fail2ban")
+									return warn(append(d, "no sshd jail enabled")...).WithFix("printf '[sshd]\\nenabled = true\\nport = " + strings.Join(sshPorts(e), ",") + "\\nmaxretry = 5\\nbantime = 1h\\n' > /etc/fail2ban/jail.d/sshd.local && systemctl restart fail2ban")
 								}
 							}
 						}
@@ -136,7 +136,7 @@ func integrityChecks() []C {
 						return pass(s.name + " is running")
 					}
 				}
-				return fail("no fail2ban, CrowdSec or sshguard running").WithFix(e.Install("fail2ban", "fail2ban") + "   # RHEL: from EPEL\nprintf '[sshd]\\nenabled = true\\nmaxretry = 5\\nbantime = 1h\\n' > /etc/fail2ban/jail.d/sshd.local\nsystemctl enable --now fail2ban")
+				return fail("no fail2ban, CrowdSec or sshguard running").WithFix(e.Install("fail2ban", "fail2ban") + "   # RHEL: from EPEL\nprintf '[sshd]\\nenabled = true\\nport = " + strings.Join(sshPorts(e), ",") + "\\nmaxretry = 5\\nbantime = 1h\\n' > /etc/fail2ban/jail.d/sshd.local\nsystemctl enable --now fail2ban")
 			},
 		},
 		{

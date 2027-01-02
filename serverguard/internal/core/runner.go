@@ -9,7 +9,7 @@ import (
 )
 
 // Version of the tool.
-const Version = "1.1.0"
+const Version = "1.2.0"
 
 // OSInfo is parsed from /etc/os-release.
 type OSInfo struct {

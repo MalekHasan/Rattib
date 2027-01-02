@@ -4,6 +4,7 @@ package checks
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -254,6 +255,112 @@ func TestUniqueIDs(t *testing.T) {
 		seen[c.ID] = true
 		if c.Title == "" || c.Rationale == "" || c.Run == nil || core.CategoryIndex(c.Category) == len(core.Categories) {
 			t.Errorf("%s: incomplete definition", c.ID)
+		}
+	}
+}
+
+// Suggested commands are pasted into a root shell: a file that any user can
+// create must not be able to put a command of its own in there.
+func TestSuggestedCommandsQuoteHostileNames(t *testing.T) {
+	for in, want := range map[string]string{
+		"/usr/bin/bash": "/usr/bin/bash", "/tmp/a b": "'/tmp/a b'", "/tmp/$(id)/bash": "'/tmp/$(id)/bash'",
+		"/tmp/`id`": "'/tmp/`id`'", "/tmp/it's": `'/tmp/it'\''s'`, "": "''", "/tmp/a;id": "'/tmp/a;id'", "/tmp/a\nid": "'/tmp/a\nid'",
+	} {
+		if got := core.ShellQuote(in); got != want {
+			t.Errorf("ShellQuote(%q) = %s, want %s", in, got, want)
+		}
+	}
+
+	dir := t.TempDir()
+	tree := baseTree()
+	tree["tmp/$(touch PWNED)/bash"] = "x"
+	tree["home/$(touch PWNED)/.rhosts"] = "x"
+	tree["etc/passwd"] += "eve:x:1001:1001::/home/$(touch PWNED):/bin/bash\n"
+	writeTree(t, dir, tree)
+	if err := os.Chmod(filepath.Join(dir, "tmp/$(touch PWNED)/bash"), 0755|os.ModeSetuid); err != nil {
+		t.Fatal(err)
+	}
+	r := runAll(t, dir)
+	for _, id := range []string{"FILE-07", "ACC-17", "ACC-18"} {
+		if r[id].Status != core.StatusFail || !strings.Contains(r[id].Remediation, "PWNED") {
+			t.Fatalf("%s does not mention the file: %+v", id, r[id])
+		}
+	}
+	// the real test: a shell runs every suggestion, with the commands themselves taken out
+	sh := t.TempDir()
+	for id, f := range r {
+		if !strings.Contains(f.Remediation, "PWNED") {
+			continue
+		}
+		script := "chmod() { :; }; chown() { :; }; rm() { :; }\n" + f.Remediation + "\n"
+		cmd := exec.Command("/bin/sh", "-c", script)
+		cmd.Dir = sh
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Errorf("%s: %v %s", id, err, out)
+		}
+		if _, err := os.Stat(filepath.Join(sh, "PWNED")); err == nil {
+			t.Fatalf("%s: the suggested fix ran a command from a file name:\n%s", id, f.Remediation)
+		}
+	}
+}
+
+// A firewall that only lets port 22 in, on a server whose SSH is elsewhere, locks its owner out.
+func TestFirewallFixesKeepTheRealSSHPort(t *testing.T) {
+	t.Setenv("SSH_CONNECTION", "")
+	ports := func(conf string, more map[string]string) []string {
+		dir := t.TempDir()
+		tree := baseTree()
+		tree["etc/ssh/sshd_config"] = conf
+		for k, v := range more {
+			tree[k] = v
+		}
+		writeTree(t, dir, tree)
+		return sshPorts(core.NewTestEnv(dir))
+	}
+	for _, c := range []struct {
+		conf string
+		more map[string]string
+		want string
+	}{
+		{"PermitRootLogin no\n", nil, "22"},
+		{"Port 2222\n", nil, "2222"},
+		{"Port 2222\nPort 22\n", nil, "22 2222"},
+		{"ListenAddress 10.0.0.1:2200\nListenAddress [::1]:2201\nListenAddress 10.0.0.1\n", nil, "2200 2201"},
+		{"Include /etc/ssh/sshd_config.d/*.conf\n", map[string]string{"etc/ssh/sshd_config.d/port.conf": "Port 4422\n"}, "4422"},
+		{"Port nonsense\nPort 99999\n", nil, "22"},
+	} {
+		if got := strings.Join(ports(c.conf, c.more), " "); got != c.want {
+			t.Errorf("%q: ports %q, want %q", c.conf, got, c.want)
+		}
+	}
+	// the port somebody is connected through stays open, whatever listens there
+	dropbear := core.NewTestEnv(t.TempDir())
+	dropbear.SSHPort = 2222
+	if got := sshPorts(dropbear); len(got) != 1 || got[0] != "2222" {
+		t.Errorf("another SSH server on port 2222: ports %q", got)
+	}
+
+	for family, os := range map[string]string{
+		"debian": "ID=ubuntu\nID_LIKE=debian\nVERSION_ID=\"24.04\"\n",
+		"rhel":   "ID=rocky\nID_LIKE=\"rhel centos fedora\"\nVERSION_ID=\"9.4\"\n",
+	} {
+		dir := t.TempDir()
+		tree := baseTree()
+		tree["etc/os-release"] = os
+		tree["etc/ssh/sshd_config"] = "Port 2222\n"
+		writeTree(t, dir, tree)
+		r := runAll(t, dir)
+		for _, id := range []string{"FW-01", "INT-03"} {
+			fix := r[id].Remediation
+			if !strings.Contains(fix, "2222") || strings.Contains(fix, "OpenSSH") || strings.Contains(fix, "service=ssh") {
+				t.Errorf("%s %s: does not keep port 2222 open:\n%s", family, id, fix)
+			}
+		}
+		// the port is opened before the firewall starts
+		fix := r["FW-01"].Remediation
+		start := strings.Index(fix, map[string]string{"debian": "ufw enable", "rhel": "systemctl enable --now firewalld"}[family])
+		if open := strings.Index(fix, "2222"); start < 0 || open > start {
+			t.Errorf("%s: port opened after the firewall starts:\n%s", family, fix)
 		}
 	}
 }

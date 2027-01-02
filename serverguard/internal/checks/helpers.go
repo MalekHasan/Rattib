@@ -91,10 +91,10 @@ func checkPerms(e *E, specs []permSpec) (bad, good, fixes []string) {
 			if !grpOK {
 				g = groups[0]
 			}
-			fixes = append(fixes, fmt.Sprintf("chown %s:%s %s", owners[0], g, s.Path))
+			fixes = append(fixes, fmt.Sprintf("chown %s:%s %s", owners[0], g, core.ShellQuote(s.Path)))
 		}
 		if !modeOK {
-			fixes = append(fixes, fmt.Sprintf("chmod %s %s", core.Octal(fi.Mode&s.MaxMode), s.Path))
+			fixes = append(fixes, fmt.Sprintf("chmod %s %s", core.Octal(fi.Mode&s.MaxMode), core.ShellQuote(s.Path)))
 		}
 	}
 	return

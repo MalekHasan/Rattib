@@ -56,6 +56,10 @@ Behaviour:
 CI / automation:
   -fail-under N       exit 1 if the score is below N
   -fail-on SEV        exit 1 if any check of severity >= SEV fails
+  -progress           report progress on stderr for the calling program: SGPROGRESS <done> <total> <next>
+  -stop-with-stdin    stop as soon as standard input closes (for running over SSH)
+  -ssh-port N         the port you are connected through: suggested firewall rules keep it open
+                      (without sudo it is known from SSH_CONNECTION)
 
 Categories: %s
 
@@ -108,6 +112,9 @@ func run() int {
 		failOn    = fs.String("fail-on", "", "")
 		version   = fs.Bool("version", false, "")
 		winSnap   = fs.String("windows-snapshot", "", "")
+		lines     = fs.Bool("progress", false, "")
+		stopStdin = fs.Bool("stop-with-stdin", false, "")
+		sshPort   = fs.Int("ssh-port", 0, "")
 	)
 	fs.BoolVar(verbose, "v", false, "")
 	fs.BoolVar(quiet, "q", false, "")
@@ -120,6 +127,9 @@ func run() int {
 	if *version {
 		fmt.Println("serverguard", core.Version)
 		return 0
+	}
+	if *stopStdin {
+		stopWithStdin()
 	}
 	pal := report.Palette{On: !*noColor && os.Getenv("NO_COLOR") == "" && os.Getenv("TERM") != "dumb" && isTTY(os.Stdout)}
 	if *winSnap != "" {
@@ -178,6 +188,7 @@ func run() int {
 		return 2
 	}
 	env := core.NewEnv(*root)
+	env.SSHPort = *sshPort
 	env.SkipFSScan = *noScan
 	env.FSScanBudget = *scanTO
 	env.CmdTimeout = *cmdTO
@@ -187,7 +198,9 @@ func run() int {
 	}
 
 	var progress core.Progress
-	if isTTY(os.Stderr) {
+	if *lines {
+		progress = func(done, total int, c core.Check) { progressLine(done, total, c.Title) }
+	} else if isTTY(os.Stderr) {
 		progress = func(done, total int, c core.Check) {
 			if done == total {
 				fmt.Fprint(os.Stderr, "\r\x1b[2K")

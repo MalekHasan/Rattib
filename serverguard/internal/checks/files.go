@@ -287,7 +287,7 @@ func fileChecks() []C {
 				d := []string{fmt.Sprintf("%d SUID/SGID files found", len(s.SUID)), scanNote(s)}
 				if len(danger) > 0 {
 					return fail(append(append([]string{"DANGEROUS SUID/SGID (root backdoor): " + strings.Join(danger, ", ")}, d...), core.Truncate(unknown, 15)...)...).
-						WithFix("chmod u-s,g-s " + strings.Join(danger, " ") + "\n# then investigate how the bit was set (possible compromise)")
+						WithFix("chmod u-s,g-s " + strings.Join(core.ShellQuoteAll(danger), " ") + "\n# then investigate how the bit was set (possible compromise)")
 				}
 				if len(unknown) > 0 {
 					return warn(append(append([]string{"review these non-standard SUID/SGID files:"}, core.Truncate(unknown, 20)...), d...)...).

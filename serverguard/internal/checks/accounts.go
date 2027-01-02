@@ -556,11 +556,11 @@ func accountChecks() []C {
 					n++
 					if fi.UID != uint32(u.UID) {
 						bad = append(bad, fmt.Sprintf("%s: owned by %s, not %s", u.Home, e.UserName(fi.UID), u.Name))
-						fixes = append(fixes, fmt.Sprintf("chown %s %s", u.Name, u.Home))
+						fixes = append(fixes, fmt.Sprintf("chown %s %s", core.ShellQuote(u.Name), core.ShellQuote(u.Home)))
 					}
 					if fi.Mode&0027 != 0 {
 						bad = append(bad, fmt.Sprintf("%s: mode %s", u.Home, core.Octal(fi.Mode)))
-						fixes = append(fixes, "chmod 0750 "+u.Home)
+						fixes = append(fixes, "chmod 0750 "+core.ShellQuote(u.Home))
 					}
 				}
 				if len(bad) > 0 {
@@ -587,17 +587,17 @@ func accountChecks() []C {
 							p := u.Home + "/" + f
 							if e.Exists(p) {
 								bad = append(bad, p+" exists")
-								fixes = append(fixes, "rm -i "+p)
+								fixes = append(fixes, "rm -i "+core.ShellQuote(p))
 							}
 						}
 						if fi, err := e.Stat(u.Home + "/.ssh"); err == nil && fi.Mode&0077 != 0 {
 							bad = append(bad, fmt.Sprintf("%s/.ssh: mode %s", u.Home, core.Octal(fi.Mode)))
-							fixes = append(fixes, "chmod 0700 "+u.Home+"/.ssh")
+							fixes = append(fixes, "chmod 0700 "+core.ShellQuote(u.Home+"/.ssh"))
 						}
 						for _, k := range []string{"/.ssh/authorized_keys", "/.ssh/authorized_keys2"} {
 							if fi, err := e.Stat(u.Home + k); err == nil && fi.Mode&0022 != 0 {
 								bad = append(bad, fmt.Sprintf("%s%s: mode %s (writable by others)", u.Home, k, core.Octal(fi.Mode)))
-								fixes = append(fixes, "chmod 0600 "+u.Home+k)
+								fixes = append(fixes, "chmod 0600 "+core.ShellQuote(u.Home+k))
 							}
 						}
 					}
