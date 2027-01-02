@@ -1403,12 +1403,15 @@ fn rec_script() {
     let mut l = vec![if win { tx("# رتّب — سكربت تنظيف. راجعه قبل ما تشغّله في PowerShell.").to_string() } else { "#!/bin/sh\n# Rattib cleanup script - review before running.".into() }];
     for r in &list {
         l.push(String::new());
-        l.push(format!("# {} — {}", r["title"].as_str().unwrap_or(""), fmt_size(r["size"].as_u64().unwrap_or(0))));
+        // (the marks that keep a Latin name in place on the screen have no business in a script)
+        let title = r["title"].as_str().unwrap_or("").replace(['\u{2066}', '\u{2069}'], "");
+        l.push(format!("# {title} — {}", fmt_size(r["size"].as_u64().unwrap_or(0))));
         if r["action"] == "recycle" {
             l.push("Clear-RecycleBin -Force -ErrorAction SilentlyContinue".into());
             continue;
         }
         if r["id"] == "hiberfil" {
+            // a command that runs as it is, not a sentence: nothing invisible may stand in front of it
             l.push(tx("powercfg /hibernate off   # بحتاج PowerShell كمسؤول").into());
             continue;
         }
@@ -1863,12 +1866,12 @@ fn junk_meta(id: &str) -> (&'static str, &'static str) {
         "recycle" => (tx("سلة المحذوفات"), tx("الملفات اللي حذفتها لسا هون وحاجزة مساحة. بعد التفريغ ما فيك ترجّعها.")),
         "temp" => (tx("الملفات المؤقتة للبرامج"), tx("ملفات بتعملها البرامج وبتنساها. آمنة للحذف، والملفات المستخدمة هلق بنتخطاها.")),
         "wintemp" => (tx("ملفات ويندوز المؤقتة"), tx("ملفات مؤقتة للنظام نفسه.")),
-        "browser" => (tx("كاش المتصفحات"), tx("Chrome وEdge وBrave وFirefox وOpera. ما بيمسح كلمات السر ولا السجل ولا تسجيل الدخول.")),
+        "browser" => (tx("كاش المتصفحات"), tx("\u{2066}Chrome\u{2069} وEdge وBrave وFirefox وOpera. ما بيمسح كلمات السر ولا السجل ولا تسجيل الدخول.")),
         "update" if !cfg!(windows) => (tx("حزم البرامج المنزّلة"), tx("ملفات التثبيت اللي نزّلها مدير الحزم (apt أو dnf أو pacman) وخلص منها. بتنزل من جديد إذا لزمت.")),
         "update" => (tx("ملفات تحديثات ويندوز المنزّلة"), tx("تحديثات تنزّلت وتثبّتت. ويندوز بينزّلها من جديد إذا احتاجها.")),
         "dumps" => (tx("تقارير الأعطال"), tx("ملفات بتنعمل لما برنامج أو النظام يعلّق. ما إلها فايدة للمستخدم العادي.")),
-        "apps" => (tx("كاش التطبيقات"), tx("Spotify وDiscord وTeams وSlack وVS Code وكاش كرت الشاشة. بيرجع ينبني لحاله.")),
-        "dev" => (tx("كاش أدوات البرمجة"), tx("npm وpip وyarn وNuGet وGradle وCargo. بينزل من جديد وقت الحاجة.")),
+        "apps" => (tx("كاش التطبيقات"), tx("\u{2066}Spotify\u{2069} وDiscord وTeams وSlack وVS Code وكاش كرت الشاشة. بيرجع ينبني لحاله.")),
+        "dev" => (tx("كاش أدوات البرمجة"), tx("\u{2066}npm\u{2069} وpip وyarn وNuGet وGradle وCargo. بينزل من جديد وقت الحاجة.")),
         _ => ("", ""),
     }
 }

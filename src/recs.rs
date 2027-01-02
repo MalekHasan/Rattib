@@ -392,7 +392,7 @@ pub fn compute(ix: &Index, dupes: Option<&[(u64, Vec<u32>)]>) -> Vec<Rec> {
         ("browser", tx("كاش المتصفحات"), tx("Chrome، Edge، Brave، Firefox، Opera")),
         ("update", tx("تحديثات ويندوز المنزّلة"), ""),
         ("dumps", tx("تقارير الأعطال"), tx("CrashDumps، WER، Minidump")),
-        ("apps", tx("كاش التطبيقات"), tx("Spotify، Discord، Teams، Slack، كرت الشاشة")),
+        ("apps", tx("كاش التطبيقات"), tx("\u{2066}Spotify\u{2069}، \u{2066}Discord\u{2069}، \u{2066}Teams\u{2069}، \u{2066}Slack\u{2069}، كرت الشاشة")),
     ] {
         let (t, admin) = cat(id);
         let mut rec = Rec::new(id, "safe", title, sub);
@@ -448,7 +448,7 @@ pub fn compute(ix: &Index, dupes: Option<&[(u64, Vec<u32>)]>) -> Vec<Rec> {
     let mut installer_set: HashSet<u32> = HashSet::new();
     if let Some(dl) = ix.find_dir(&downloads) {
         let dr = &ix.dirs[dl as usize];
-        let mut rec = Rec::new("installers", "review", tx("ملفات تثبيت ومضغوطات بالتنزيلات"), tx("~\\Downloads · أقدم من شهر"));
+        let mut rec = Rec::new("installers", "review", tx("ملفات تثبيت ومضغوطات بالتنزيلات"), tx("\u{2066}~\\Downloads\u{2069} · أقدم من شهر"));
         for f in dr.file_start..dr.file_sub_end {
             let fr = &ix.files[f as usize];
             let c = category(&fr.name);
@@ -487,7 +487,7 @@ pub fn compute(ix: &Index, dupes: Option<&[(u64, Vec<u32>)]>) -> Vec<Rec> {
         recs.push(rec);
     }
     {
-        let mut rec = Rec::new("node_modules", "review", tx("node_modules بمشاريع نايمة"), tx("مشاريع ما انلمست من 3 شهور — بترجع بـ npm install"));
+        let mut rec = Rec::new("node_modules", "review", tx("\u{2066}node_modules\u{2069} بمشاريع نايمة"), tx("مشاريع ما انلمست من 3 شهور — بترجع بـ npm install"));
         for (nm, proj) in &nms {
             if *proj == NONE {
                 continue;
@@ -517,7 +517,7 @@ pub fn compute(ix: &Index, dupes: Option<&[(u64, Vec<u32>)]>) -> Vec<Rec> {
     let review_paths: [(&'static str, &str, &str, Vec<Target>); 4] = [
         (
             "android",
-            tx("Android SDK والمحاكيات"),
+            tx("\u{2066}Android SDK\u{2069} والمحاكيات"),
             "",
             dirs(&[l(r"Android\Sdk"), hj(".android/avd"), hj("Android/Sdk")]),
         ),
@@ -581,7 +581,7 @@ pub fn compute(ix: &Index, dupes: Option<&[(u64, Vec<u32>)]>) -> Vec<Rec> {
             recs.push(rec);
         }
         if let Some(d) = ix.find_child_dir(root, "Windows.old") {
-            let mut rec = Rec::new("winold", "review", tx("نسخة ويندوز القديمة"), tx("Windows.old — بتنحذف من إعدادات التخزين"));
+            let mut rec = Rec::new("winold", "review", tx("نسخة ويندوز القديمة"), tx("\u{2066}Windows.old\u{2069} — بتنحذف من إعدادات التخزين"));
             rec.size = ix.dirs[d as usize].size;
             rec.count = ix.dirs[d as usize].nfiles;
             rec.dir_ids.push(d);

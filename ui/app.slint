@@ -3447,7 +3447,7 @@ component SetServer inherits VerticalLayout {
             Text { x: 10px; width: parent.width - 20px; text: S.rc-server; font-family: Theme.mono; font-size: 11px; color: Theme.muted; vertical-alignment: center; overflow: elide; horizontal-alignment: left; }
         }
     }
-    Input { height: 40px; ltr: true; icon: "net"; placeholder: @tr("rattib://… الصق رمز السيرفر هون"); text <=> S.rc-server-edit; accepted => { Api.rc-save-server(); } }
+    Input { height: 40px; ltr: true; icon: "net"; placeholder: @tr("\u{2066}rattib://…\u{2069} الصق رمز السيرفر هون"); text <=> S.rc-server-edit; accepted => { Api.rc-save-server(); } }
     HorizontalLayout {
         alignment: end;
         spacing: 8px;
