@@ -1,6 +1,6 @@
 [package]
 name = "rattib"
-version = "1.2.0"
+version = "1.3.0"
 edition = "2021"
 description = "Rattib - fast disk search and cleanup for Windows (native Slint UI)"
 
@@ -46,6 +46,11 @@ alacritty_terminal = { version = "0.26", default-features = false }
 fontdue = "0.9"
 serde = { version = "1", features = ["derive"] }
 base64 = "0.22"
+# the program that checks a server's security travels packed inside Rattib (build.rs)
+flate2 = "1"
+
+[build-dependencies]
+flate2 = "1"
 
 [features]
 # Dev tool: render every screen to PNG without a display (RATTIB_SHOTS=<dir>).

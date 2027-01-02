@@ -2542,6 +2542,15 @@ fn wire(w: &AppWindow) {
     api.on_fe_cancel(sshui::fe_cancel);
     api.on_fl_rename(sshui::fl_rename);
     api.on_fl_delete(sshui::fl_delete);
+    api.on_guard_open(sshui::guard::open);
+    api.on_guard_here(sshui::guard::here);
+    api.on_gd_start(sshui::guard::start);
+    api.on_gd_stop(sshui::guard::stop);
+    api.on_gd_new(sshui::guard::again);
+    api.on_gd_tab(sshui::guard::pick_kind);
+    api.on_gd_area(sshui::guard::pick_area);
+    api.on_gd_toggle(sshui::guard::toggle);
+    api.on_gd_save(sshui::guard::save);
     api.on_ssh_key(sshui::key);
     api.on_ssh_mouse(sshui::mouse);
     api.on_ssh_wheel(sshui::wheel);
@@ -2920,6 +2929,16 @@ mod shots {
         });
     }
 
+    /// The wheel turns over (x, y).
+    fn scroll(x: f32, y: f32, dy: f32) {
+        point(x, y);
+        WIN.with(|w| {
+            let w = w.borrow();
+            let win = w.as_ref().unwrap();
+            win.window().dispatch_event(slint::platform::WindowEvent::PointerScrolled { position: slint::LogicalPosition::new(x, y), delta_x: 0.0, delta_y: dy });
+        });
+    }
+
     /// Size of the pictures in physical pixels: RATTIB_SHOT_W × RATTIB_SHOT_H are logical.
     fn shot_px() -> (u32, u32) {
         let s = shot_scale();
@@ -3060,10 +3079,20 @@ mod shots {
                 s.set_fe_open(true);
             })),
             (400, Box::new({ let d = dir.clone(); move || shot(&d.join("20d_ssh_file_open.png")) })),
+            (100, Box::new(|| ui().unwrap().global::<S>().set_fe_open(false))),
+            // the security check: before it starts, halfway, the report, and what is under it
+            (100, Box::new(|| sshui::guard::show(1))),
+            (400, Box::new({ let d = dir.clone(); move || shot(&d.join("20e_guard_ready.png")) })),
+            (100, Box::new(|| sshui::guard::show(2))),
+            (400, Box::new({ let d = dir.clone(); move || shot(&d.join("20f_guard_running.png")) })),
+            (100, Box::new(|| sshui::guard::show(3))),
+            (400, Box::new({ let d = dir.clone(); move || shot(&d.join("20g_guard_report.png")) })),
+            (100, Box::new(|| scroll(env_num("RATTIB_SHOT_W", 1440.0) * 0.4, env_num("RATTIB_SHOT_H", 900.0) * 0.6, -480.0))),
+            (700, Box::new({ let d = dir.clone(); move || shot(&d.join("20h_guard_list.png")) })),
             (100, Box::new(|| {
+                sshui::close(9);
                 let w = ui().unwrap();
                 let s = w.global::<S>();
-                s.set_fe_open(false);
                 s.set_ssh_active(0);
                 s.set_ssh_kind(0);
             })),

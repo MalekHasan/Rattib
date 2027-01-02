@@ -1,0 +1,3144 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+# The Arabic of ServerGuard's texts, as Rattib shows them: areas, checks (title, then why it
+# matters), and what a check found. In the last part {} stands for a name or a number.
+# "go test ./..." says which are missing.
+
+# ---------------------------------------------------------------- Linux: areas
+
+msgid "Firewall"
+msgstr "الجدار الناري"
+
+msgid "SSH Server"
+msgstr "سيرفر SSH"
+
+msgid "Accounts & Authentication"
+msgstr "الحسابات والدخول"
+
+msgid "File Permissions"
+msgstr "صلاحيات الملفات"
+
+msgid "Kernel Hardening"
+msgstr "تحصين النواة"
+
+msgid "Network Stack & Exposure"
+msgstr "الشبكة والمنافذ"
+
+msgid "Filesystems & Partitions"
+msgstr "الأقسام وأنظمة الملفات"
+
+msgid "Patch Management"
+msgstr "التحديثات"
+
+msgid "Logging, Auditing & Time"
+msgstr "السجلات والمراقبة والوقت"
+
+msgid "Mandatory Access Control"
+msgstr "حصر الخدمات"
+
+msgid "Services"
+msgstr "الخدمات"
+
+msgid "Intrusion Detection & Integrity"
+msgstr "كشف الاختراق والتلاعب"
+
+msgid "Boot Security"
+msgstr "أمان الإقلاع"
+
+msgid "Scheduled Jobs"
+msgstr "المهام المجدولة"
+
+msgid "Containers"
+msgstr "الحاويات (Docker)"
+
+msgid "Crypto, Banners & Misc"
+msgstr "التشفير ومتفرقات"
+
+# ---------------------------------------------------------------- Linux: checks
+
+#. FW-01
+msgid "A host-based firewall is active"
+msgstr "في جدار ناري شغّال على السيرفر نفسه"
+
+msgid "Without a host firewall every listening service is reachable from the network. Defence-in-depth requires host filtering even behind perimeter/cloud firewalls."
+msgstr "بدون جدار ناري، كل خدمة شغّالة على السيرفر أي حدا بالشبكة بيقدر يوصلها. ولازم يكون موجود حتى لو في جدار قدّام السيرفر أو عند شركة الاستضافة."
+
+#. FW-02
+msgid "Firewall default inbound policy is deny/drop"
+msgstr "الجدار بيمنع كل شي داخل إلا اللي سمحت فيه"
+
+msgid "A default-deny policy ensures only explicitly allowed services are reachable (allow-list model)."
+msgstr "لما يكون الأصل هو المنع، ما بينفتح للناس إلا الخدمات اللي إنت قررت تفتحها."
+
+#. FW-03
+msgid "IPv6 traffic is filtered as well"
+msgstr "الجدار بيفلتر IPv6 كمان"
+
+msgid "Hosts often have IPv6 addresses enabled by default; an IPv4-only firewall leaves every service open over IPv6."
+msgstr "كثير سيرفرات عندها عنوان IPv6 شغّال وصاحبها ما بيعرف. إذا الجدار بيفلتر IPv4 بس، كل الخدمات بتضل مفتوحة من IPv6."
+
+#. FW-04
+msgid "Firewall rules persist across reboots"
+msgstr "قواعد الجدار بتضل بعد إعادة التشغيل"
+
+msgid "Rules that are not loaded at boot silently disappear after the next reboot or kernel update."
+msgstr "القواعد اللي ما بتنحمّل مع الإقلاع بتختفي بدون ما حدا ينتبه، مع أول إعادة تشغيل أو تحديث للنواة."
+
+#. FW-05
+msgid "Only one firewall manager is in use"
+msgstr "برنامج واحد بس بيدير الجدار"
+
+msgid "Running ufw and firewalld (or firewalld and a hand-made nftables config) together produces conflicting, unpredictable rule sets."
+msgstr "لما يشتغل ufw و firewalld مع بعض (أو firewalld مع إعدادات nftables يدوية) بتتضارب القواعد، وما بتعرف شو المسموح فعلاً."
+
+#. FW-06
+msgid "Outbound (egress) traffic is restricted"
+msgstr "الاتصالات الطالعة من السيرفر مضبوطة"
+
+msgid "Large organisations restrict egress so a compromised host cannot freely reach command-and-control servers or exfiltrate data. Usually enforced at the perimeter; verify one layer does it."
+msgstr "إذا انخترق السيرفر، ضبط الاتصالات الطالعة بيصعّب على المخترق يسرّب بياناتك أو يستلم أوامر من برّا. عادة بينعمل بالجدار اللي قدّام الشبكة: المهم وحدة من الطبقات تعمله."
+
+#. SSH-01
+msgid "Direct root login over SSH is disabled"
+msgstr "دخول root المباشر عبر SSH مسكّر"
+
+msgid "Admins must log in as named users and escalate with sudo, giving accountability and removing the most-attacked account name."
+msgstr "كل مدير لازم يدخل باسمه ويستعمل sudo: هيك بتعرف مين عمل شو، وبتشيل أكثر اسم بيهاجموه الناس."
+
+#. SSH-02
+msgid "SSH password authentication is disabled (keys only)"
+msgstr "الدخول بكلمة سر عبر SSH مسكّر (مفاتيح بس)"
+
+msgid "Password logins are exposed to brute-force and credential-stuffing; public-key (or certificate/MFA) authentication is the enterprise standard."
+msgstr "كلمات السر بتنخمّن وبتنسرق، وفي برامج بتجرّب ملايين منها على كل سيرفر. المفتاح ما بينخمّن."
+
+#. SSH-03
+msgid "Keyboard-interactive / challenge-response auth is disabled"
+msgstr "الدخول التفاعلي (keyboard-interactive) مسكّر"
+
+msgid "Keyboard-interactive via PAM re-enables password prompts even when PasswordAuthentication is 'no' (unless deliberately used for MFA)."
+msgstr "هالطريقة بترجّع تسأل عن كلمة السر عن طريق PAM حتى لو سكّرت PasswordAuthentication، إلا إذا بتستعملها عن قصد للتحقق بخطوتين."
+
+#. SSH-04
+msgid "SSH does not allow empty passwords"
+msgstr "SSH ما بيقبل كلمة سر فاضية"
+
+msgid "Accounts with empty passwords would be reachable remotely without any credential."
+msgstr "أي حساب كلمة سره فاضية بيصير أي حدا بيقدر يدخله من بعيد بدون ولا إشي."
+
+#. SSH-05
+msgid "SSH MaxAuthTries is 4 or less"
+msgstr "محاولات الدخول بالاتصال الواحد 4 أو أقل"
+
+msgid "Limits password/key guesses per connection and makes brute force noisy."
+msgstr "بيحدّد كم مرة حدا بيقدر يجرّب كلمة سر أو مفتاح بالاتصال الواحد، وبيخلّي هجوم التخمين واضح بالسجلات."
+
+#. SSH-06
+msgid "SSH X11 forwarding is disabled"
+msgstr "تمرير الشاشة X11 مسكّر"
+
+msgid "X11 forwarding lets a compromised server attack the admin's desktop session; servers do not need it."
+msgstr "إذا انخترق السيرفر، هالميزة بتخلّيه يهاجم سطح المكتب تبع المدير اللي داخل عليه. والسيرفرات ما بتحتاجها."
+
+#. SSH-07
+msgid "SSH TCP/agent forwarding and tunnelling are disabled"
+msgstr "تمرير المنافذ والمفاتيح عبر SSH مسكّر"
+
+msgid "Forwarding turns the server into a pivot point into internal networks."
+msgstr "التمرير بيخلّي السيرفر جسر لشبكتك الداخلية إذا وقع بإيد حدا."
+
+#. SSH-08
+msgid "Idle SSH sessions are terminated"
+msgstr "جلسات SSH المنسية بتسكّر لحالها"
+
+msgid "Abandoned sessions on unlocked admin workstations are a common takeover vector. CIS: ClientAliveInterval ≤ 900 (15 min) with ClientAliveCountMax ≤ 3."
+msgstr "جلسة مفتوحة على جهاز مش مقفول هي طريقة سهلة لحدا يستلم السيرفر. المطلوب: تسكير بعد 15 دقيقة بالكثير (ClientAliveInterval لحد 900 و ClientAliveCountMax لحد 3)."
+
+#. SSH-09
+msgid "SSH LoginGraceTime is 60 seconds or less"
+msgstr "مهلة تسجيل الدخول دقيقة أو أقل"
+
+msgid "Shortens the window for unauthenticated connections and reduces DoS exposure."
+msgstr "بيقصّر الوقت اللي بيضل فيه اتصال مفتوح بدون ما حدا يسجّل دخول، وبيصعّب إغراق السيرفر باتصالات."
+
+#. SSH-10
+msgid "Weak SSH ciphers, MACs and key-exchange algorithms are disabled"
+msgstr "خوارزميات التشفير الضعيفة بـ SSH مسكّرة"
+
+msgid "CBC ciphers, MD5/SHA-1 MACs and SHA-1 Diffie-Hellman are deprecated and flagged by every compliance scanner (PCI-DSS, ssh-audit, Qualys)."
+msgstr "تشفير CBC و MD5 و SHA-1 صاروا قدام وضعاف، وأي أداة تدقيق (PCI-DSS، ssh-audit، Qualys) بتسجّلهم مخالفة."
+
+#. SSH-11
+msgid "SSH access is limited to specific users or groups"
+msgstr "الدخول عبر SSH محصور بمستخدمين أو مجموعات معيّنة"
+
+msgid "AllowGroups/AllowUsers ensures only intended administrators can log in, even if another account gets a key or password."
+msgstr "لما تحدد مين مسموح إله يدخل (AllowGroups أو AllowUsers)، أي حساب ثاني ما بيدخل حتى لو صار معه مفتاح أو كلمة سر."
+
+#. SSH-12
+msgid "SSH pre-login warning banner is configured"
+msgstr "في رسالة تحذير قبل الدخول عبر SSH"
+
+msgid "A legal 'authorised use only' banner is required by most corporate and regulatory policies."
+msgstr "أغلب سياسات الشركات والجهات الرقابية بتطلب رسالة «للمصرّح لهم فقط» قبل الدخول."
+
+#. SSH-13
+msgid "SSH LogLevel is INFO or VERBOSE"
+msgstr "سجلات SSH على مستوى INFO أو VERBOSE"
+
+msgid "VERBOSE logs the key fingerprint used for each login, which incident responders rely on."
+msgstr "مستوى VERBOSE بيسجّل بصمة المفتاح اللي دخل كل مرة، وهاد أول شي بيدوّر عليه اللي بيحقق باختراق."
+
+#. SSH-14
+msgid "SSH MaxStartups and MaxSessions are limited"
+msgstr "عدد الاتصالات والجلسات بـ SSH محدود"
+
+msgid "Limits unauthenticated connection floods and per-connection session multiplexing."
+msgstr "بيمنع حدا يغرق السيرفر باتصالات قبل ما يسجّل دخول، أو يفتح جلسات كثير على اتصال واحد."
+
+#. SSH-15
+msgid "Host-based and rhosts authentication are disabled"
+msgstr "الدخول بالثقة بين الأجهزة (rhosts) مسكّر"
+
+msgid "Legacy trust-relationship authentication lets one compromised host log into others without credentials."
+msgstr "طريقة قديمة بتخلّي جهاز يدخل على غيره بدون كلمة سر: إذا انخترق واحد، بينفتحوا كلهم."
+
+#. SSH-16
+msgid "Users cannot set environment options for sshd"
+msgstr "المستخدمين ما بيقدروا يغيّروا متغيرات بيئة sshd"
+
+msgid "PermitUserEnvironment can be abused to bypass restrictions (e.g. LD_PRELOAD)."
+msgstr "خيار PermitUserEnvironment ممكن ينستعمل لتجاوز القيود (مثلاً عن طريق LD_PRELOAD)."
+
+#. SSH-17
+msgid "SSH uses PAM"
+msgstr "SSH بيستعمل PAM"
+
+msgid "PAM enforces account lockout, password expiry and session limits for SSH logins."
+msgstr "PAM هو اللي بيطبّق قفل الحساب بعد المحاولات الغلط، وانتهاء كلمة السر، وحدود الجلسات، على الداخلين عبر SSH."
+
+#. SSH-18
+msgid "SSH daemon config and host private keys are protected"
+msgstr "إعدادات SSH ومفاتيح السيرفر الخاصة محمية"
+
+msgid "Readable host private keys allow server impersonation (MITM); a writable sshd_config allows backdoors."
+msgstr "اللي بيقدر يقرا مفتاح السيرفر الخاص بيقدر ينتحل شخصيته، واللي بيقدر يعدّل sshd_config بيقدر يعمل باب خلفي."
+
+#. SSH-19
+msgid "No weak (DSA or short RSA) SSH host keys"
+msgstr "مفاتيح السيرفر قوية (بدون DSA أو RSA قصير)"
+
+msgid "DSA keys and RSA keys below 3072 bits fall short of current NIST guidance."
+msgstr "مفاتيح DSA، ومفاتيح RSA تحت 3072 بت، أضعف من اللي بتوصي فيه NIST اليوم."
+
+#. ACC-01
+msgid "Only root has UID 0"
+msgstr "root هو الوحيد اللي رقمه 0"
+
+msgid "Any additional UID 0 account is a full root backdoor that bypasses sudo logging."
+msgstr "أي حساب ثاني رقمه (UID) صفر هو root كامل بس باسم ثاني: باب خلفي ما بيبيّن بسجلات sudo."
+
+#. ACC-02
+msgid "No account has an empty password"
+msgstr "ما في حساب بدون كلمة سر"
+
+msgid "An empty password lets anyone log in on the console or via su."
+msgstr "حساب كلمة سره فاضية بيدخله أي حدا من شاشة السيرفر أو بالأمر su."
+
+#. ACC-03
+msgid "Passwords are shadowed (not stored in /etc/passwd)"
+msgstr "كلمات السر مخزّنة بـ shadow مش بـ passwd"
+
+msgid "/etc/passwd is world-readable; hashes stored there can be cracked offline by any user."
+msgstr "ملف /etc/passwd أي مستخدم بيقراه. إذا البصمات محطوطة فيه، أي حدا بيقدر ياخدها ويكسرها على مهله."
+
+#. ACC-04
+msgid "Password maximum age is 365 days or less"
+msgstr "كلمات السر بتنتهي خلال سنة بالكثير"
+
+msgid "Forces periodic rotation of passwords that may have leaked (CIS: ≤ 365 days)."
+msgstr "كلمة السر اللي تسرّبت بدون ما تعرف بتبطّل تنفع بعد ما تتغيّر. معيار CIS بيطلب 365 يوم أو أقل."
+
+#. ACC-05
+msgid "Password minimum age and expiry warning are set"
+msgstr "في أقل مدة لكلمة السر وتنبيه قبل ما تنتهي"
+
+msgid "PASS_MIN_DAYS ≥ 1 prevents instantly cycling back to an old password; PASS_WARN_AGE ≥ 7 warns users in time."
+msgstr "أقل مدة يوم بتمنع حدا يلف ويرجع لكلمته القديمة بنفس اللحظة، والتنبيه قبل 7 أيام بيعطي الناس وقت يغيّروها."
+
+#. ACC-06
+msgid "Strong password hashing (SHA-512 / yescrypt) is used"
+msgstr "كلمات السر مخزّنة بتشفير قوي (SHA-512 أو yescrypt)"
+
+msgid "MD5 and DES crypt hashes can be cracked in minutes with commodity GPUs."
+msgstr "بصمات MD5 و DES بتنكسر بدقايق على كرت شاشة عادي."
+
+#. ACC-07
+msgid "Password complexity is enforced (pwquality, min length ≥ 14)"
+msgstr "كلمات السر لازم تكون قوية (14 حرف أو أكثر)"
+
+msgid "Enterprise password policies (CIS, NIST 800-63B) require long passwords and dictionary checks."
+msgstr "سياسات الشركات (CIS و NIST) بتطلب كلمات سر طويلة ومش من القاموس."
+
+#. ACC-08
+msgid "Accounts are locked after repeated failed logins"
+msgstr "الحساب بينقفل بعد كذا محاولة غلط"
+
+msgid "pam_faillock stops online password guessing against local accounts (CIS: deny ≤ 5, unlock_time ≥ 900s)."
+msgstr "pam_faillock بيوقّف تخمين كلمات السر على حسابات السيرفر. المطلوب: قفل بعد 5 محاولات بالكثير، لربع ساعة على الأقل."
+
+#. ACC-09
+msgid "Password reuse is restricted (remember ≥ 5)"
+msgstr "ما بينفع ترجع لآخر 5 كلمات سر"
+
+msgid "Prevents users from rotating back to a previously compromised password."
+msgstr "بيمنع حدا يرجع لكلمة سر قديمة ممكن تكون تسرّبت."
+
+#. ACC-10
+msgid "Default umask is 027 or more restrictive"
+msgstr "الملفات الجديدة ما بيقراها الكل (umask 027)"
+
+msgid "A permissive umask (022) makes every new file readable by all users."
+msgstr "مع umask 022 كل ملف جديد بيصير أي مستخدم على السيرفر بيقدر يقراه."
+
+#. ACC-11
+msgid "Idle shell sessions time out (TMOUT ≤ 900)"
+msgstr "جلسات التيرمنال المنسية بتسكّر بعد ربع ساعة"
+
+msgid "Automatically logs out unattended shells, including root shells."
+msgstr "بيطلّع الجلسات اللي ما حدا قاعد عليها، وخصوصاً جلسات root."
+
+#. ACC-12
+msgid "System accounts cannot log in interactively"
+msgstr "حسابات الخدمات ما بتقدر تفتح تيرمنال"
+
+msgid "Service accounts (www-data, mysql, …) with a real shell can be abused for interactive access after a service compromise."
+msgstr "حسابات متل www-data و mysql إذا إلها shell حقيقي، اللي بيخترق الخدمة بيقدر يدخل السيرفر ويشتغل براحته."
+
+#. ACC-13
+msgid "sudo uses a pseudo-terminal and keeps its own log"
+msgstr "sudo إله سجل خاص وبيشتغل بتيرمنال معزول"
+
+msgid "use_pty prevents background processes escaping the sudo session; a sudo logfile gives an audit trail of privileged commands."
+msgstr "خيار use_pty بيمنع برنامج يضل شغّال بعد ما يخلص sudo، وملف السجل بيورجيك كل أمر انعمل بصلاحيات root ومين عمله."
+
+#. ACC-14
+msgid "sudo always requires re-authentication (no NOPASSWD / !authenticate)"
+msgstr "sudo بيطلب كلمة السر دايماً (بدون NOPASSWD)"
+
+msgid "Password-less sudo turns any stolen session or SSH key directly into root."
+msgstr "إذا sudo ما بيسأل عن كلمة سر، أي جلسة أو مفتاح SSH بينسرق بيصير root على طول."
+
+#. ACC-15
+msgid "Access to su is restricted to an admin group (pam_wheel)"
+msgstr "الأمر su محصور بمجموعة المدراء"
+
+msgid "Without pam_wheel any user who learns the root password can become root via su."
+msgstr "بدون pam_wheel، أي مستخدم بيعرف كلمة سر root بيقدر يصير root بالأمر su."
+
+#. ACC-16
+msgid "Inactive accounts are locked automatically (INACTIVE ≤ 30)"
+msgstr "الحسابات المهجورة بتنقفل لحالها"
+
+msgid "Accounts of people who left keep working forever if the password is never used again."
+msgstr "حساب واحد ترك الشغل بيضل شغّال للأبد إذا ما في قفل تلقائي. المطلوب: قفل بعد 30 يوم أو أقل من انتهاء كلمة السر."
+
+#. ACC-17
+msgid "User home directories are private (≤ 0750) and owned by their users"
+msgstr "مجلدات المستخدمين خاصة فيهم"
+
+msgid "World- or group-readable homes leak SSH keys, history files and credentials."
+msgstr "إذا المجلد بيقراه غير صاحبه، بتتسرّب منه مفاتيح SSH وسجل الأوامر وكلمات سر."
+
+#. ACC-18
+msgid "No dangerous dot-files; SSH key files are private"
+msgstr "ما في ملفات مخفية خطيرة، وملفات مفاتيح SSH خاصة"
+
+msgid ".rhosts/.shosts allow password-less trust, .netrc stores clear-text passwords; writable authorized_keys allows key injection."
+msgstr "ملفات rhosts بتسمح بالدخول بدون كلمة سر، و netrc بيخزّن كلمات سر مكشوفة، وملف authorized_keys المفتوح بيخلّي حدا يضيف مفتاحه."
+
+#. ACC-19
+msgid "No duplicate user names, UIDs or GIDs"
+msgstr "ما في أسماء أو أرقام مستخدمين مكررة"
+
+msgid "Duplicate IDs give two accounts the same file access and break auditing."
+msgstr "رقمين متل بعض يعني حسابين إلهم نفس الملفات، وما بتعرف من السجلات مين فيهم عمل الإشي."
+
+#. ACC-20
+msgid "Multi-factor authentication is configured for remote/admin access"
+msgstr "في تحقق بخطوتين لدخول المدراء"
+
+msgid "Large organisations require MFA (TOTP, FIDO2/U2F, Duo, or short-lived SSH certificates from an SSO-backed CA) for privileged access."
+msgstr "الشركات الكبيرة بتطلب خطوة ثانية غير كلمة السر (تطبيق أكواد، مفتاح FIDO2، Duo، أو شهادات SSH قصيرة العمر) لأي دخول بصلاحيات."
+
+#. ACC-21
+msgid "Inventory: accounts with administrative rights"
+msgstr "جرد: الحسابات اللي معها صلاحيات إدارية"
+
+msgid "Review periodically that only current administrators hold sudo/wheel/docker/lxd membership."
+msgstr "راجعها كل فترة، وتأكد إنه ما ضل بـ sudo أو wheel أو docker إلا المدراء الحاليين."
+
+#. FILE-01
+msgid "/etc/passwd and /etc/group have correct permissions"
+msgstr "صلاحيات /etc/passwd و /etc/group مضبوطة"
+
+msgid "Writable account databases allow creating UID 0 users."
+msgstr "اللي بيقدر يكتب بقاعدة الحسابات بيقدر يضيف لحاله حساب root."
+
+#. FILE-02
+msgid "/etc/shadow and /etc/gshadow are not readable by users"
+msgstr "المستخدمين ما بيقدروا يقروا /etc/shadow"
+
+msgid "Readable password hashes can be cracked offline."
+msgstr "بصمات كلمات السر إذا انقرت، بتنكسر برّا السيرفر بدون ما حدا ينتبه."
+
+#. FILE-03
+msgid "sudoers files are protected"
+msgstr "ملفات sudoers محمية"
+
+msgid "Anyone who can edit sudoers can grant themselves root."
+msgstr "اللي بيقدر يعدّل sudoers بيقدر يعطي حاله صلاحيات root."
+
+#. FILE-04
+msgid "No world-writable files"
+msgstr "ما في ملفات أي حدا بيقدر يعدّلها"
+
+msgid "Any user can modify world-writable files — a classic path to privilege escalation (e.g. writable scripts run by root)."
+msgstr "ملف بيكتب فيه أي مستخدم هو طريق معروف لصلاحيات root، مثلاً سكربت بيشغّله root كل ليلة."
+
+#. FILE-05
+msgid "World-writable directories have the sticky bit"
+msgstr "المجلدات المشتركة عليها حماية sticky"
+
+msgid "Without the sticky bit users can delete or replace other users' files in shared directories."
+msgstr "بدونها أي مستخدم بيقدر يمسح أو يبدّل ملفات غيره بالمجلد المشترك."
+
+#. FILE-06
+msgid "No unowned files or directories"
+msgstr "ما في ملفات بدون صاحب"
+
+msgid "Files without a valid owner are left behind by deleted accounts and would be inherited by a future user with the same UID."
+msgstr "بتكون باقية من حسابات انحذفت، وأول حساب جديد بياخد نفس الرقم بيصير صاحبها."
+
+#. FILE-07
+msgid "No unexpected SUID/SGID executables"
+msgstr "ما في برامج غريبة بتشتغل بصلاحيات root (SUID)"
+
+msgid "SUID binaries run as their owner (usually root). Shells, interpreters or editors with SUID are instant root backdoors (GTFOBins)."
+msgstr "برنامج SUID بيشتغل بصلاحيات صاحبه، وغالباً هو root. إذا كان shell أو محرر أو لغة برمجة، فهو باب خلفي جاهز."
+
+#. KRN-01
+msgid "Full address-space layout randomisation (ASLR) is enabled"
+msgstr "عشوائية الذاكرة (ASLR) شغّالة كاملة"
+
+msgid "ASLR makes memory-corruption exploits unreliable; value 2 also randomises the heap."
+msgstr "بتخلّي ثغرات الذاكرة صعبة الاستغلال لأنه المهاجم ما بيعرف وين كل شي. القيمة 2 هي الكاملة."
+
+#. KRN-02
+msgid "Core dumps are restricted"
+msgstr "ملفات انهيار البرامج (core dumps) ممنوعة"
+
+msgid "Core dumps of privileged processes can contain password hashes, keys and session tokens."
+msgstr "لما برنامج حساس ينهار، الملف اللي بيتركه ممكن يكون فيه كلمات سر ومفاتيح."
+
+#. KRN-03
+msgid "Kernel pointers and kernel log are hidden from unprivileged users"
+msgstr "عناوين النواة وسجلها مخفيين عن المستخدمين"
+
+msgid "Leaked kernel addresses (kptr_restrict) and dmesg output help attackers defeat KASLR and craft kernel exploits."
+msgstr "هالمعلومات بتساعد المهاجم يبني ثغرة على النواة ويتخطّى حمايتها."
+
+#. KRN-04
+msgid "ptrace is restricted (Yama ptrace_scope ≥ 1)"
+msgstr "برنامج ما بيقدر يتجسس على برنامج ثاني (ptrace)"
+
+msgid "Prevents a compromised process from attaching to other processes of the same user to steal secrets (e.g. ssh-agent, browsers)."
+msgstr "بدونها، برنامج مخترق بيقدر يفتح ذاكرة برامج نفس المستخدم ويسرق منها أسرار، متل مفاتيح ssh-agent."
+
+#. KRN-05
+msgid "Hard-link and symlink protections are enabled"
+msgstr "حماية الروابط الرمزية والصلبة شغّالة"
+
+msgid "Blocks classic /tmp race-condition attacks that trick root into following attacker links."
+msgstr "بتوقّف حيلة قديمة بمجلد /tmp: مهاجم بيعمل رابط، و root بيكتب على ملف ما كان قاصده."
+
+#. KRN-06
+msgid "Unprivileged eBPF is disabled and the BPF JIT is hardened"
+msgstr "eBPF ممنوع عن المستخدمين العاديين"
+
+msgid "Unprivileged eBPF has been the source of many local privilege-escalation CVEs."
+msgstr "كان سبب كثير ثغرات خلّت مستخدم عادي يصير root."
+
+#. KRN-07
+msgid "Magic SysRq key is disabled"
+msgstr "مفاتيح SysRq السحرية مسكّرة"
+
+msgid "SysRq lets anyone with console/serial access reboot the machine or dump memory without authentication."
+msgstr "بتخلّي أي حدا قاعد على شاشة السيرفر يعيد تشغيله أو يسحب ذاكرته بدون تسجيل دخول."
+
+#. KRN-08
+msgid "Performance events are restricted (perf_event_paranoid ≥ 2)"
+msgstr "قياسات الأداء (perf) محصورة"
+
+msgid "perf_event access by unprivileged users exposes kernel side channels."
+msgstr "لما تكون مفتوحة لكل المستخدمين، بتكشف معلومات عن النواة بتنفع المهاجم."
+
+#. KRN-09
+msgid "Uncommon filesystem kernel modules are disabled"
+msgstr "أنظمة ملفات نادرة معطّلة بالنواة"
+
+msgid "Reducing loadable filesystem drivers shrinks the kernel attack surface (malicious USB/disk images)."
+msgstr "كل ما قلّت أنواع الأقراص اللي بتفهمها النواة، قلّت الطرق اللي فلاشة أو صورة قرص خبيثة بتدخل منها."
+
+#. KRN-10
+msgid "Uncommon network protocol modules are disabled"
+msgstr "بروتوكولات شبكة نادرة معطّلة"
+
+msgid "DCCP, SCTP, RDS and TIPC are rarely used and have had remotely exploitable kernel bugs."
+msgstr "بروتوكولات DCCP و SCTP و RDS و TIPC نادراً ما حدا بيستعملها، وطلع فيها ثغرات بتشتغل من بعيد."
+
+#. KRN-11
+msgid "USB mass-storage is disabled"
+msgstr "تخزين USB معطّل"
+
+msgid "Prevents data exfiltration and malware introduction via USB drives in the data centre."
+msgstr "بيمنع حدا يشبك فلاشة على السيرفر ليسحب بيانات أو يدخّل برنامج خبيث."
+
+#. NET-01
+msgid "IP forwarding is disabled (host is not a router)"
+msgstr "السيرفر ما بيمرّر حركة الشبكة (مش راوتر)"
+
+msgid "A server that forwards packets can be used to bypass network segmentation."
+msgstr "سيرفر بيمرّر الحركة ممكن ينستعمل لتخطّي العزل بين الشبكات."
+
+#. NET-02
+msgid "ICMP redirects are not accepted"
+msgstr "رسائل تحويل المسار (ICMP redirect) مرفوضة"
+
+msgid "Forged ICMP redirects let an attacker on the LAN reroute the server's traffic through themselves (MITM)."
+msgstr "رسالة مزوّرة من نفس الشبكة بتخلّي حركة السيرفر تمر من عند المهاجم."
+
+#. NET-03
+msgid "Sending ICMP redirects is disabled"
+msgstr "السيرفر ما بيبعت رسائل تحويل المسار"
+
+msgid "Only routers should send redirects; a compromised host could use them to redirect neighbours."
+msgstr "هاي شغلة الراوتر بس. سيرفر مخترق ممكن يحوّل فيها حركة جيرانه."
+
+#. NET-04
+msgid "Source-routed packets are rejected"
+msgstr "الحزم اللي بتحدد طريقها مرفوضة"
+
+msgid "Source routing lets an attacker specify the return path, bypassing filtering."
+msgstr "هالنوع بيخلّي المهاجم يختار طريق الرجوع ويتخطّى الفلترة."
+
+#. NET-05
+msgid "Reverse-path filtering (anti-spoofing) is enabled"
+msgstr "فلترة العناوين المزوّرة شغّالة"
+
+msgid "rp_filter drops packets with spoofed source addresses."
+msgstr "خيار rp_filter بيرمي الحزم اللي عنوان المرسل فيها مزوّر."
+
+#. NET-06
+msgid "TCP SYN cookies are enabled"
+msgstr "حماية SYN cookies شغّالة"
+
+msgid "Keeps the server reachable during SYN-flood denial-of-service attacks."
+msgstr "بتخلّي السيرفر يضل يرد وهو عم ينغرق بطلبات اتصال وهمية."
+
+#. NET-07
+msgid "Suspicious (martian) packets are logged"
+msgstr "الحزم المشبوهة بتتسجّل"
+
+msgid "Logging impossible source addresses helps detect spoofing and misrouting."
+msgstr "تسجيل العناوين المستحيلة بيساعدك تكشف التزوير والأخطاء بالشبكة."
+
+#. NET-08
+msgid "Broadcast ICMP and bogus ICMP errors are ignored"
+msgstr "رسائل ICMP الجماعية والمضروبة مهملة"
+
+msgid "Prevents Smurf amplification attacks and log flooding."
+msgstr "بتمنع استعمال سيرفرك بهجوم تضخيم (Smurf)، وبتمنع إغراق السجلات."
+
+#. NET-09
+msgid "IPv6 router advertisements are not accepted"
+msgstr "إعلانات راوتر IPv6 مرفوضة"
+
+msgid "Rogue RAs on the LAN can hijack the server's default route over IPv6."
+msgstr "جهاز خبيث على نفس الشبكة بيقدر يعلن عن حاله راوتر، وياخد كل حركة IPv6."
+
+#. NET-10
+msgid "Inventory: services listening on network interfaces"
+msgstr "جرد: الخدمات المفتوحة على الشبكة"
+
+msgid "Every listening port is attack surface. Review that each one is required and restricted by the firewall."
+msgstr "كل منفذ مفتوح هو مدخل محتمل. تأكد إنه كل واحد لازم، وإنه الجدار مضبوط عليه."
+
+#. NET-11
+msgid "Databases, caches and admin APIs are not exposed on all interfaces"
+msgstr "قواعد البيانات ولوحات التحكم مش مفتوحة للعالم"
+
+msgid "Redis, MongoDB, Elasticsearch, Docker API, etcd, etc. listening on 0.0.0.0 are the #1 cause of mass data breaches and ransomware on Linux servers. Bind them to localhost or a private interface."
+msgstr "سيرفرات Redis و MongoDB و Elasticsearch و Docker API المفتوحة على كل العناوين هي أكبر سبب لتسريب البيانات وفيروسات الفدية على Linux. خلّيها تستقبل من السيرفر نفسه أو من الشبكة الداخلية بس."
+
+#. NET-12
+msgid "No wireless interfaces are active"
+msgstr "ما في شبكة لاسلكية شغّالة"
+
+msgid "Servers should not have Wi-Fi; an active wireless NIC can bridge the server to an uncontrolled network."
+msgstr "السيرفر ما لازم يكون عليه واي فاي: ممكن يوصله بشبكة ما إنت مسيطر عليها."
+
+#. FS-01
+msgid "/tmp is a separate filesystem"
+msgstr "مجلد /tmp على قسم لحاله"
+
+msgid "A separate /tmp prevents users filling the root filesystem and allows nosuid/noexec restrictions."
+msgstr "بيمنع حدا يعبّي القرص الأساسي، وبيسمحلك تمنع تشغيل البرامج منه."
+
+#. FS-02
+msgid "/tmp is mounted nodev,nosuid,noexec"
+msgstr "مجلد /tmp ما بتشتغل منه برامج"
+
+msgid "Attackers commonly drop and execute payloads in /tmp; noexec/nosuid stop many of them."
+msgstr "المهاجمين عادة بينزّلوا برامجهم بـ /tmp وبيشغّلوها منه. خيارات noexec و nosuid بتوقّف كثير منها."
+
+#. FS-03
+msgid "/dev/shm is mounted nodev,nosuid,noexec"
+msgstr "مجلد /dev/shm ما بتشتغل منه برامج"
+
+msgid "/dev/shm is world-writable shared memory; fileless malware uses it to run payloads."
+msgstr "ذاكرة مشتركة أي حدا بيكتب فيها، وبرامج خبيثة بتستعملها لتشتغل بدون ما تترك ملف على القرص."
+
+#. FS-04
+msgid "/var/tmp is separate and mounted nodev,nosuid,noexec"
+msgstr "مجلد /var/tmp لحاله وما بتشتغل منه برامج"
+
+msgid "/var/tmp is world-writable and survives reboots, making it a popular persistence location."
+msgstr "أي حدا بيكتب فيه وبيضل بعد إعادة التشغيل، عشان هيك المهاجمين بيحبوه ليضلّوا موجودين."
+
+#. FS-05
+msgid "/home is mounted nodev (and nosuid)"
+msgstr "قسم /home ممنوع فيه ملفات الأجهزة و SUID"
+
+msgid "Users must not be able to create device files or SUID binaries in their home directories."
+msgstr "المستخدم ما لازم يقدر يعمل بمجلده ملف جهاز أو برنامج بيشتغل بصلاحيات غيره."
+
+#. FS-06
+msgid "/var, /var/log and /var/log/audit are separate filesystems"
+msgstr "مجلدات /var والسجلات على أقسام لحالها"
+
+msgid "Keeps runaway logs or attackers flooding logs from filling the root filesystem and stopping auditing."
+msgstr "إذا كبرت السجلات فجأة، أو حدا أغرقها، ما بيمتلي القرص الأساسي وما بتوقف المراقبة."
+
+#. FS-07
+msgid "Automounting of removable media (autofs) is disabled"
+msgstr "الفلاشات ما بتنشبك لحالها (autofs)"
+
+msgid "Automount lets anyone with physical access mount USB media."
+msgstr "الشبك التلقائي بيخلّي أي حدا واصل للسيرفر بإيده يشبك USB."
+
+#. FS-08
+msgid "Data at rest is encrypted (LUKS/dm-crypt)"
+msgstr "البيانات على القرص مشفّرة"
+
+msgid "Disk encryption protects data on decommissioned disks, stolen hardware and snapshots. In clouds, provider-managed volume encryption (EBS/Azure Disk/GCE CMEK) is an accepted alternative."
+msgstr "بيحمي بياناتك إذا انسرق القرص أو انرمى أو تسرّبت نسخة منه. على الكلاود، تشفير المزوّد (متل EBS) بيكفي."
+
+#. UPD-01
+msgid "No pending security updates"
+msgstr "ما في تحديثات أمنية ناقصة"
+
+msgid "Unpatched known vulnerabilities are the most common way servers are compromised. Enterprises patch critical CVEs within days (often 7–14 days SLA)."
+msgstr "الثغرات المعروفة اللي ما إلها تحديث مثبّت هي أكثر طريقة بتنخترق فيها السيرفرات. الشركات بتثبّت الحرج منها خلال أيام."
+
+#. UPD-02
+msgid "Security updates are applied automatically or by a patch-management agent"
+msgstr "التحديثات الأمنية بتتثبّت لحالها"
+
+msgid "Manual patching does not scale; enterprises use unattended-upgrades/dnf-automatic or central tools (Satellite, Landscape, SUSE Manager, AWS SSM, Azure Update Manager)."
+msgstr "التحديث اليدوي بينتسى. استعمل unattended-upgrades أو dnf-automatic، أو أداة مركزية إذا عندك كذا سيرفر."
+
+#. UPD-03
+msgid "The system is running the latest installed kernel (no reboot pending)"
+msgstr "السيرفر شغّال على آخر نواة مثبّتة"
+
+msgid "Kernel and glibc fixes are only effective after a reboot; a pending reboot means known vulnerabilities are still live."
+msgstr "تحديث النواة ما بيشتغل إلا بعد إعادة التشغيل. لحد ما تعيده، الثغرة لسا مفتوحة."
+
+#. UPD-04
+msgid "Package signature verification is enforced"
+msgstr "التحقق من توقيع الحزم شغّال"
+
+msgid "Disabled GPG checks or 'trusted=yes' repositories let a network attacker or a compromised mirror install malicious packages."
+msgstr "إذا كان مسكّر، مهاجم على الشبكة أو مستودع مخترق بيقدر يثبّت عندك حزمة خبيثة."
+
+#. UPD-05
+msgid "The operating system release is still supported by its vendor"
+msgstr "نسخة النظام لسا مدعومة"
+
+msgid "End-of-life releases no longer receive security fixes; every new CVE stays open forever."
+msgstr "بعد ما ينتهي الدعم ما بتطلع تحديثات أمنية، وكل ثغرة جديدة بتضل مفتوحة للأبد."
+
+#. LOG-01
+msgid "auditd is installed and running"
+msgstr "نظام المراقبة auditd مثبّت وشغّال"
+
+msgid "The Linux audit framework records security-relevant events (logins, privilege use, file tampering) needed for forensics and compliance (PCI-DSS 10, SOX, ISO 27001)."
+msgstr "بيسجّل الأحداث المهمة (الدخول، استعمال الصلاحيات، اللعب بالملفات)، وبدونه ما بتقدر تعرف شو صار بعد اختراق."
+
+#. LOG-02
+msgid "Auditing starts at boot (audit=1, adequate backlog)"
+msgstr "المراقبة بتبدأ مع الإقلاع"
+
+msgid "Without audit=1 processes started before auditd are not auditable; a small backlog drops events under load."
+msgstr "بدون audit=1، البرامج اللي اشتغلت قبل auditd ما بتتسجّل. وإذا الطابور صغير بتضيع أحداث وقت الضغط."
+
+#. LOG-03
+msgid "Audit rules cover the key security events"
+msgstr "قواعد المراقبة بتغطي الأحداث المهمة"
+
+msgid "auditd without rules records almost nothing. CIS/STIG require rules for identity changes, sudoers, logins, time, permission changes, module loading and privileged commands."
+msgstr "auditd بدون قواعد ما بيسجّل تقريباً ولا إشي. لازم قواعد لتغيير الحسابات و sudo والدخول والوقت والصلاحيات وتحميل وحدات النواة."
+
+#. LOG-04
+msgid "Audit logs are retained and disk-full is handled"
+msgstr "سجلات المراقبة بتنحفظ، والقرص الممتلي محسوب حسابه"
+
+msgid "Default rotation silently deletes old audit evidence; when the disk fills auditing must not stop silently."
+msgstr "الإعداد الأصلي بيمسح الأدلة القديمة بدون ما يحكي، ولما يمتلي القرص ممكن توقف المراقبة بصمت."
+
+#. LOG-05
+msgid "A system logging service is active with persistent logs"
+msgstr "في خدمة سجلات شغّالة وبتحفظ على القرص"
+
+msgid "Logs must survive reboots for incident investigation; volatile journald storage loses everything at reboot."
+msgstr "السجلات لازم تضل بعد إعادة التشغيل. إذا journald بيخزّن بالذاكرة بس، بيضيع كل شي."
+
+#. LOG-06
+msgid "Logs are forwarded to a central log server / SIEM"
+msgstr "السجلات بتنبعت لسيرفر مركزي"
+
+msgid "Attackers with root delete local logs. Enterprises ship logs in near real-time to a SIEM (Splunk, Elastic, Sentinel, QRadar, Wazuh) for detection and tamper-proof retention."
+msgstr "اللي بياخد صلاحيات root أول شي بيعمله إنه يمسح السجلات. لما تكون منها نسخة برّا السيرفر، ما بيقدر يوصلها."
+
+#. LOG-07
+msgid "Log files are not writable or readable by unprivileged users"
+msgstr "المستخدمين ما بيقروا ولا بيعدّلوا السجلات"
+
+msgid "World-readable auth logs leak usernames and mistyped passwords; writable logs can be falsified."
+msgstr "سجلات الدخول بتكشف أسماء المستخدمين، وأحياناً كلمات سر انكتبت بالغلط مكان الاسم. وإذا بتتعدّل، ما بتقدر تثق فيها."
+
+#. LOG-08
+msgid "Log rotation is configured"
+msgstr "السجلات بتتدوّر (logrotate)"
+
+msgid "Without rotation logs fill the disk and can stop services or auditing."
+msgstr "بدونها السجلات بتعبّي القرص وبتوقّف خدمات السيرفر."
+
+#. LOG-09
+msgid "Time is synchronised (chrony / timesyncd / ntpd)"
+msgstr "الوقت متزامن"
+
+msgid "Accurate time is essential for log correlation across systems, Kerberos and TLS certificate validation."
+msgstr "الوقت الدقيق ضروري لتقارن السجلات بين السيرفرات، وللشهادات ولـ Kerberos."
+
+#. MAC-01
+msgid "A mandatory access control system (SELinux/AppArmor) is enforcing"
+msgstr "SELinux أو AppArmor شغّال وبيمنع"
+
+msgid "MAC confines services so that a compromised web server or database cannot read the rest of the system — a standard control in RHEL/Ubuntu enterprise baselines."
+msgstr "بيحصر كل خدمة بملفاتها: إذا انخترق خادم الويب، ما بيقدر يقرا باقي السيرفر."
+
+#. MAC-02
+msgid "MAC is enabled persistently and not disabled on the kernel command line"
+msgstr "SELinux / AppArmor بيضل شغّال بعد الإقلاع"
+
+msgid "A runtime-only setting is lost at reboot; selinux=0 / apparmor=0 boot options silently switch protection off."
+msgstr "تفعيل مؤقت بيروح مع إعادة التشغيل، وخيارات إقلاع متل selinux=0 بتطفّي الحماية بصمت."
+
+#. MAC-03
+msgid "No services run unconfined / in complain mode"
+msgstr "ما في خدمات شغّالة بدون حصر"
+
+msgid "Profiles in complain mode (AppArmor) or unconfined_service_t processes (SELinux) get no protection."
+msgstr "الخدمات اللي بوضع complain أو unconfined ما عليها حماية: بس بيتسجّل شو عملت."
+
+#. SRV-01
+msgid "Legacy clear-text services are not running (telnet, rsh, tftp, NIS, xinetd)"
+msgstr "خدمات قديمة غير مشفّرة مش شغّالة (telnet وأخواتها)"
+
+msgid "These protocols send credentials in clear text and have no modern authentication; they are banned by every enterprise baseline."
+msgstr "هالبروتوكولات بتبعت كلمة السر مكشوفة على الشبكة، وكل المعايير بتمنعها."
+
+#. SRV-02
+msgid "Unneeded network services are disabled"
+msgstr "الخدمات اللي مش لازمة مطفيّة"
+
+msgid "Every running daemon increases attack surface. Disable everything the server's role does not require (least functionality)."
+msgstr "كل خدمة شغّالة هي مدخل زيادة. طفّي أي شي السيرفر ما بيحتاجه لشغله."
+
+#. SRV-03
+msgid "Insecure client tools are not installed (telnet, rsh, talk, tftp)"
+msgstr "أدوات اتصال غير آمنة مش مثبّتة"
+
+msgid "Clear-text clients encourage insecure habits and are used by attackers for lateral movement."
+msgstr "أدوات متل telnet و rsh و tftp ما بتشفّر، والمهاجمين بيستعملوها لينتقلوا من سيرفر لسيرفر."
+
+#. SRV-04
+msgid "Mail transfer agent accepts connections from localhost only"
+msgstr "خادم البريد بيستقبل من السيرفر نفسه بس"
+
+msgid "An MTA listening on the network can be abused as an open relay or exploited remotely; servers only need local delivery/relay."
+msgstr "خادم بريد مفتوح على الشبكة ممكن ينستعمل لإرسال سبام أو ينخترق من بعيد. السيرفر العادي بده بس يبعت."
+
+#. SRV-05
+msgid "Ctrl-Alt-Del reboot is disabled"
+msgstr "إعادة التشغيل بـ Ctrl-Alt-Del مسكّرة"
+
+msgid "Prevents accidental or malicious reboot from the physical/virtual console."
+msgstr "بتمنع حدا يعيد تشغيل السيرفر من الشاشة، بالغلط أو عن قصد."
+
+#. SRV-06
+msgid "No graphical X server is installed"
+msgstr "ما في واجهة رسومية مثبّتة"
+
+msgid "Servers should not run a desktop stack; X11 adds a large attack surface."
+msgstr "السيرفر ما بيحتاج سطح مكتب، و X11 بيزيد كثير الأشياء اللي ممكن تنخترق."
+
+#. SRV-07
+msgid "systemd debug shell is not enabled"
+msgstr "شاشة الطوارئ debug-shell مسكّرة"
+
+msgid "debug-shell.service opens an unauthenticated root shell on tty9."
+msgstr "هالخدمة بتفتح root بدون كلمة سر على الشاشة رقم 9."
+
+#. SRV-08
+msgid "Prelink and automatic crash reporting (apport/abrt) are disabled"
+msgstr "إرسال تقارير الأعطال التلقائي مسكّر"
+
+msgid "Prelink breaks AIDE integrity checks; crash reporters can collect and upload memory containing secrets."
+msgstr "برامج متل apport ممكن تجمع وتبعت أجزاء من الذاكرة فيها أسرار، و prelink بيخرّب على AIDE فحص سلامة الملفات."
+
+#. INT-01
+msgid "File integrity monitoring (AIDE/Tripwire/Wazuh) is installed and initialised"
+msgstr "في برنامج بيراقب سلامة ملفات النظام"
+
+msgid "FIM detects tampering with binaries and configuration (rootkits, backdoored sshd). Required by PCI-DSS 11.5 and most enterprise baselines."
+msgstr "برامج متل AIDE و Wazuh بتكشف إذا حدا بدّل ملف من ملفات النظام أو حط باب خلفي. مطلوب بمعيار PCI-DSS."
+
+#. INT-02
+msgid "File integrity checks run on a schedule"
+msgstr "فحص سلامة الملفات مجدول"
+
+msgid "An integrity database is useless unless it is compared regularly and the results are reviewed."
+msgstr "قاعدة البصمات ما إلها فايدة إذا ما حدا قارن فيها كل فترة وشاف النتيجة."
+
+#. INT-03
+msgid "Brute-force protection (fail2ban / CrowdSec / sshguard) is active"
+msgstr "في حماية من تخمين كلمات السر (fail2ban)"
+
+msgid "Automatically bans IPs that repeatedly fail authentication, stopping the constant SSH/HTTP password spraying every Internet-facing host receives."
+msgstr "بيحظر لحاله أي عنوان بيغلط كثير بالدخول. أي سيرفر على الإنترنت بيوصله تخمين طول اليوم."
+
+#. INT-04
+msgid "An endpoint security (EDR/AV/HIDS) agent is running"
+msgstr "في برنامج حماية (EDR أو مضاد فيروسات) شغّال"
+
+msgid "Large organisations run EDR or HIDS on every server for malware detection, threat hunting and incident response."
+msgstr "الشركات بتشغّل على كل سيرفر برنامج بيكشف البرامج الخبيثة وبيساعد وقت الاختراق."
+
+#. INT-05
+msgid "A rootkit scanner is available (rkhunter / chkrootkit)"
+msgstr "في أداة لكشف الـ rootkits"
+
+msgid "Provides a second, independent check for known rootkits and suspicious system changes."
+msgstr "فحص ثاني مستقل عن البرامج اللي بتخبّي حالها وعن التغييرات المشبوهة."
+
+#. BOOT-01
+msgid "Bootloader (GRUB) is password protected"
+msgstr "برنامج الإقلاع GRUB عليه كلمة سر"
+
+msgid "Without a GRUB password anyone with console access (physical, iLO/iDRAC, hypervisor console) can edit boot parameters and get a root shell (init=/bin/bash)."
+msgstr "بدونها، أي حدا واصل لشاشة السيرفر (أو لوحة الاستضافة) بيقدر يعدّل الإقلاع ويفتح root بدون كلمة سر."
+
+#. BOOT-02
+msgid "Bootloader configuration is readable by root only"
+msgstr "إعدادات الإقلاع ما بيقراها إلا root"
+
+msgid "grub.cfg may contain the password hash and kernel security parameters; it must not be readable or writable by users."
+msgstr "ملف grub.cfg ممكن يكون فيه بصمة كلمة السر وإعدادات الحماية."
+
+#. BOOT-03
+msgid "Single-user / rescue mode requires the root password"
+msgstr "وضع الطوارئ بيطلب كلمة سر root"
+
+msgid "Rescue or emergency targets without sulogin give a root shell to anyone at the console."
+msgstr "بدونها، وضع الطوارئ بيعطي root لأي حدا واقف عند الشاشة."
+
+#. BOOT-04
+msgid "UEFI Secure Boot is enabled"
+msgstr "الإقلاع الآمن (Secure Boot) شغّال"
+
+msgid "Secure Boot ensures only signed bootloaders and kernels run, blocking bootkits and unsigned kernel modules."
+msgstr "ما بيخلّي يشتغل إلا برنامج إقلاع ونواة موقّعين، فبيوقّف البرامج الخبيثة اللي بتشتغل قبل النظام."
+
+#. CRON-01
+msgid "cron configuration files and directories are root-only"
+msgstr "ملفات cron ما بيعدّلها إلا root"
+
+msgid "Writable cron files let a user schedule commands that run as root (persistence and privilege escalation)."
+msgstr "إذا مستخدم بيقدر يكتب فيها، بيقدر يجدول أوامر بتشتغل بصلاحيات root."
+
+#. CRON-02
+msgid "cron and at are restricted to authorised users"
+msgstr "الجدولة محصورة بمستخدمين معيّنين"
+
+msgid "An allow-list (cron.allow / at.allow) stops ordinary and service accounts from creating scheduled jobs."
+msgstr "قائمة cron.allow بتمنع المستخدمين العاديين وحسابات الخدمات من إنهم يعملوا مهام مجدولة."
+
+#. CRON-03
+msgid "Inventory: scheduled jobs (cron, systemd timers)"
+msgstr "جرد: المهام المجدولة"
+
+msgid "Scheduled tasks are a favourite persistence mechanism. Review unknown jobs."
+msgstr "المهام المجدولة طريقة مفضّلة للمهاجم ليضل موجود. راجع أي مهمة ما بتعرفها."
+
+#. CTR-01
+msgid "Docker API is not exposed over TCP without TLS"
+msgstr "واجهة Docker مش مفتوحة على الشبكة بدون تشفير"
+
+msgid "An unauthenticated Docker API is equivalent to giving root on the host to anyone who can reach the port; it is mass-scanned by crypto-mining botnets."
+msgstr "اللي بيوصل لـ Docker API المفتوح بيصير root على السيرفر. وفي برامج بتدوّر عليه بكل الإنترنت لتعدين العملات."
+
+#. CTR-02
+msgid "Docker socket is restricted (≤ 0660 root:docker)"
+msgstr "ملف docker.sock محصور"
+
+msgid "Write access to /var/run/docker.sock is root access to the host."
+msgstr "اللي بيقدر يكتب على /var/run/docker.sock هو عملياً root."
+
+#. CTR-03
+msgid "Membership of the docker group is limited"
+msgstr "مجموعة docker فيها أقل عدد ممكن"
+
+msgid "Every member of the docker group is effectively root on the host without sudo logging; prefer rootless Docker/Podman or sudo."
+msgstr "كل عضو بمجموعة docker هو عملياً root، وبدون ما يبيّن بسجلات sudo."
+
+#. CTR-04
+msgid "No containers run privileged, with host namespaces or the Docker socket"
+msgstr "ما في حاويات شغّالة بصلاحيات كاملة"
+
+msgid "--privileged, --pid=host, --network=host or a mounted docker.sock let a compromised container take over the host."
+msgstr "حاوية بخيار --privileged، أو على شبكة السيرفر نفسه، أو معها docker.sock: إذا انخترقت، السيرفر كله بيروح."
+
+#. CTR-05
+msgid "Docker daemon hardening options are set"
+msgstr "خيارات تحصين Docker مفعّلة"
+
+msgid "no-new-privileges, disabled inter-container communication, user-namespace remapping and live-restore reduce the blast radius of a container compromise."
+msgstr "خيارات متل no-new-privileges وعزل الحاويات عن بعض بتقلّل الضرر إذا انخترقت وحدة منها."
+
+#. MISC-01
+msgid "Login banners exist and do not disclose OS details"
+msgstr "رسائل الدخول موجودة وما بتكشف نوع النظام"
+
+msgid "A legal warning banner is required by policy; banners showing OS/kernel versions help attackers pick exploits."
+msgstr "رسالة التحذير مطلوبة بأغلب السياسات. ولما تعرض اسم النظام ونسخته، بتسهّل على المهاجم يختار ثغرة."
+
+#. MISC-02
+msgid "System-wide TLS/crypto policy does not allow legacy protocols"
+msgstr "إعدادات TLS العامة ما بتسمح ببروتوكولات قديمة"
+
+msgid "TLS 1.0/1.1, SHA-1 signatures and small DH/RSA keys are prohibited by PCI-DSS and NIST; the system crypto policy governs OpenSSL, GnuTLS, SSH and Kerberos defaults."
+msgstr "نسخ TLS 1.0 و 1.1 وتواقيع SHA-1 ممنوعة بمعايير PCI-DSS و NIST. هالإعداد بيأثر على OpenSSL و SSH وغيرهم."
+
+#. MISC-03
+msgid "root's PATH contains no writable or relative directories"
+msgstr "مسار أوامر root (PATH) نظيف"
+
+msgid "A '.' or writable directory in root's PATH lets any user plant a trojan 'ls' or 'sudo' that root later runs."
+msgstr "إذا كان فيه مجلد أي حدا بيكتب فيه، بيقدر يحط أمر مزوّر باسم ls أو sudo، و root بيشغّله بإيده."
+
+#. MISC-04
+msgid "No compilers or build tools on the production server"
+msgstr "ما في أدوات برمجة على السيرفر"
+
+msgid "Attackers who get a shell often compile local exploits on the target. Hardened production builds ship without gcc/cc/make."
+msgstr "اللي بيدخل السيرفر كثير مرات بيترجم ثغرته عليه. بدون gcc و make شغله أصعب."
+
+# ---------------------------------------------------------------- Windows: areas
+
+msgid "Patch Management & Lifecycle"
+msgstr "التحديثات ودعم النسخة"
+
+msgid "Windows Firewall"
+msgstr "جدار ويندوز الناري"
+
+msgid "Accounts & Password Policy"
+msgstr "الحسابات وكلمات السر"
+
+msgid "User Rights Assignment"
+msgstr "صلاحيات المستخدمين"
+
+msgid "Credential Protection & UAC"
+msgstr "حماية بيانات الدخول و UAC"
+
+msgid "SMB & Network Protocols"
+msgstr "مشاركة الملفات والشبكة"
+
+msgid "Remote Access (RDP / WinRM)"
+msgstr "الدخول عن بعد (RDP / WinRM)"
+
+msgid "TLS & Cryptography"
+msgstr "التشفير و TLS"
+
+msgid "Audit Policy & Event Logs"
+msgstr "المراقبة وسجلات الأحداث"
+
+msgid "Antivirus / EDR"
+msgstr "مضاد الفيروسات و EDR"
+
+msgid "Services & Features"
+msgstr "الخدمات والميزات"
+
+msgid "System Hardening"
+msgstr "تحصين النظام"
+
+msgid "Domain Controller"
+msgstr "متحكم الدومين (DC)"
+
+# ---------------------------------------------------------------- Windows: checks
+
+#. UPD-01
+msgid "No missing security updates (Windows Update / WSUS)"
+msgstr "ما في تحديثات أمنية ناقصة (Windows Update / WSUS)"
+
+msgid "Missing security updates are the most exploited weakness on Windows servers (EternalBlue, PrintNightmare, Zerologon, ProxyShell). Enterprises patch critical updates within days."
+msgstr "التحديثات الناقصة هي أكثر نقطة ضعف بتنستغل على سيرفرات ويندوز (EternalBlue، PrintNightmare، Zerologon). الشركات بتثبّت الحرج منها خلال أيام."
+
+#. UPD-02
+msgid "Updates were installed within the last 35 days"
+msgstr "انثبّت تحديث خلال آخر 35 يوم"
+
+msgid "Microsoft releases security updates monthly (Patch Tuesday). A server that has not installed anything for more than a month is missing at least one security release."
+msgstr "مايكروسوفت بتنزّل تحديثات أمنية كل شهر. سيرفر ما تثبّت عليه شي من أكثر من شهر ناقصه على الأقل دفعة وحدة."
+
+#. UPD-03
+msgid "Updates are managed automatically (WSUS / SCCM / Azure Update Manager / auto-install)"
+msgstr "التحديثات بتنزل بشكل تلقائي أو مركزي"
+
+msgid "Patching must be automated and centrally reported; manual patching is the main reason servers fall behind."
+msgstr "التحديث اليدوي هو السبب الأول إنه السيرفرات تتأخر. لازم يكون تلقائي أو من مكان مركزي (WSUS، SCCM، Azure Update Manager)."
+
+#. UPD-04
+msgid "No reboot is pending to complete updates"
+msgstr "ما في إعادة تشغيل معلّقة"
+
+msgid "Many updates (kernel, LSASS, SMB) only take effect after a restart; until then the server remains vulnerable."
+msgstr "كثير تحديثات ما بتشتغل إلا بعد إعادة التشغيل. لحد ما تعيده، الثغرة لسا مفتوحة."
+
+#. UPD-05
+msgid "The Windows Server version is still supported by Microsoft"
+msgstr "نسخة ويندوز سيرفر لسا مدعومة"
+
+msgid "After the end of extended support (and ESU) Microsoft publishes no more security fixes; every new vulnerability stays open forever."
+msgstr "بعد ما ينتهي الدعم ما بتطلع تحديثات أمنية، وكل ثغرة جديدة بتضل مفتوحة للأبد."
+
+#. WFW-01
+msgid "Windows Firewall is enabled on all profiles (Domain, Private, Public)"
+msgstr "جدار ويندوز الناري شغّال على كل الشبكات"
+
+msgid "The host firewall is the last line of defence against lateral movement and exposed services, even behind perimeter firewalls."
+msgstr "الجدار هو آخر خط دفاع ضد اللي بينتقل من جهاز لجهاز جوّا الشبكة، حتى لو في جدار قدّامها."
+
+#. WFW-02
+msgid "Default inbound action is Block on all profiles"
+msgstr "الجدار بيمنع كل شي داخل إلا المسموح"
+
+msgid "Default-deny ensures only explicitly allowed services are reachable."
+msgstr "لما يكون الأصل هو المنع، ما بينفتح إلا الخدمات اللي إنت قررت تفتحها."
+
+#. WFW-03
+msgid "Firewall logs dropped packets (log size >= 16 MB)"
+msgstr "الجدار بيسجّل اللي بيمنعه"
+
+msgid "Dropped-packet logs show scanning and blocked lateral-movement attempts during an investigation."
+msgstr "هالسجلات بتورجيك محاولات الفحص والتنقّل بالشبكة وقت ما بدك تعرف شو صار."
+
+#. WFW-04
+msgid "Remote-administration and database ports are not open to any address"
+msgstr "منافذ الإدارة وقواعد البيانات مش مفتوحة لأي عنوان"
+
+msgid "RDP, SMB, WinRM, RPC and SQL open to 'Any' remote address are the main entry points for ransomware and brute force. Restrict them to jump hosts, VPN or admin subnets."
+msgstr "RDP و SMB و WinRM و SQL المفتوحة للكل هي أكثر مدخل لفيروسات الفدية والتخمين. خلّيها لعناوين المدراء أو الـ VPN بس."
+
+#. ACC-01
+msgid "Minimum password length is 14 or more characters"
+msgstr "كلمة السر 14 حرف أو أكثر"
+
+msgid "Short passwords are cracked or guessed quickly; CIS and Microsoft baselines require at least 14 characters (applies to local accounts on member servers; domain accounts follow the domain (or fine-grained) password policy)."
+msgstr "كلمات السر القصيرة بتنخمّن وبتنكسر بسرعة. (هالإعداد للحسابات المحلية، أما حسابات الدومين فبتمشي على سياسة الدومين.)"
+
+#. ACC-02
+msgid "Password complexity requirements are enabled"
+msgstr "شروط تعقيد كلمة السر شغّالة"
+
+msgid "Complexity rules block trivial passwords such as 'Password1'."
+msgstr "بتمنع كلمات سهلة متل Password1."
+
+#. ACC-03
+msgid "Password history remembers 24 passwords"
+msgstr "ويندوز بيتذكّر آخر 24 كلمة سر"
+
+msgid "Prevents users from cycling back to a previously compromised password."
+msgstr "بيمنع حدا يرجع لكلمة سر قديمة ممكن تكون تسرّبت."
+
+#. ACC-04
+msgid "Maximum password age is 365 days or less (not 'never')"
+msgstr "كلمات السر بتنتهي خلال سنة بالكثير"
+
+msgid "Limits how long a leaked password remains usable."
+msgstr "بيحدّد قديش كلمة السر المسرّبة بتضل تنفع."
+
+#. ACC-05
+msgid "Minimum password age is at least 1 day"
+msgstr "أقل مدة لكلمة السر يوم واحد"
+
+msgid "Stops users from changing their password repeatedly to defeat password history."
+msgstr "بتمنع المستخدم يغيّرها كذا مرة ورا بعض ليرجع لكلمته القديمة."
+
+#. ACC-06
+msgid "Passwords are not stored using reversible encryption"
+msgstr "كلمات السر مش مخزّنة بتشفير بينفك"
+
+msgid "Reversible encryption is equivalent to storing passwords in clear text."
+msgstr "التشفير اللي بينعكس متل كأنه كلمات السر مكتوبة بوضوح."
+
+#. ACC-07
+msgid "Account lockout threshold is 1-5 failed attempts"
+msgstr "الحساب بينقفل بعد 5 محاولات غلط أو أقل"
+
+msgid "Without lockout, attackers can guess passwords of local accounts indefinitely."
+msgstr "بدون قفل، المهاجم بيقدر يضل يخمّن كلمات سر الحسابات المحلية للأبد."
+
+#. ACC-08
+msgid "Account lockout duration and counter reset are 15 minutes or more"
+msgstr "مدة قفل الحساب ربع ساعة أو أكثر"
+
+msgid "Short lockout windows let password-spraying tools resume quickly."
+msgstr "إذا كانت المدة قصيرة، برامج التخمين بترجع تكمّل بسرعة."
+
+#. ACC-09
+msgid "The built-in Guest account is disabled"
+msgstr "حساب الضيف (Guest) معطّل"
+
+msgid "The Guest account allows unauthenticated access to the server."
+msgstr "حساب الضيف بيسمح بالدخول للسيرفر بدون تعريف."
+
+#. ACC-10
+msgid "The built-in Administrator account is renamed"
+msgstr "اسم حساب المسؤول الأصلي متغيّر"
+
+msgid "Attackers target the well-known 'Administrator' name first; renaming removes half of the credential pair."
+msgstr "المهاجمين أول اسم بيجرّبوه هو Administrator. لما تغيّره بتكون شلت نص اللي بدهم إياه."
+
+#. ACC-11
+msgid "No enabled local account can have an empty password"
+msgstr "ما في حساب محلي مسموح يكون بدون كلمة سر"
+
+msgid "Accounts flagged 'password not required' (PASSWD_NOTREQD) may have a blank password and can be logged into without credentials."
+msgstr "الحساب المعلّم عليه «كلمة السر مش مطلوبة» ممكن يكون بدون كلمة سر، وأي حدا بيدخله."
+
+#. ACC-12
+msgid "No stale or never-expiring enabled local accounts"
+msgstr "ما في حسابات محلية مهجورة أو كلمة سرها ما بتنتهي"
+
+msgid "Forgotten local accounts and passwords that never change are common persistence and lateral-movement paths."
+msgstr "حسابات منسية وكلمات سر ما بتتغيّر هي طريق معروف للمهاجم ليضل موجود ويتنقّل."
+
+#. ACC-13
+msgid "The Administrators group contains no broad groups (Everyone, Users, Domain Users...)"
+msgstr "مجموعة المسؤولين ما فيها مجموعات عامة"
+
+msgid "If Everyone, Authenticated Users or Domain Users are local administrators, every user in the company is admin on this server."
+msgstr "إذا كانت Everyone أو Domain Users ضمن المسؤولين، كل موظف بالشركة بيصير مسؤول على هالسيرفر."
+
+#. ACC-14
+msgid "Inventory: local administrators and enabled local accounts"
+msgstr "جرد: المسؤولين والحسابات المحلية الشغّالة"
+
+msgid "Review periodically that only current, named administrators hold admin rights (least privilege)."
+msgstr "راجعها كل فترة وتأكد إنه ما ضل بصلاحيات إدارية إلا ناس معروفين."
+
+#. ACC-15
+msgid "Anonymous SID/name translation is disabled"
+msgstr "المجهولين ما بيقدروا يعرفوا أسماء الحسابات"
+
+msgid "Anonymous SID-to-name lookups let unauthenticated attackers enumerate account names (including a renamed Administrator)."
+msgstr "بدون هالحماية، حدا بدون حساب بيقدر يسحب أسماء الحسابات، حتى اسم المسؤول المتغيّر."
+
+#. URA-01
+msgid "'Act as part of the operating system' is assigned to no one"
+msgstr "صلاحية «العمل كجزء من النظام» مش معطاة لحدا"
+
+msgid "SeTcbPrivilege lets a process impersonate any user without credentials - full SYSTEM-level control."
+msgstr "بتخلّي برنامج ينتحل أي مستخدم بدون كلمة سر: سيطرة كاملة على السيرفر."
+
+#. URA-02
+msgid "'Debug programs' is limited to Administrators"
+msgstr "صلاحية «تنقيح البرامج» للمسؤولين بس"
+
+msgid "SeDebugPrivilege allows reading LSASS memory (credential dumping with Mimikatz)."
+msgstr "بتسمح بقراءة ذاكرة LSASS وسحب كلمات السر منها بأدوات متل Mimikatz."
+
+#. URA-03
+msgid "'Access this computer from the network' excludes Everyone, Guests and Anonymous"
+msgstr "الدخول من الشبكة ممنوع عن الضيوف والمجهولين"
+
+msgid "Network logon is how SMB, RPC and WinRM authenticate; it should be limited to Administrators and Authenticated Users."
+msgstr "هالصلاحية هي اللي بيستعملها SMB و RPC و WinRM. لازم تكون للمسؤولين والمستخدمين المعرّفين بس."
+
+#. URA-04
+msgid "'Allow log on through Remote Desktop Services' is limited to admins (and Remote Desktop Users)"
+msgstr "الدخول عبر RDP محصور بالمدراء"
+
+msgid "RDP logon rights for broad groups expose the server to every user's compromised credentials."
+msgstr "إذا كانت لمجموعة كبيرة، كل كلمة سر مسروقة بالشركة بتصير مدخل للسيرفر."
+
+#. URA-05
+msgid "Guests (and local admin accounts) are denied network logon"
+msgstr "الضيوف والمدراء المحليين ممنوعين من الدخول عبر الشبكة"
+
+msgid "Denying network logon to local administrator accounts blocks pass-the-hash lateral movement between servers that share a local admin password."
+msgstr "بيوقّف التنقّل بين سيرفرات إلها نفس كلمة سر المسؤول المحلي (pass-the-hash)."
+
+#. URA-06
+msgid "Guests (and local accounts) are denied Remote Desktop logon"
+msgstr "الضيوف والحسابات المحلية ممنوعين من RDP"
+
+msgid "On domain-joined servers admins should RDP with domain accounts; local accounts are a lateral-movement path."
+msgstr "على سيرفرات الدومين لازم المدراء يدخلوا بحسابات الدومين. الحسابات المحلية طريق للتنقّل بين الأجهزة."
+
+#. URA-07
+msgid "Sensitive privileges (create token, load driver, take ownership, backup/restore...) are restricted"
+msgstr "الصلاحيات الحساسة محصورة"
+
+msgid "Each of these privileges is a known path to SYSTEM (e.g. SeLoadDriver -> vulnerable kernel driver, SeBackup -> read SAM/NTDS.dit)."
+msgstr "كل وحدة منها طريق معروف لصلاحيات النظام الكاملة، متل تحميل تعريف خبيث أو قراءة ملف كلمات السر عن طريق النسخ الاحتياطي."
+
+#. CRD-01
+msgid "LAN Manager authentication level: send NTLMv2 only, refuse LM & NTLM (level 5)"
+msgstr "ويندوز بيقبل NTLMv2 بس"
+
+msgid "LM and NTLMv1 responses can be cracked or relayed trivially. Level 5 forces NTLMv2."
+msgstr "النسخ الأقدم (LM و NTLMv1) بتنكسر أو بتنعاد إرسالها بسهولة. المستوى 5 بيمنعها."
+
+#. CRD-02
+msgid "LM hashes are not stored"
+msgstr "بصمات LM القديمة مش مخزّنة"
+
+msgid "LM hashes are split into 7-character DES halves and crack in seconds."
+msgstr "بصمة LM بتنقسم نصين كل واحد 7 أحرف، وبتنكسر بثواني."
+
+#. CRD-03
+msgid "WDigest does not keep clear-text passwords in memory"
+msgstr "WDigest ما بيخزّن كلمات السر بالذاكرة"
+
+msgid "With UseLogonCredential=1, LSASS keeps every logged-on user's password in clear text (Mimikatz 'sekurlsa::wdigest')."
+msgstr "لما يكون مفعّل، ويندوز بيحتفظ بكلمة سر كل اللي دخلوا بشكل مكشوف بالذاكرة."
+
+#. CRD-04
+msgid "LSA protection (RunAsPPL) is enabled"
+msgstr "حماية LSA شغّالة"
+
+msgid "Running LSASS as a protected process blocks most credential-dumping tools from reading its memory."
+msgstr "بتمنع أغلب الأدوات اللي بتسحب كلمات السر من قراءة ذاكرة LSASS."
+
+#. CRD-05
+msgid "Credential Guard (virtualization-based security) is running"
+msgstr "Credential Guard شغّال"
+
+msgid "Credential Guard isolates NTLM hashes and Kerberos tickets in a VBS enclave, defeating pass-the-hash and pass-the-ticket."
+msgstr "بيعزل بيانات الدخول بمساحة محمية، فما بتنسرق حتى لو المهاجم صار مسؤول."
+
+#. CRD-06
+msgid "LAPS manages the local Administrator password"
+msgstr "LAPS بيدير كلمة سر المسؤول المحلي"
+
+msgid "Identical local admin passwords on all servers let one compromised server unlock all of them (pass-the-hash). LAPS rotates a unique password per machine."
+msgstr "إذا كانت نفس الكلمة على كل السيرفرات، اختراق واحد بيفتحهم كلهم. LAPS بيعطي كل جهاز كلمة مختلفة وبيغيّرها."
+
+#. CRD-07
+msgid "Cached domain logons are limited to 4 or fewer"
+msgstr "بيانات الدخول المخزّنة 4 أو أقل"
+
+msgid "Cached credentials (DCC2 hashes) can be extracted and cracked offline."
+msgstr "ويندوز بيحتفظ ببصمات آخر اللي دخلوا، وبتنسحب وبتنكسر برّا السيرفر."
+
+#. CRD-08
+msgid "User Account Control (UAC) is enabled"
+msgstr "التحكم بالحسابات (UAC) شغّال"
+
+msgid "Without UAC every process started by an administrator runs with full admin rights, and remote token filtering is off."
+msgstr "بدونه كل برنامج بيفتحه المسؤول بيشتغل بصلاحيات كاملة بدون ما يسأل."
+
+#. CRD-09
+msgid "Remote UAC restrictions apply to local accounts (pass-the-hash mitigation)"
+msgstr "قيود UAC بتنطبق على الحسابات المحلية عن بعد"
+
+msgid "LocalAccountTokenFilterPolicy=1 gives local admin accounts full rights over the network, enabling pass-the-hash with shared local passwords."
+msgstr "بدونها، حساب مسؤول محلي بياخد صلاحيات كاملة عبر الشبكة، وهاد بيسهّل التنقّل بين السيرفرات."
+
+#. CRD-10
+msgid "UAC prompts admins on the secure desktop and covers the built-in Administrator"
+msgstr "UAC بيسأل المسؤول على شاشة محمية"
+
+msgid "Silent elevation (ConsentPromptBehaviorAdmin=0/5) and an unfiltered built-in Administrator let malware elevate without the admin noticing."
+msgstr "لما يرفع الصلاحيات بصمت، برنامج خبيث بيقدر يصير مسؤول بدون ما تنتبه."
+
+#. CRD-11
+msgid "No automatic logon with a stored password"
+msgstr "ما في دخول تلقائي بكلمة سر مخزّنة"
+
+msgid "AutoAdminLogon stores the password in the registry (DefaultPassword) in clear text, readable by any administrator or backup."
+msgstr "الدخول التلقائي بيخزّن كلمة السر مكشوفة بالـ Registry، وأي مسؤول أو نسخة احتياطية بتكشفها."
+
+#. CRD-12
+msgid "NTLM SSP requires NTLMv2 session security and 128-bit encryption"
+msgstr "جلسات NTLM بتطلب تشفير 128 بت"
+
+msgid "Protects NTLM-based sessions against downgrade and weak session keys."
+msgstr "بيحمي الجلسات من إنه حدا ينزّلها لمستوى أضعف."
+
+#. CRD-13
+msgid "Kerberos uses AES only (no DES / RC4)"
+msgstr "Kerberos بيستعمل AES بس"
+
+msgid "RC4-encrypted Kerberos tickets enable fast offline cracking (Kerberoasting); DES is broken."
+msgstr "تذاكر RC4 بتنكسر بسرعة برّا الشبكة (Kerberoasting)، و DES مكسور من زمان."
+
+#. CRD-14
+msgid "Network credentials are not stored in Credential Manager"
+msgstr "كلمات سر الشبكة مش مخزّنة على السيرفر"
+
+msgid "Saved domain credentials can be extracted by an attacker with admin access."
+msgstr "بيانات الدومين المحفوظة بينسحبوا من السيرفر إذا وصله مهاجم."
+
+#. NET-01
+msgid "SMBv1 is disabled"
+msgstr "بروتوكول SMBv1 معطّل"
+
+msgid "SMBv1 has no modern security and was the vector of WannaCry and NotPetya (EternalBlue). Microsoft no longer installs it by default."
+msgstr "هو اللي دخلت منه فيروسات WannaCry و NotPetya، وما فيه أي حماية حديثة."
+
+#. NET-02
+msgid "SMB server signing is required"
+msgstr "السيرفر بيطلب توقيع اتصالات SMB"
+
+msgid "Without mandatory signing, NTLM relay attacks (e.g. ntlmrelayx) can take over SMB sessions to this server."
+msgstr "بدون توقيع، المهاجم بيقدر يدخل بالنص ويستلم جلسة SMB (NTLM relay)."
+
+#. NET-03
+msgid "SMB client signing is required"
+msgstr "السيرفر بيطلب التوقيع لما يتصل هو بغيره"
+
+msgid "Client-side signing protects this server's own SMB connections (e.g. to SYSVOL or file shares) from tampering and relay."
+msgstr "بيحمي اتصالات السيرفر نفسه، مثلاً مع مشاركات الملفات، من التلاعب."
+
+#. NET-04
+msgid "Anonymous enumeration and null sessions are restricted"
+msgstr "المجهولين ما بيقدروا يستعرضوا الحسابات والمشاركات"
+
+msgid "Anonymous access to SAM accounts, shares and named pipes lets attackers enumerate users and groups without credentials."
+msgstr "بدون هالقيود، حدا بدون كلمة سر بيقدر يجمع أسماء المستخدمين والمجموعات."
+
+#. NET-05
+msgid "LLMNR, NetBIOS and mDNS name-resolution poisoning protections"
+msgstr "حماية من تزوير الأسماء بالشبكة (LLMNR و NetBIOS)"
+
+msgid "LLMNR/NBT-NS/mDNS broadcasts let anyone on the subnet answer name queries and capture NTLM hashes (Responder)."
+msgstr "هالبروتوكولات بتخلّي أي جهاز بالشبكة يرد بدال السيرفر الصح ويسحب بصمات كلمات السر."
+
+#. NET-06
+msgid "File shares do not grant write access to Everyone / Users"
+msgstr "ما في مشاركة ملفات أي حدا بيكتب فيها"
+
+msgid "World-writable shares are used to spread ransomware and plant malicious files."
+msgstr "مشاركات الكتابة المفتوحة بتنشر فيروسات الفدية والملفات الخبيثة."
+
+#. NET-07
+msgid "Insecure guest SMB logons are disabled"
+msgstr "دخول SMB كضيف معطّل"
+
+msgid "Guest SMB access lets this server connect to rogue shares without authentication, enabling malware delivery."
+msgstr "بيخلّي السيرفر يتصل بمشاركات مزوّرة بدون تحقق، وينزّل منها برامج خبيثة."
+
+#. NET-08
+msgid "Hardened UNC paths protect SYSVOL and NETLOGON"
+msgstr "مسارات SYSVOL و NETLOGON محمية"
+
+msgid "Without mutual authentication and integrity, a man-in-the-middle can serve malicious Group Policy scripts (MS15-011)."
+msgstr "بدونها، حدا بالنص بيقدر يبعت للسيرفر سكربتات Group Policy مزوّرة."
+
+#. NET-09
+msgid "TCP/IP stack hardening (source routing, ICMP redirects, IP forwarding)"
+msgstr "إعدادات الشبكة محصّنة"
+
+msgid "Source-routed packets and ICMP redirects allow traffic interception; IP forwarding turns the server into a router between networks."
+msgstr "بتمنع تحويل حركة السيرفر عن طريقها، وبتمنعه يصير راوتر بين شبكتين."
+
+#. NET-10
+msgid "Databases, caches and admin consoles do not listen on all interfaces unprotected"
+msgstr "قواعد البيانات ولوحات التحكم مش مفتوحة للكل"
+
+msgid "SQL Server, Redis, Elasticsearch, MongoDB, VNC etc. exposed on 0.0.0.0 without firewall restriction are a top cause of breaches and ransomware."
+msgstr "سيرفرات SQL Server و Redis و MongoDB و VNC المفتوحة على كل العناوين من أكبر أسباب الاختراق وفيروسات الفدية."
+
+#. NET-11
+msgid "Inventory: listening network ports"
+msgstr "جرد: المنافذ المفتوحة"
+
+msgid "Every listening port is attack surface; review that each one is required."
+msgstr "كل منفذ مفتوح هو مدخل محتمل. تأكد إنه كل واحد لازم."
+
+#. NET-12
+msgid "SNMP does not use default community strings"
+msgstr "SNMP ما بيستعمل الكلمات الافتراضية"
+
+msgid "SNMP v1/v2c with 'public'/'private' communities leaks system information and may allow configuration changes."
+msgstr "كلمات متل public و private بتكشف معلومات عن السيرفر، وممكن تسمح بتغيير إعداداته."
+
+#. REM-01
+msgid "RDP requires Network Level Authentication (NLA)"
+msgstr "RDP بيطلب التحقق قبل فتح الجلسة (NLA)"
+
+msgid "NLA authenticates users before a session is created, blocking pre-authentication exploits (BlueKeep) and reducing brute-force load."
+msgstr "بيوقّف ثغرات بتشتغل قبل تسجيل الدخول متل BlueKeep، وبيخفف التخمين."
+
+#. REM-02
+msgid "RDP uses TLS and high encryption"
+msgstr "RDP بيستعمل TLS وتشفير عالي"
+
+msgid "The legacy RDP security layer is vulnerable to man-in-the-middle attacks; TLS authenticates the server."
+msgstr "طبقة الحماية القديمة بـ RDP بتسمح لحدا يوقف بالنص. TLS بيأكدلك إنه هاد سيرفرك."
+
+#. REM-03
+msgid "RDP session hardening (timeouts, no saved passwords, no drive redirection)"
+msgstr "جلسات RDP بتسكّر لحالها وما بتمرّر الأقراص"
+
+msgid "Idle and disconnected admin sessions keep privileged tokens in memory; drive redirection moves data and malware between client and server."
+msgstr "الجلسات المنسية بتترك صلاحيات المسؤول بالذاكرة، وتمرير الأقراص بينقل ملفات خبيثة بين الجهازين."
+
+#. REM-04
+msgid "WinRM does not allow Basic authentication or unencrypted traffic"
+msgstr "WinRM ما بيقبل كلمة سر مكشوفة"
+
+msgid "Basic auth over unencrypted WinRM sends administrator passwords in clear text."
+msgstr "الدخول الأساسي بدون تشفير بيبعت كلمة سر المسؤول مكشوفة على الشبكة."
+
+#. REM-05
+msgid "WinRM uses an HTTPS listener"
+msgstr "WinRM بيشتغل على HTTPS"
+
+msgid "Outside a domain (or across untrusted networks) WinRM over HTTP relies on NTLM; HTTPS with a trusted certificate authenticates the server."
+msgstr "برّا الدومين، HTTPS مع شهادة موثوقة بيأكد إنك عم تتصل بالسيرفر الصح."
+
+#. REM-06
+msgid "CredSSP 'Encryption Oracle Remediation' is not set to Vulnerable"
+msgstr "حماية CredSSP مش معطّلة"
+
+msgid "AllowEncryptionOracle=2 re-enables CVE-2018-0886 (remote code execution via CredSSP/RDP)."
+msgstr "القيمة 2 بترجّع تفتح ثغرة CVE-2018-0886 اللي بتسمح بتشغيل أوامر من بعيد."
+
+#. CRY-01
+msgid "SSL 2.0 and SSL 3.0 are disabled"
+msgstr "بروتوكولات SSL 2 و SSL 3 معطّلة"
+
+msgid "SSL 2.0/3.0 are broken (DROWN, POODLE) and prohibited by PCI-DSS and NIST."
+msgstr "انكسروا من زمان (DROWN و POODLE) وممنوعين بكل المعايير."
+
+#. CRY-02
+msgid "TLS 1.0 and TLS 1.1 are disabled (server side)"
+msgstr "بروتوكولات TLS 1.0 و TLS 1.1 معطّلة"
+
+msgid "TLS 1.0/1.1 are deprecated (RFC 8996) and fail PCI-DSS, ISO and most security scanners."
+msgstr "صاروا قدام، وبيسقّطوا السيرفر بفحوصات PCI-DSS و ISO."
+
+#. CRY-03
+msgid "TLS 1.2 is enabled"
+msgstr "بروتوكول TLS 1.2 شغّال"
+
+msgid "If TLS 1.2 is disabled while older protocols are removed, secure services stop working; if it is disabled with old protocols on, connections fall back to weak TLS."
+msgstr "إذا كان معطّل، الخدمات الآمنة بتوقف أو بترجع لتشفير ضعيف."
+
+#. CRY-04
+msgid "Weak ciphers (RC4, DES, 3DES, NULL) are disabled"
+msgstr "التشفيرات الضعيفة (RC4 و DES و 3DES) معطّلة"
+
+msgid "RC4 and 3DES (SWEET32) are broken; NULL ciphers provide no encryption."
+msgstr "تشفير RC4 و 3DES مكسورين، و NULL ما بيشفّر أصلاً."
+
+#. CRY-05
+msgid ".NET Framework uses strong cryptography and OS TLS defaults"
+msgstr "برامج .NET بتستعمل تشفير قوي"
+
+msgid "Older .NET applications otherwise default to SSL3/TLS 1.0 and break when those are disabled."
+msgstr "برامج .NET القديمة بتستعمل SSL3 و TLS 1.0 إذا ما انحكالها غير هيك."
+
+#. AUD-01
+msgid "Advanced audit policy subcategories override legacy categories"
+msgstr "سياسة المراقبة التفصيلية هي اللي بتمشي"
+
+msgid "Without this setting, legacy category-level audit settings can silently overwrite the detailed (advanced) audit policy."
+msgstr "بدون هالإعداد، السياسة القديمة ممكن تلغي التفصيلية بدون ما تنتبه."
+
+#. AUD-02
+msgid "Logon and logoff events are audited"
+msgstr "تسجيل الدخول والخروج مراقب"
+
+msgid "Logon auditing is the primary source for detecting brute force, lateral movement and account misuse (event IDs 4624/4625/4672)."
+msgstr "هو أول مصدر لكشف التخمين وسوء استعمال الحسابات."
+
+#. AUD-03
+msgid "Account logon and account management events are audited"
+msgstr "تغييرات الحسابات مراقبة"
+
+msgid "Records credential validation, Kerberos activity and every user/group change (e.g. a user added to Administrators)."
+msgstr "بيسجّل كل تغيير على المستخدمين والمجموعات، مثلاً لما حدا ينضاف للمسؤولين."
+
+#. AUD-04
+msgid "Process creation is audited including the command line"
+msgstr "تشغيل البرامج مراقب مع سطر الأوامر"
+
+msgid "Event 4688 with command lines is how SOCs detect malicious PowerShell, LOLBins and ransomware execution."
+msgstr "هيك بتنكشف أوامر PowerShell الخبيثة وفيروسات الفدية أول ما تشتغل."
+
+#. AUD-05
+msgid "Policy changes and sensitive privilege use are audited"
+msgstr "تغيير السياسات واستعمال الصلاحيات مراقب"
+
+msgid "Detects attackers disabling auditing, changing firewall or Kerberos policy, and abusing privileges."
+msgstr "بيكشف لما حدا يسكّر المراقبة أو يغيّر الجدار أو يستغل صلاحياته."
+
+#. AUD-06
+msgid "System integrity and security state events are audited"
+msgstr "أحداث سلامة النظام مراقبة"
+
+msgid "Records security subsystem changes, log clearing and integrity violations."
+msgstr "بتسجّل مسح السجلات والتغييرات على نظام الأمان نفسه."
+
+#. AUD-07
+msgid "File share and removable storage access is audited"
+msgstr "الوصول للمشاركات وأقراص USB مراقب"
+
+msgid "Helps detect data theft over SMB and via USB drives."
+msgstr "بيساعد تكشف سرقة بيانات عن طريق المشاركات أو الفلاشات."
+
+#. AUD-08
+msgid "Directory Service access and changes are audited (DC)"
+msgstr "تغييرات Active Directory مراقبة"
+
+msgid "Records changes to AD objects and failed access attempts on domain controllers."
+msgstr "بتسجّل التغييرات ومحاولات الوصول الفاشلة على متحكم الدومين."
+
+#. AUD-09
+msgid "Event logs are large enough (Security >= 192 MB, System/Application >= 32 MB)"
+msgstr "حجم سجلات الأحداث كافي"
+
+msgid "Small logs overwrite evidence within hours on busy servers."
+msgstr "السجل الصغير على سيرفر مشغول بيمسح الأدلة خلال ساعات."
+
+#. AUD-10
+msgid "PowerShell script block logging is enabled"
+msgstr "أوامر PowerShell بتتسجّل"
+
+msgid "PowerShell is the attacker's favourite tool on Windows; script block logging (event 4104) records de-obfuscated code."
+msgstr "PowerShell هو الأداة المفضّلة للمهاجم، وهالتسجيل بيورجيك شو نفّذ بالضبط."
+
+#. AUD-11
+msgid "Event logs are forwarded to a central collector / SIEM"
+msgstr "السجلات بتنبعت لمكان مركزي"
+
+msgid "Attackers clear local logs (event 1102). Enterprises forward events in near real-time (WEF, Splunk, Sentinel, QRadar, Elastic, Wazuh)."
+msgstr "المهاجم أول شي بيعمله إنه يمسح السجلات المحلية. لما تكون منها نسخة برّا، ما بيقدر يوصلها."
+
+#. AUD-12
+msgid "Sysmon is installed and running"
+msgstr "Sysmon مثبّت وشغّال"
+
+msgid "Sysmon adds high-value telemetry (process hashes, network connections, image loads) used by most SOCs and threat-hunting rules."
+msgstr "بيضيف تفاصيل مهمة للسجلات: بصمات البرامج واتصالاتها بالشبكة."
+
+#. DEF-01
+msgid "Antivirus with real-time protection is active"
+msgstr "مضاد الفيروسات شغّال بالوقت الحقيقي"
+
+msgid "Real-time malware protection is a baseline requirement (PCI-DSS 5, ISO 27001, CIS Controls 10)."
+msgstr "الحماية من البرامج الخبيثة هي أساس أي معيار (PCI-DSS، ISO 27001، CIS)."
+
+#. DEF-02
+msgid "Antivirus signatures are up to date (<= 3 days)"
+msgstr "تعريفات مضاد الفيروسات محدّثة (3 أيام أو أقل)"
+
+msgid "Outdated signatures miss current malware campaigns."
+msgstr "تعريفات قديمة ما بتعرف الفيروسات الجديدة."
+
+#. DEF-03
+msgid "An EDR agent is installed and running"
+msgstr "في برنامج EDR شغّال"
+
+msgid "EDR (Defender for Endpoint, CrowdStrike, SentinelOne...) provides behavioural detection, investigation and remote isolation - standard in large organisations."
+msgstr "بيكشف التصرفات المشبوهة وبيسمحلك تعزل الجهاز من بعيد، وصار أساسي بالشركات الكبيرة."
+
+#. DEF-04
+msgid "Microsoft Defender is hardened (tamper protection, cloud protection, PUA, ASR, no broad exclusions)"
+msgstr "Microsoft Defender محصّن"
+
+msgid "Attackers routinely add exclusions or switch Defender off; tamper protection and ASR rules stop the most common techniques."
+msgstr "المهاجم عادة بيضيف استثناءات أو بيطفّي Defender. الحماية من العبث وقواعد ASR بتوقّف هالحيل."
+
+#. SVC-01
+msgid "Print Spooler is disabled unless the server is a print server (PrintNightmare)"
+msgstr "خدمة الطباعة مطفيّة إذا السيرفر مش للطباعة"
+
+msgid "The Print Spooler has had repeated critical RCE/LPE flaws (PrintNightmare) and is used for NTLM coercion (PrinterBug)."
+msgstr "طلع فيها كذا ثغرة خطيرة (PrintNightmare)، وبتنستعمل لسحب بيانات الدخول."
+
+#. SVC-02
+msgid "Legacy insecure services are not running (Telnet, Simple TCP/IP, TFTP, RIP)"
+msgstr "خدمات قديمة غير آمنة مش شغّالة"
+
+msgid "These services use clear-text protocols with no modern authentication."
+msgstr "خدمات متل Telnet و TFTP بتبعت كل شي مكشوف على الشبكة."
+
+#. SVC-03
+msgid "Windows PowerShell 2.0 engine is removed"
+msgstr "محرّك PowerShell 2.0 مشال"
+
+msgid "Attackers downgrade to PowerShell 2.0 to bypass script block logging and AMSI."
+msgstr "المهاجم بيرجع للنسخة 2 ليهرب من التسجيل ومن فحص البرامج الخبيثة."
+
+#. SVC-04
+msgid "Unneeded services are disabled"
+msgstr "الخدمات اللي مش لازمة مطفيّة"
+
+msgid "Each enabled service adds attack surface; disable those not required by the server role (least functionality)."
+msgstr "كل خدمة شغّالة هي مدخل زيادة. طفّي اللي ما بيحتاجه دور السيرفر."
+
+#. SVC-05
+msgid "No services with unquoted paths containing spaces"
+msgstr "ما في خدمات مسارها بدون علامات اقتباس"
+
+msgid "An unquoted path like C:\\Program Files\\App\\svc.exe lets anyone who can write C:\\Program.exe run code as the service account (often SYSTEM)."
+msgstr "مسار فيه فراغات وبدون اقتباس بيخلّي حدا يحط برنامج بالنص ويشتغل بصلاحيات الخدمة."
+
+#. SVC-06
+msgid "Telnet and TFTP clients are not installed"
+msgstr "أدوات Telnet و TFTP مش مثبّتة"
+
+msgid "Clear-text clients are used for lateral movement and data exfiltration and encourage insecure practices."
+msgstr "أدوات ما بتشفّر، وبتنستعمل للتنقّل بين الأجهزة وتسريب البيانات."
+
+#. SVC-07
+msgid "Inventory: installed server roles"
+msgstr "جرد: أدوار السيرفر المثبّتة"
+
+msgid "Know which roles run on the server; every role should have an owner and a hardening guide."
+msgstr "لازم تعرف شو الأدوار الشغّالة على السيرفر ومين مسؤول عن كل واحد."
+
+#. SYS-01
+msgid "'Always install with elevated privileges' is disabled"
+msgstr "ملفات MSI ما بتتثبّت بصلاحيات النظام لأي مستخدم"
+
+msgid "AlwaysInstallElevated lets any user install an MSI as SYSTEM - an instant privilege escalation."
+msgstr "هالإعداد بيخلّي أي مستخدم يثبّت ملف ويصير مسؤول كامل بنفس اللحظة."
+
+#. SYS-02
+msgid "Memory protections are on (DEP OptOut/AlwaysOn, SEHOP, safe DLL search)"
+msgstr "حمايات الذاكرة شغّالة (DEP و SEHOP)"
+
+msgid "DEP and SEHOP block entire classes of memory-corruption exploits."
+msgstr "بتوقّف أنواع كاملة من ثغرات الذاكرة."
+
+#. SYS-03
+msgid "AutoRun and AutoPlay are disabled"
+msgstr "التشغيل التلقائي للأقراص معطّل"
+
+msgid "AutoRun executes code from inserted media automatically."
+msgstr "بيمنع برنامج على فلاشة يشتغل لحاله أول ما تنشبك."
+
+msgid "Secure Boot blocks bootkits and is a prerequisite for Credential Guard / HVCI."
+msgstr "بيوقّف البرامج الخبيثة اللي بتشتغل قبل النظام، وهو شرط لـ Credential Guard."
+
+#. SYS-05
+msgid "The OS volume is encrypted with BitLocker"
+msgstr "قسم النظام مشفّر بـ BitLocker"
+
+msgid "Protects data on stolen disks, decommissioned hardware and copied VM disks. In clouds, provider disk encryption is an accepted alternative."
+msgstr "بيحمي بياناتك إذا انسرق القرص أو انرمى أو انتسخ. على الكلاود، تشفير المزوّد بيكفي."
+
+#. SYS-06
+msgid "Interactive logon hardening (legal notice, inactivity lock, hide last user, CTRL+ALT+DEL)"
+msgstr "شاشة الدخول محصّنة"
+
+msgid "A legal banner supports prosecution; screen lock and hidden user names protect unattended consoles."
+msgstr "رسالة قانونية، وقفل تلقائي، وإخفاء آخر اسم دخل: بتحمي شاشة السيرفر لما ما يكون حدا عندها."
+
+#. SYS-07
+msgid "Time synchronisation is configured (W32Time)"
+msgstr "الوقت متزامن"
+
+msgid "Kerberos fails beyond 5 minutes of skew, and log correlation across systems needs accurate time."
+msgstr "Kerberos بيوقف إذا فرق الوقت زاد عن 5 دقايق، والسجلات ما بتنفهم بدون وقت مضبوط."
+
+#. DC-01
+msgid "LDAP server signing is required"
+msgstr "LDAP بيطلب التوقيع"
+
+msgid "Unsigned LDAP binds can be relayed and tampered with (NTLM relay to LDAP is a common domain takeover path)."
+msgstr "بدون توقيع، المهاجم بيقدر يستلم اتصال LDAP ويوصل منه للدومين كله."
+
+#. DC-02
+msgid "LDAP channel binding is enforced"
+msgstr "LDAP مربوط بقناة TLS"
+
+msgid "Channel binding ties LDAPS sessions to the TLS channel, blocking relay attacks against LDAPS."
+msgstr "بيوقّف إعادة إرسال الاتصالات ضد LDAPS."
+
+#. DC-03
+msgid "Print Spooler is disabled on domain controllers"
+msgstr "خدمة الطباعة مطفيّة على متحكم الدومين"
+
+msgid "PrintNightmare and the PrinterBug (forced DC authentication) make the spooler on a DC a direct path to domain compromise."
+msgstr "ثغراتها على متحكم الدومين طريق مباشر لاختراق الدومين كله."
+
+#. DC-04
+msgid "Netlogon secure channel protection is enforced (Zerologon)"
+msgstr "حماية Netlogon من Zerologon شغّالة"
+
+msgid "CVE-2020-1472 (Zerologon) lets an unauthenticated attacker become domain admin when secure RPC enforcement is disabled."
+msgstr "ثغرة CVE-2020-1472 بتخلّي حدا بدون كلمة سر يصير مسؤول الدومين إذا هالحماية مطفيّة."
+
+# ---------------------------------------------------------------- what a check found
+
+msgid "{} = {} (expected {})"
+msgstr "{} = {} (المفروض {})"
+
+msgid "{} not set"
+msgstr "{} مش محدد"
+
+msgid "{} not set (expected {})"
+msgstr "{} مش محدد (المفروض {})"
+
+msgid "{} not set (enabled by default)"
+msgstr "{} مش محدد (شغّال بالأساس)"
+
+msgid "… and {} more"
+msgstr "… و{} كمان"
+
+msgid "internal error: {}"
+msgstr "خطأ بالفحص نفسه: {}"
+
+msgid "note: run as root to see the owning process of every socket"
+msgstr "ملاحظة: افحص بصلاحيات root لتشوف البرنامج اللي ورا كل منفذ"
+
+msgid "Run as root to evaluate this control ({})."
+msgstr "هالبند بده صلاحيات root ({})."
+
+msgid "Run as root to evaluate this control (bootloader config is root-only)."
+msgstr "هالبند بده صلاحيات root (إعدادات الإقلاع ما بيقراها غيره)."
+
+msgid "Run as root to inspect running containers."
+msgstr "فحص الحاويات الشغّالة بده صلاحيات root."
+
+msgid "nftables/iptables rules can only be read by root"
+msgstr "قواعد الجدار ما بيقراها إلا root"
+
+msgid "running inside a container"
+msgstr "السيرفر نفسه حاوية، فالبند ما بينطبق عليه"
+
+msgid "running inside a container: {}"
+msgstr "السيرفر نفسه حاوية، فهاد على الجهاز اللي مشغّلها"
+
+msgid "systemd not in use"
+msgstr "السيرفر ما بيستعمل systemd"
+
+msgid "none of the files exist"
+msgstr "ولا ملف من هالملفات موجود"
+
+msgid "parameters not present on this kernel"
+msgstr "هالإعدادات مش موجودة بنواة السيرفر"
+
+msgid "{} is active"
+msgstr "{} شغّال"
+
+msgid "{} installed but NOT active"
+msgstr "{} مثبّت بس مش شغّال"
+
+msgid "no firewall (ufw, firewalld, nftables, iptables) is filtering inbound traffic"
+msgstr "ما في أي جدار (ufw, firewalld, nftables, iptables) بيفلتر اللي داخل"
+
+msgid "no active firewall (see FW-01)"
+msgstr "ما في جدار شغّال (شوف البند FW-01)"
+
+msgid "no active firewall"
+msgstr "ما في جدار شغّال"
+
+msgid "IPv6 is disabled on this host"
+msgstr "IPv6 مطفي على هالسيرفر"
+
+msgid "IPv6 disabled"
+msgstr "IPv6 مطفي"
+
+msgid "firewalld filters IPv4 and IPv6"
+msgstr "firewalld بيفلتر IPv4 و IPv6"
+
+msgid "no input chain with 'policy drop' or a final drop/reject rule"
+msgstr "ما في سلسلة دخول أصلها المنع، ولا قاعدة أخيرة بتمنع الباقي"
+
+msgid "IPv6 covered by an inet/ip6 table"
+msgstr "IPv6 مشمول بالجدار"
+
+msgid "only 'ip' family tables filter input (IPv6 unfiltered)"
+msgstr "الجدار بيفلتر IPv4 بس، و IPv6 مفتوح"
+
+msgid "{} is enabled at boot"
+msgstr "{} بيشتغل مع الإقلاع"
+
+msgid "{} is running but not enabled at boot"
+msgstr "{} شغّال هلق، بس ما بيشتغل مع الإقلاع"
+
+msgid "multiple managers active: {}"
+msgstr "أكثر من برنامج بيدير الجدار: {}"
+
+msgid "single manager: {}"
+msgstr "برنامج واحد بس: {}"
+
+msgid "default outgoing policy denies traffic"
+msgstr "الاتصالات الطالعة ممنوعة بالأصل"
+
+msgid "host allows all outbound traffic — make sure egress is filtered by a perimeter/cloud firewall or proxy"
+msgstr "السيرفر بيسمح بكل الاتصالات الطالعة. تأكد إنه الجدار اللي قدّام الشبكة أو عند المزوّد بيضبطها"
+
+msgid "OpenSSH server is not installed"
+msgstr "سيرفر OpenSSH مش مثبّت"
+
+msgid "note: evaluated from config files; run as root for effective values (sshd -T)"
+msgstr "ملاحظة: هاي من ملفات الإعداد. بصلاحيات root بتطلع القيم الفعلية (sshd -T)"
+
+msgid "note: 'sshd -T' failed ({}) — evaluated from config files + OpenSSH defaults"
+msgstr "ملاحظة: الأمر sshd -T ما زبط ({})، فأخذنا القيم من ملفات الإعداد والقيم الأصلية"
+
+msgid "root can still log in with a key; enterprise baselines require 'no'"
+msgstr "root لسا بيقدر يدخل بمفتاح، والمعايير بتطلب no"
+
+msgid "used as second factor: AuthenticationMethods {}"
+msgstr "مستعمل كخطوة ثانية: AuthenticationMethods {}"
+
+msgid "macs: not set explicitly — OpenSSH defaults include hmac-sha1 and umac-64"
+msgstr "macs: مش محددة، والقائمة الأصلية فيها hmac-sha1 و umac-64"
+
+msgid "{}: not set explicitly — OpenSSH defaults apply"
+msgstr "{}: مش محددة، فبتمشي القائمة الأصلية"
+
+msgid "{}: no weak algorithms"
+msgstr "{}: ما فيها خوارزميات ضعيفة"
+
+msgid "{} weak: {}"
+msgstr "{} فيها ضعيف: {}"
+
+msgid "no AllowUsers / AllowGroups / DenyUsers / DenyGroups directive"
+msgstr "ما في أي تحديد لمين مسموح يدخل (AllowUsers أو AllowGroups)"
+
+msgid "{}: group-readable by root group; should be 0600"
+msgstr "{}: مجموعة root بتقدر تقراه، ولازم يكون 0600"
+
+msgid "no host public keys readable"
+msgstr "ما قدرنا نقرا مفاتيح السيرفر العامة"
+
+msgid "{}: DSA key (deprecated)"
+msgstr "{}: مفتاح DSA (نوع قديم)"
+
+msgid "{}: RSA {} bits (< 3072)"
+msgstr "{}: مفتاح RSA طوله {} بت (أقل من 3072)"
+
+msgid "{} has UID 0"
+msgstr "{} رقمه 0"
+
+msgid "root is the only UID 0 account"
+msgstr "root هو الوحيد اللي رقمه 0"
+
+msgid "accounts without password: {}"
+msgstr "حسابات بدون كلمة سر: {}"
+
+msgid "all accounts have a password hash or are locked"
+msgstr "كل الحسابات إلها كلمة سر أو مقفولة"
+
+msgid "all accounts use /etc/shadow"
+msgstr "كل الحسابات كلمات سرها بملف /etc/shadow"
+
+msgid "users with password age > 365: {}"
+msgstr "مستخدمين كلمة سرهم بتضل أكثر من سنة: {}"
+
+msgid "accounts with weak hash (MD5/SHA-256/DES): {}"
+msgstr "حسابات بصمة كلمة سرها ضعيفة: {}"
+
+msgid "pam_pwquality is not used in the PAM password stack"
+msgstr "pam_pwquality مش مستعمل، يعني ما في شروط على كلمات السر"
+
+msgid "CIS requires ≥ 14"
+msgstr "معيار CIS بيطلب 14 أو أكثر"
+
+msgid "neither pam_faillock nor pam_tally2 is in the PAM auth stack"
+msgstr "لا pam_faillock ولا pam_tally2 مستعمل، يعني ما في قفل بعد المحاولات الغلط"
+
+msgid "some files still set a permissive umask"
+msgstr "في ملفات لسا بتحط umask متساهل"
+
+msgid "no umask configured (system default 022)"
+msgstr "ما في umask محدد (الأصل 022)"
+
+msgid "TMOUT is not set"
+msgstr "TMOUT مش محدد"
+
+msgid "{} (uid {}, {})"
+msgstr "{} (رقمه {}، والـ shell تبعه {})"
+
+msgid "all accounts below UID {} use nologin/false"
+msgstr "كل الحسابات تحت الرقم {} ما بتقدر تفتح تيرمنال"
+
+msgid "sudo is not installed: admins must log in as root, losing accountability"
+msgstr "sudo مش مثبّت: المدراء مضطرين يدخلوا باسم root، وما بتعرف مين عمل شو"
+
+msgid "sudo not installed"
+msgstr "sudo مش مثبّت"
+
+msgid "no NOPASSWD or !authenticate rules"
+msgstr "ما في استثناءات من كلمة السر"
+
+msgid "pam_wheel.so use_uid is not enabled in /etc/pam.d/su"
+msgstr "pam_wheel.so مش مفعّل بملف /etc/pam.d/su"
+
+msgid "useradd INACTIVE={} (never)"
+msgstr "useradd INACTIVE={} (ولا مرة بينقفل)"
+
+msgid "{}: owned by {}, not {}"
+msgstr "{}: صاحبه {} مش {}"
+
+msgid "{}: mode {}"
+msgstr "{}: صلاحياته {}"
+
+msgid "{}: mode {} (writable by others)"
+msgstr "{}: صلاحياته {} (غير صاحبه بيقدر يكتب فيه)"
+
+msgid "no interactive user home directories found"
+msgstr "ما في مجلدات مستخدمين عاديين"
+
+msgid "{} home directories checked"
+msgstr "انفحص {} مجلد مستخدم"
+
+msgid "{} exists"
+msgstr "{} موجود"
+
+msgid "duplicate user name {}"
+msgstr "اسم مستخدم مكرر: {}"
+
+msgid "all user names, UIDs and GIDs are unique"
+msgstr "ما في أسماء أو أرقام مكررة"
+
+msgid "no MFA module (TOTP/U2F/Duo) or SSH certificate authority detected"
+msgstr "ما لقينا أي تحقق بخطوتين (TOTP أو U2F أو Duo) ولا شهادات SSH"
+
+msgid "interactive accounts: {}"
+msgstr "حسابات بتقدر تفتح تيرمنال: {}"
+
+msgid "{}: missing or unreadable"
+msgstr "{}: مش موجود أو ما بينقرا"
+
+msgid "{}: {} {} (expected ≤{} {})"
+msgstr "{}: صلاحياته {} وصاحبه {} (المفروض {} أو أقل، وصاحبه {})"
+
+msgid "scanned {} entries in {}"
+msgstr "انفحص {} ملف ومجلد خلال {}"
+
+msgid "scanned {} entries in {} — INCOMPLETE (time budget reached; increase with -scan-timeout)"
+msgstr "انفحص {} ملف ومجلد خلال {}، والوقت خلص قبل ما نكمّل الباقي"
+
+msgid "filesystem scan disabled (-no-fs-scan)"
+msgstr "فحص الملفات كان مطفي بهالمرة"
+
+msgid "note: users from LDAP/AD (sssd) appear unowned if not listed in /etc/passwd"
+msgstr "ملاحظة: ملفات مستخدمين LDAP أو AD بتبيّن بدون صاحب إذا مش مذكورين بـ /etc/passwd"
+
+msgid "{} SUID/SGID files found"
+msgstr "لقينا {} ملف SUID/SGID"
+
+msgid "DANGEROUS SUID/SGID (root backdoor): {}"
+msgstr "خطير! برامج بتعطي root لأي حدا: {}"
+
+msgid "review these non-standard SUID/SGID files:"
+msgstr "راجع هالملفات، مش من الملفات المعتادة بالنظام:"
+
+msgid "no '* hard core 0' limit and systemd-coredump storage not disabled"
+msgstr "ما في حد «* hard core 0»، وتخزين ملفات الانهيار مش مطفي"
+
+msgid "{}: currently LOADED"
+msgstr "{}: محمّل هلق"
+
+msgid "{}: not available in this kernel"
+msgstr "{}: مش موجود بهالنواة"
+
+msgid "{}: disabled (install → /bin/false)"
+msgstr "{}: معطّل"
+
+msgid "{}: loadable (not disabled)"
+msgstr "{}: ممكن يتحمّل (مش معطّل)"
+
+msgid "container/virtualisation runtime detected: forwarding is required by it — make sure FORWARD chain policy is DROP"
+msgstr "السيرفر عليه Docker أو متله وبيحتاج التمرير. تأكد إنه سلسلة FORWARD بالجدار أصلها DROP"
+
+msgid "loose mode (2); CIS recommends strict mode (1) unless asymmetric routing is used"
+msgstr "الوضع المتساهل (2). معيار CIS بينصح بالصارم (1) إلا إذا الطريق رايح غير راجع"
+
+msgid "if this host gets its IPv6 address by SLAAC (common in clouds) keep RAs on and filter them at the switch"
+msgstr "إذا السيرفر بياخد عنوان IPv6 من هون (شائع بالكلاود) خلّيها شغّالة"
+
+msgid "no services listen on non-loopback addresses"
+msgstr "ما في خدمات مفتوحة على الشبكة"
+
+msgid "no default-deny firewall protects these ports"
+msgstr "ما في جدار بيحمي هالمنافذ"
+
+msgid "a default-deny firewall is active — confirm these ports are only allowed from trusted sources"
+msgstr "في جدار شغّال. تأكد إنه هالمنافذ مسموحة للعناوين الموثوقة بس"
+
+msgid "no sensitive service listens on a public/wildcard address"
+msgstr "ما في خدمة حساسة مفتوحة للعالم"
+
+msgid "wireless interfaces: {}"
+msgstr "كروت واي فاي: {}"
+
+msgid "no wireless interfaces"
+msgstr "ما في كروت واي فاي"
+
+msgid "{} is not a separate mount"
+msgstr "{} مش على قسم لحاله"
+
+msgid "{} mounted ({}) with {}"
+msgstr "{} مركّب ({}) بهالخيارات: {}"
+
+msgid "missing options: {}"
+msgstr "خيارات ناقصة: {}"
+
+msgid "/tmp is mounted from {}"
+msgstr "/tmp مركّب من {}"
+
+msgid "/tmp is part of the root filesystem"
+msgstr "/tmp جزء من القرص الأساسي"
+
+msgid "/home is not a separate partition (CIS L2)"
+msgstr "/home مش على قسم لحاله"
+
+msgid "not separate: {}"
+msgstr "مش على أقسام لحالها: {}"
+
+msgid "separate: {}"
+msgstr "على أقسام لحالها: {}"
+
+msgid "autofs is enabled"
+msgstr "autofs شغّال"
+
+msgid "autofs is not enabled"
+msgstr "autofs مطفي"
+
+msgid "encrypted device {}"
+msgstr "قرص مشفّر: {}"
+
+msgid "no LUKS/dm-crypt volumes found — confirm encryption is provided by the hypervisor/cloud volume service"
+msgstr "ما في أقراص مشفّرة بـ LUKS. تأكد إنه مزوّد الاستضافة بيشفّرها من عنده"
+
+msgid "{} security update(s), {} update(s) in total"
+msgstr "{} تحديث أمني، و{} تحديث بالمجموع"
+
+msgid "security: {}"
+msgstr "الأمنية: {}"
+
+msgid "no supported package manager found"
+msgstr "ما لقينا مدير حزم بنعرفه"
+
+msgid "apt-get simulation failed: {}"
+msgstr "ما قدرنا نسأل apt عن التحديثات: {}"
+
+msgid "package lists are {} days old — run 'apt-get update' for an accurate count"
+msgstr "قوائم الحزم عمرها {} يوم. شغّل apt-get update ليطلع العدد مضبوط"
+
+msgid "{} check-update failed (no network/repo access?): {}"
+msgstr "{} ما قدر يشوف التحديثات (يمكن ما في إنترنت): {}"
+
+msgid "this distribution's repositories may not publish security advisories; treat all updates as potentially security-relevant"
+msgstr "مستودعات هالتوزيعة ممكن ما بتميّز التحديثات الأمنية، فاعتبرها كلها مهمة"
+
+msgid "Alpine does not tag security updates; all pending updates are counted"
+msgstr "Alpine ما بيميّز التحديثات الأمنية، فحسبناها كلها"
+
+msgid "Arch does not tag security updates; all pending updates are counted"
+msgstr "Arch ما بيميّز التحديثات الأمنية، فحسبناها كلها"
+
+msgid "unattended-upgrades installed but not enabled"
+msgstr "unattended-upgrades مثبّت بس مش مفعّل"
+
+msgid "unattended-upgrades enabled ({})"
+msgstr "unattended-upgrades شغّال ({})"
+
+msgid "{} enabled, updates applied automatically"
+msgstr "{} شغّال، والتحديثات بتتثبّت لحالها"
+
+msgid "{} enabled but apply_updates = no (download/notify only)"
+msgstr "{} شغّال، بس بينزّل أو بينبّه بدون ما يثبّت"
+
+msgid "{} is running (verify a patch baseline is assigned)"
+msgstr "{} شغّال (تأكد إنه إله سياسة تحديث)"
+
+msgid "no automatic update mechanism or patch-management agent detected"
+msgstr "ما في تحديث تلقائي ولا أداة بتدير التحديثات"
+
+msgid "/run/reboot-required exists{}"
+msgstr "النظام طالب إعادة تشغيل{}"
+
+msgid "needs-restarting -r: reboot is required"
+msgstr "النظام طالب إعادة تشغيل"
+
+msgid "running {}, newest installed {}"
+msgstr "شغّال على {}، وأحدث نواة مثبّتة {}"
+
+msgid "no pending reboot detected"
+msgstr "ما في إعادة تشغيل معلّقة"
+
+msgid "package manager not supported for this check"
+msgstr "هالبند ما بيعرف مدير الحزم اللي على السيرفر"
+
+msgid "package signatures are verified for all configured repositories"
+msgstr "كل المستودعات بيتم التحقق من توقيعها"
+
+msgid "{} is not in the built-in end-of-life table — check the vendor lifecycle page"
+msgstr "{} مش بجدول مواعيد الدعم عنا. شوف صفحة الشركة"
+
+msgid "{} {}: standard security support ends {}"
+msgstr "{} {}: الدعم الأمني بينتهي بتاريخ {}"
+
+msgid "{} {}: standard security support ENDED on {}"
+msgstr "{} {}: الدعم الأمني انتهى بتاريخ {}"
+
+msgid "Ubuntu Pro ESM is enabled — security fixes still delivered; plan the upgrade"
+msgstr "Ubuntu Pro ESM شغّال، فالتحديثات الأمنية لسا بتوصل. خطّط للترقية"
+
+msgid "extended paid support (Ubuntu Pro ESM, RHEL ELS, Debian ELTS) is required to keep receiving fixes"
+msgstr "لتضل توصلك تحديثات لازم دعم مدفوع (Ubuntu Pro ESM، RHEL ELS، Debian ELTS)"
+
+msgid "only {} days left — plan the upgrade now"
+msgstr "ضايل {} يوم بس. خطّط للترقية من هلق"
+
+msgid "installed: {}, running: {}, enabled at boot: {}"
+msgstr "مثبّت: {}، شغّال: {}، بيشتغل مع الإقلاع: {}"
+
+msgid "auditd is not installed (see LOG-01)"
+msgstr "auditd مش مثبّت (شوف البند LOG-01)"
+
+msgid "auditd not installed"
+msgstr "auditd مش مثبّت"
+
+msgid "source: {} — {}/{} event groups covered"
+msgstr "المصدر: {}. مغطّى {} من {} مجموعة أحداث"
+
+msgid "missing: {}"
+msgstr "ناقص: {}"
+
+msgid "note: rules are not immutable (-e 2) — an attacker with root can silently remove them"
+msgstr "ملاحظة: القواعد مش مقفولة (-e 2)، واللي معه root بيقدر يشيلها بصمت"
+
+msgid "{} is running"
+msgstr "{} شغّال"
+
+msgid "journald running, Storage={}, persistent: {}"
+msgstr "journald شغّال، Storage={}، بيحفظ على القرص: {}"
+
+msgid "no syslog daemon or persistent journal found"
+msgstr "ما في خدمة سجلات ولا سجل محفوظ على القرص"
+
+msgid "no remote syslog target or log-shipping agent found"
+msgstr "السجلات ما بتنبعت لأي مكان برّا السيرفر"
+
+msgid "no world-writable log files; sensitive logs are not world-readable"
+msgstr "السجلات ما بيعدّلها ولا بيقرا الحساس منها إلا المسموح إلهم"
+
+msgid "logrotate installed but neither logrotate.timer nor a cron.daily job is enabled"
+msgstr "logrotate مثبّت، بس ما في شي بيشغّله كل يوم"
+
+msgid "logrotate is installed and scheduled"
+msgstr "logrotate مثبّت ومجدول"
+
+msgid "logrotate is not installed/configured"
+msgstr "logrotate مش مثبّت"
+
+msgid "no time synchronisation service is running"
+msgstr "ما في خدمة بتزامن الوقت"
+
+msgid "clock is NOT synchronised yet (check NTP server reachability)"
+msgstr "الساعة لسا مش متزامنة (تأكد إنه السيرفر بيوصل لخادم الوقت)"
+
+msgid "clock is synchronised"
+msgstr "الساعة متزامنة"
+
+msgid "SELinux is enforcing"
+msgstr "SELinux شغّال وبيمنع"
+
+msgid "SELinux is in PERMISSIVE mode (logs but does not block)"
+msgstr "SELinux بوضع permissive: بيسجّل بس ما بيمنع"
+
+msgid "SELinux is disabled"
+msgstr "SELinux مطفي"
+
+msgid "AppArmor is enabled"
+msgstr "AppArmor شغّال"
+
+msgid "AppArmor is enabled (run as root to count enforced profiles)"
+msgstr "AppArmor شغّال"
+
+msgid "AppArmor is enabled: {} profiles enforcing, {} complain"
+msgstr "AppArmor شغّال: {} ملف حصر بيمنع، و{} بيسجّل بس"
+
+msgid "AppArmor enabled but no profile is in enforce mode ({} complain)"
+msgstr "AppArmor شغّال بس ولا ملف حصر بيمنع ({} بيسجّل بس)"
+
+msgid "neither SELinux nor AppArmor is active"
+msgstr "لا SELinux ولا AppArmor شغّال"
+
+msgid "kernel command line contains {}"
+msgstr "سطر إقلاع النواة فيه {}"
+
+msgid "apparmor.service is not enabled at boot"
+msgstr "apparmor ما بيشتغل مع الإقلاع"
+
+msgid "no MAC system active (see MAC-01)"
+msgstr "ما في نظام حصر شغّال (شوف البند MAC-01)"
+
+msgid "no MAC system active"
+msgstr "ما في نظام حصر شغّال"
+
+msgid "no MAC-disabling boot parameters"
+msgstr "ما في خيار إقلاع بيطفّي الحماية"
+
+msgid "{} profile(s) in complain mode:"
+msgstr "{} ملف حصر بيسجّل بس وما بيمنع:"
+
+msgid "all loaded AppArmor profiles are enforcing"
+msgstr "كل ملفات الحصر شغّالة وبتمنع"
+
+msgid "{}: unit {} is {}"
+msgstr "{}: الخدمة {} حالتها {}"
+
+msgid "{}: process {} (pid {}) running"
+msgstr "{}: البرنامج {} شغّال (رقمه {})"
+
+msgid "{}: listening on {}"
+msgstr "{}: بيستقبل على {}"
+
+msgid "no telnet, rsh/rlogin, tftp, NIS, talk or inetd services"
+msgstr "ما في telnet ولا rsh ولا tftp ولا أخواتهم"
+
+msgid "disable any of these that this server does not need"
+msgstr "طفّي منهم اللي هالسيرفر مش محتاجه"
+
+msgid "no common optional services (avahi, cups, nfs, samba, snmp, ftp, …) running"
+msgstr "ما في خدمات زيادة شغّالة (طباعة، مشاركة ملفات، FTP…)"
+
+msgid "installed: {}"
+msgstr "مثبّت: {}"
+
+msgid "no clear-text client tools found"
+msgstr "ما في أدوات اتصال غير مشفّرة"
+
+msgid "ignore if this host IS a mail server"
+msgstr "تجاهلها إذا هالسيرفر هو خادم البريد"
+
+msgid "no MTA listening on non-loopback addresses"
+msgstr "ما في خادم بريد مفتوح على الشبكة"
+
+msgid "ctrl-alt-del.target is masked"
+msgstr "Ctrl-Alt-Del معطّل"
+
+msgid "ctrl-alt-del.target is not masked"
+msgstr "Ctrl-Alt-Del لسا بيعيد تشغيل السيرفر"
+
+msgid "no X server binaries found"
+msgstr "ما في واجهة رسومية"
+
+msgid "{} is installed"
+msgstr "{} مثبّت"
+
+msgid "{} is enabled"
+msgstr "{} شغّال"
+
+msgid "debug-shell is not enabled"
+msgstr "debug-shell مطفي"
+
+msgid "prelink not installed; no crash reporter enabled"
+msgstr "ما في prelink ولا برنامج بيبعت تقارير أعطال"
+
+msgid "AIDE installed but database NOT initialised"
+msgstr "AIDE مثبّت بس قاعدة البصمات ما انعملت"
+
+msgid "no file integrity monitoring tool found"
+msgstr "ما في برنامج بيراقب سلامة الملفات"
+
+msgid "no FIM tool installed (see INT-01)"
+msgstr "ما في برنامج بيراقب سلامة الملفات (شوف البند INT-01)"
+
+msgid "AIDE is installed but no scheduled check was found"
+msgstr "AIDE مثبّت بس ما في فحص مجدول"
+
+msgid "no sshd jail enabled"
+msgstr "حماية SSH فيه مش مفعّلة"
+
+msgid "no fail2ban, CrowdSec or sshguard running"
+msgstr "ما في fail2ban ولا CrowdSec ولا sshguard شغّال"
+
+msgid "running: {}"
+msgstr "شغّال: {}"
+
+msgid "no EDR / antivirus / HIDS agent detected"
+msgstr "ما في برنامج حماية (EDR أو مضاد فيروسات)"
+
+msgid "no rootkit scanner installed"
+msgstr "ما في أداة كشف rootkits"
+
+msgid "GRUB configuration not found (other bootloader or direct kernel boot)"
+msgstr "ما لقينا GRUB (يمكن السيرفر بيقلع بطريقة ثانية)"
+
+msgid "GRUB configuration not found"
+msgstr "ما لقينا إعدادات GRUB"
+
+msgid "superuser and PBKDF2 password defined in {}"
+msgstr "GRUB عليه كلمة سر ({})"
+
+msgid "no GRUB superuser/password configured"
+msgstr "GRUB ما عليه كلمة سر"
+
+msgid "rescue/emergency units not found"
+msgstr "ما لقينا وضع الطوارئ"
+
+msgid "system booted in legacy BIOS mode — Secure Boot not available"
+msgstr "السيرفر بيقلع بوضع BIOS القديم، والإقلاع الآمن مش متاح فيه"
+
+msgid "Secure Boot is enabled"
+msgstr "الإقلاع الآمن شغّال"
+
+msgid "UEFI boot, but Secure Boot is disabled"
+msgstr "السيرفر بيقلع بـ UEFI بس الإقلاع الآمن مطفي"
+
+msgid "Secure Boot is disabled"
+msgstr "الإقلاع الآمن مطفي"
+
+msgid "Secure Boot state could not be determined"
+msgstr "ما قدرنا نعرف حالة الإقلاع الآمن"
+
+msgid "cron is not installed"
+msgstr "cron مش مثبّت"
+
+msgid "{} does not exist"
+msgstr "{} مش موجود"
+
+msgid "cron/at not installed"
+msgstr "cron و at مش مثبّتين"
+
+msgid "{} ({} job(s))"
+msgstr "{} (فيه {} مهمة)"
+
+msgid "user crontabs: {}"
+msgstr "مستخدمين عندهم مهام: {}"
+
+msgid "systemd timers: {}"
+msgstr "مؤقتات systemd: {}"
+
+msgid "Docker is not installed"
+msgstr "Docker مش مثبّت"
+
+msgid "Docker API only on the local unix socket (or protected by TLS)"
+msgstr "Docker API مش مفتوح على الشبكة (أو محمي بـ TLS)"
+
+msgid "docker.sock not present (daemon not running)"
+msgstr "docker.sock مش موجود (Docker مش شغّال)"
+
+msgid "docker group has no members"
+msgstr "مجموعة docker فاضية"
+
+msgid "docker group members (root-equivalent): {}"
+msgstr "أعضاء مجموعة docker (عملياً root): {}"
+
+msgid "Docker daemon is not running"
+msgstr "Docker مش شغّال"
+
+msgid "no running containers"
+msgstr "ما في حاويات شغّالة"
+
+msgid "{} running container(s), {} run as root inside the container"
+msgstr "{} حاوية شغّالة، {} منها بتشتغل باسم root جوّاها"
+
+msgid "missing in /etc/docker/daemon.json: {}"
+msgstr "ناقص بملف /etc/docker/daemon.json: {}"
+
+msgid "{} is missing or empty"
+msgstr "{} مش موجود أو فاضي"
+
+msgid "{} discloses OS information: {}"
+msgstr "{} بيكشف نوع النظام: {}"
+
+msgid "banner file permissions too open"
+msgstr "صلاحيات ملفات الرسائل متساهلة"
+
+msgid "crypto policy: {}"
+msgstr "سياسة التشفير: {}"
+
+msgid "no system crypto policy or OpenSSL config found"
+msgstr "ما لقينا سياسة تشفير ولا إعدادات OpenSSL"
+
+msgid "OpenSSL defaults not weakened (TLS ≥ 1.2, SECLEVEL ≥ 2)"
+msgstr "إعدادات OpenSSL الأصلية ما حدا ضعّفها"
+
+msgid "could not determine root's PATH"
+msgstr "ما قدرنا نعرف مسار أوامر root"
+
+msgid "{} owned by {}"
+msgstr "{} صاحبه {}"
+
+msgid "{} is group/world-writable ({})"
+msgstr "{} غير صاحبه بيقدر يكتب فيه ({})"
+
+msgid "found: {}"
+msgstr "لقينا: {}"
+
+msgid "remove them, or restrict execution to root: chmod 0750 <compiler>"
+msgstr "شيلهم، أو خلّي root بس يشغّلهم: chmod 0750 <compiler>"
+
+msgid "no compilers found"
+msgstr "ما في أدوات برمجة"
+
+msgid "{} (should be ≤ 15 minutes)"
+msgstr "{} (لازم 15 دقيقة أو أقل)"
+
+msgid "SSH user certificates via TrustedUserCAKeys {}"
+msgstr "شهادات SSH للمستخدمين عن طريق TrustedUserCAKeys {}"
+
+msgid "daemon.json hosts: {} without tlsverify"
+msgstr "Docker بيستقبل أوامر على {} بدون tlsverify (ملف daemon.json)"
+
+msgid "dockerd started with: {}"
+msgstr "Docker شغّال بهالأمر: {}"
+
+msgid "DEFAULT_INPUT_POLICY={} (from /etc/default/ufw; run as root for live state)"
+msgstr "DEFAULT_INPUT_POLICY={} (من ملف /etc/default/ufw. بصلاحيات root بتطلع الحالة الفعلية)"
+
+msgid "num_logs = {} (rotation keeps few files — ship logs off-host)"
+msgstr "num_logs = {} (بيحتفظ بملفات قليلة، فابعت السجلات لبرّا السيرفر)"
+
+msgid "live process list required"
+msgstr "هالبند بده قائمة البرامج الشغّالة"
+
+msgid "openssl.cnf CipherString lowers SECLEVEL to {}"
+msgstr "ملف openssl.cnf منزّل SECLEVEL لـ {}"
+
+msgid "relative/empty entry {}"
+msgstr "مسار فاضي أو مش كامل: {}"
+
+msgid "Run from an elevated prompt (Run as administrator) to evaluate this control ({})."
+msgstr "هالبند بده صلاحيات المسؤول ({})."
+
+msgid "could not read data: {}"
+msgstr "ما قدرنا نقرا البيانات: {}"
+
+msgid "security policy export failed: {}"
+msgstr "ما قدرنا نقرا سياسة الأمان: {}"
+
+msgid "security policy was not collected"
+msgstr "سياسة الأمان ما انقرت"
+
+msgid "audit policy could not be read: {}"
+msgstr "ما قدرنا نقرا سياسة المراقبة: {}"
+
+msgid "audit policy not collected"
+msgstr "سياسة المراقبة ما انقرت"
+
+msgid "source: {}"
+msgstr "المصدر: {}"
+
+msgid "{} security/critical and {} other update(s) missing"
+msgstr "ناقص {} تحديث أمني أو حرج، و{} تحديث ثاني"
+
+msgid "Windows Update search disabled (-no-wu)"
+msgstr "البحث عن التحديثات كان مطفي بهالمرة"
+
+msgid "could not query {}"
+msgstr "ما قدرنا نسأل {}"
+
+msgid "patch status could not be verified"
+msgstr "فما بنعرف شو ناقص من تحديثات"
+
+msgid "last update installed {} ({} days ago, from {})"
+msgstr "آخر تحديث انثبّت بتاريخ {} (قبل {} يوم، من {})"
+
+msgid "no update installation date could be determined"
+msgstr "ما قدرنا نعرف متى انثبّت آخر تحديث"
+
+msgid "no update policy, WSUS or patch-management agent detected (OS default may only download/notify)"
+msgstr "ما في سياسة تحديث ولا WSUS ولا أداة بتديرها (ويندوز لحاله ممكن بس ينزّل أو ينبّه)"
+
+msgid "NoAutoUpdate = 1 (automatic updates disabled by policy)"
+msgstr "التحديث التلقائي مطفي بسياسة (NoAutoUpdate = 1)"
+
+msgid "Component Based Servicing: RebootPending"
+msgstr "في تحديثات مستنية إعادة تشغيل (RebootPending)"
+
+msgid "Windows Update: RebootRequired"
+msgstr "Windows Update طالب إعادة تشغيل"
+
+msgid "no pending reboot"
+msgstr "ما في إعادة تشغيل معلّقة"
+
+msgid "{}: extended support ends {}"
+msgstr "{}: الدعم بينتهي بتاريخ {}"
+
+msgid "{}: extended support ENDED {} (security fixes only with paid Extended Security Updates)"
+msgstr "{}: الدعم انتهى بتاريخ {} (التحديثات الأمنية صارت بالدعم المدفوع بس)"
+
+msgid "{}: extended support ended {}; security fixes only with paid ESU (until {})"
+msgstr "{}: الدعم انتهى بتاريخ {}، والتحديثات الأمنية بالدعم المدفوع بس (لحد {})"
+
+msgid "{}: extended support ended {} and the paid ESU program ended {} — NO more security updates"
+msgstr "{}: الدعم انتهى بتاريخ {}، وحتى المدفوع انتهى بتاريخ {}. ما ضل أي تحديثات أمنية"
+
+msgid "{} days left — upgrade now or buy Extended Security Updates"
+msgstr "ضايل {} يوم. رقّي هلق أو اشتري الدعم الممدد"
+
+msgid "enabled: {}"
+msgstr "شغّال على: {}"
+
+msgid "DISABLED on: {}"
+msgstr "مطفي على: {}"
+
+msgid "{}: log dropped={}, size={} KB"
+msgstr "{}: تسجيل الممنوع={}، الحجم={} KB"
+
+msgid "{} {} open to any address: {} (profile {})"
+msgstr "{} على المنفذ {} مفتوح لأي عنوان: {} (على شبكات {})"
+
+msgid "{} allows ALL ports/protocols from any address (profile {})"
+msgstr "{} بتسمح بكل المنافذ من أي عنوان (على شبكات {})"
+
+msgid "applies to Domain/Private profiles only - still restrict to admin subnets"
+msgstr "هاد على شبكات الدومين والخاصة بس، ومع هيك خلّيه لعناوين المدراء"
+
+msgid "{} enabled inbound allow rules checked; none expose admin/DB ports to any address"
+msgstr "انفحصت {} قاعدة، وما في منفذ إدارة أو قاعدة بيانات مفتوح للكل"
+
+msgid "{} is not defined"
+msgstr "{} مش محدد"
+
+msgid "account lockout is disabled (see ACC-07)"
+msgstr "قفل الحساب مطفي (شوف البند ACC-07)"
+
+msgid "Guest account is ENABLED"
+msgstr "حساب الضيف شغّال"
+
+msgid "Guest account ({}) is ENABLED"
+msgstr "حساب الضيف ({}) شغّال"
+
+msgid "Guest account ({}) is disabled"
+msgstr "حساب الضيف ({}) معطّل"
+
+msgid "built-in Administrator (RID 500) is still named '{}'"
+msgstr "حساب المسؤول الأصلي لسا اسمه {}"
+
+msgid "built-in Administrator is renamed to '{}'"
+msgstr "حساب المسؤول الأصلي صار اسمه {}"
+
+msgid "domain controller: there are no local accounts"
+msgstr "متحكم دومين: ما عليه حسابات محلية"
+
+msgid "enabled accounts with 'password not required': {}"
+msgstr "حسابات شغّالة وكلمة السر مش مطلوبة منها: {}"
+
+msgid "{} local accounts checked"
+msgstr "انفحص {} حساب محلي"
+
+msgid "members of {}: {}"
+msgstr "أعضاء مجموعة {}: {}"
+
+msgid "broad groups are local administrators: {}"
+msgstr "مجموعات عامة إلها صلاحيات المسؤول: {}"
+
+msgid "admin: {} [{}] {}"
+msgstr "مسؤول: {} [{}] {}"
+
+msgid "enabled local accounts: {}"
+msgstr "حسابات محلية شغّالة: {}"
+
+msgid "{} (passwords never expire)"
+msgstr "{} (كلمات السر ما بتنتهي)"
+
+msgid "{} held by: {}"
+msgstr "{} مع: {}"
+
+msgid "{} also held by: {}"
+msgstr "{} كمان مع: {}"
+
+msgid "review: {}"
+msgstr "راجع: {}"
+
+msgid "all sensitive privileges are limited to Administrators / built-in operators"
+msgstr "كل الصلاحيات الحساسة مع المسؤولين بس"
+
+msgid "NTLMv2 is sent but LM/NTLMv1 are still accepted"
+msgstr "السيرفر بيبعت NTLMv2، بس لسا بيقبل الأقدم"
+
+msgid "LAPS is not configured"
+msgstr "LAPS مش مفعّل"
+
+msgid "not domain-joined"
+msgstr "السيرفر مش منضم لدومين"
+
+msgid "not a domain member server"
+msgstr "السيرفر مش عضو بدومين"
+
+msgid "not a domain controller"
+msgstr "هالسيرفر مش متحكم دومين"
+
+msgid "domain controller: no local accounts"
+msgstr "متحكم دومين: ما عليه حسابات محلية"
+
+msgid "not domain-joined: LAPS is unavailable — make sure the local Administrator password is unique and vaulted (PAM)"
+msgstr "السيرفر مش منضم لدومين، فما في LAPS. خلّي كلمة سر المسؤول المحلي مختلفة عن كل السيرفرات ومحفوظة بمكان آمن"
+
+msgid "VBS status {} (2 = running), Credential Guard running: {}, HVCI running: {}"
+msgstr "حالة VBS {} (2 يعني شغّال)، Credential Guard شغّال: {}، HVCI شغّال: {}"
+
+msgid "automatic logon is not configured"
+msgstr "ما في دخول تلقائي"
+
+msgid "DefaultPassword is stored in clear text in the registry (value redacted)"
+msgstr "كلمة سر الدخول التلقائي مخزّنة مكشوفة بالـ Registry"
+
+msgid "SupportedEncryptionTypes not configured (RC4 still allowed by default)"
+msgstr "أنواع التشفير مش محددة، فـ RC4 لسا مسموح"
+
+msgid "SMB1 server protocol: {}"
+msgstr "بروتوكول SMB1 بالسيرفر: {}"
+
+msgid "SMB1 client is still enabled"
+msgstr "SMB1 لسا شغّال من جهة العميل"
+
+msgid "server signing required: {} ({})"
+msgstr "التوقيع مطلوب بالسيرفر: {} ({})"
+
+msgid "client signing required"
+msgstr "التوقيع مطلوب"
+
+msgid "client signing not required"
+msgstr "التوقيع مش مطلوب"
+
+msgid "LLMNR disabled by policy: {}"
+msgstr "LLMNR مطفي بسياسة: {}"
+
+msgid "NetBIOS over TCP/IP enabled on: {}"
+msgstr "NetBIOS شغّال على: {}"
+
+msgid "NetBIOS over TCP/IP disabled on all adapters"
+msgstr "NetBIOS مطفي على كل الكروت"
+
+msgid "mDNS enabled (EnableMDNS not 0)"
+msgstr "mDNS شغّال"
+
+msgid "mDNS disabled"
+msgstr "mDNS مطفي"
+
+msgid "read access for everyone: confirm the data is meant to be public"
+msgstr "الكل بيقدر يقراها: تأكد إنه هالبيانات عامة عن قصد"
+
+msgid "{} non-administrative shares checked"
+msgstr "انفحصت {} مشاركة"
+
+msgid "not explicitly disabled"
+msgstr "مش مطفي بشكل صريح"
+
+msgid "Windows Firewall does not block inbound by default on every profile"
+msgstr "جدار ويندوز ما بيمنع الداخل على كل الشبكات"
+
+msgid "no sensitive service listening on a non-loopback address"
+msgstr "ما في خدمة حساسة مفتوحة على الشبكة"
+
+msgid "SNMP service not running / no default communities"
+msgstr "SNMP مش شغّال، وما في كلمات افتراضية"
+
+msgid "Remote Desktop is disabled"
+msgstr "سطح المكتب البعيد (RDP) مطفي"
+
+msgid "NLA is not required"
+msgstr "NLA مش مطلوب"
+
+msgid "NLA required ({})"
+msgstr "NLA مطلوب ({})"
+
+msgid "idle session limit not set to <= 15 min"
+msgstr "الجلسات المنسية ما بتسكّر خلال 15 دقيقة"
+
+msgid "disconnected session limit not set to 1 min"
+msgstr "الجلسات المقطوعة بتضل مفتوحة"
+
+msgid "drive redirection allowed"
+msgstr "تمرير الأقراص مسموح"
+
+msgid "drive redirection disabled"
+msgstr "تمرير الأقراص ممنوع"
+
+msgid "saved RDP credentials accepted (fPromptForPassword not 1)"
+msgstr "بيقبل كلمات سر محفوظة"
+
+msgid "WinRM service not running"
+msgstr "WinRM مش شغّال"
+
+msgid "WinRM service is not running"
+msgstr "WinRM مش شغّال"
+
+msgid "listeners: {} (HTTP only)"
+msgstr "بيستقبل على: {} (بدون HTTPS)"
+
+msgid "listeners: {}"
+msgstr "بيستقبل على: {}"
+
+msgid "not set (patched systems default to Mitigated)"
+msgstr "مش محدد (الأنظمة المحدّثة محمية بالأصل)"
+
+msgid "{} disabled"
+msgstr "{} معطّل"
+
+msgid "{} enabled"
+msgstr "{} شغّال"
+
+msgid "{} enabled (OS default)"
+msgstr "{} شغّال (الأصل بويندوز)"
+
+msgid "{} not configured (disabled by default on 2016+)"
+msgstr "{} مش محدد (مطفي بالأصل من 2016 وطالع)"
+
+msgid "{} not disabled (OS default: enabled)"
+msgstr "{} مش مطفي (شغّال بالأصل)"
+
+msgid "no weak cipher enabled"
+msgstr "ما في تشفير ضعيف شغّال"
+
+msgid "{}: {} (required: {})"
+msgstr "{}: {} (المطلوب: {})"
+
+msgid "command line is NOT included in process creation events"
+msgstr "سطر الأوامر ما بيتسجّل مع تشغيل البرامج"
+
+msgid "command line included in 4688 events"
+msgstr "سطر الأوامر بيتسجّل"
+
+msgid "{}: {} MB ({}) - minimum {} MB"
+msgstr "{}: حجمه {} MB ({})، والأقل {} MB"
+
+msgid "script block logging is not enabled"
+msgstr "تسجيل أوامر PowerShell مطفي"
+
+msgid "script block logging enabled"
+msgstr "تسجيل أوامر PowerShell شغّال"
+
+msgid "no event forwarding (WEF) or SIEM/log agent detected"
+msgstr "السجلات ما بتنبعت لأي مكان برّا السيرفر"
+
+msgid "Sysmon is not running"
+msgstr "Sysmon مش شغّال"
+
+msgid "no active antivirus detected"
+msgstr "ما في مضاد فيروسات شغّال"
+
+msgid "Microsoft Defender is not the active antivirus"
+msgstr "Microsoft Defender مش هو المضاد الشغّال"
+
+msgid "Defender signatures are {} day(s) old"
+msgstr "تعريفات Defender عمرها {} يوم"
+
+msgid "no EDR agent detected"
+msgstr "ما في برنامج EDR"
+
+msgid "tamper protection on"
+msgstr "الحماية من العبث شغّالة"
+
+msgid "tamper protection off"
+msgstr "الحماية من العبث مطفيّة"
+
+msgid "cloud protection on"
+msgstr "الحماية السحابية شغّالة"
+
+msgid "cloud-delivered protection (MAPS) disabled"
+msgstr "الحماية السحابية مطفيّة"
+
+msgid "PUA protection not in block mode"
+msgstr "البرامج غير المرغوبة ما بتنمنع"
+
+msgid "no Attack Surface Reduction rules in block mode"
+msgstr "ما في قواعد ASR بتمنع"
+
+msgid "dangerous exclusion: {}"
+msgstr "استثناء خطير: {}"
+
+msgid "Spooler is running but this is not a print server"
+msgstr "خدمة الطباعة شغّالة، وهاد مش سيرفر طباعة"
+
+msgid "no telnet, Simple TCP/IP, TFTP or RIP listener services running"
+msgstr "ما في خدمات قديمة شغّالة"
+
+msgid "PowerShell-V2 feature is installed"
+msgstr "محرّك PowerShell 2.0 مثبّت"
+
+msgid "PowerShell 2.0 engine not installed"
+msgstr "محرّك PowerShell 2.0 مش مثبّت"
+
+msgid "installed features could not be listed"
+msgstr "ما قدرنا نشوف الميزات المثبّتة"
+
+msgid "disable those this server does not need"
+msgstr "طفّي منهم اللي هالسيرفر مش محتاجه"
+
+msgid "{} services checked"
+msgstr "انفحصت {} خدمة"
+
+msgid "{} features/roles installed in total"
+msgstr "{} ميزة ودور بالمجموع"
+
+msgid "Secure Boot enabled"
+msgstr "الإقلاع الآمن شغّال"
+
+msgid "UEFI firmware, Secure Boot disabled"
+msgstr "السيرفر بيقلع بـ UEFI بس الإقلاع الآمن مطفي"
+
+msgid "legacy BIOS boot or Secure Boot state unavailable"
+msgstr "السيرفر بيقلع بالوضع القديم، أو ما قدرنا نعرف"
+
+msgid "OS volume {} protected by BitLocker"
+msgstr "قسم النظام {} محمي بـ BitLocker"
+
+msgid "OS volume {} is not protected"
+msgstr "قسم النظام {} مش مشفّر"
+
+msgid "BitLocker status unavailable (feature not installed?): {}"
+msgstr "ما قدرنا نعرف حالة BitLocker (يمكن مش مثبّت): {}"
+
+msgid "confirm disks are encrypted by the hypervisor/cloud if BitLocker is not used"
+msgstr "إذا ما بتستعمله، تأكد إنه المزوّد بيشفّر الأقراص من عنده"
+
+msgid "no legal notice text"
+msgstr "ما في رسالة تحذير"
+
+msgid "machine inactivity limit not <= 900 s"
+msgstr "الشاشة ما بتنقفل خلال 15 دقيقة"
+
+msgid "last signed-in user name is displayed"
+msgstr "آخر اسم دخل بيبيّن على الشاشة"
+
+msgid "current OS build {}"
+msgstr "رقم بناء النظام {}"
+
+msgid "AUOptions = {} (2 notify, 3 download, 4 auto-install, 7 notify+install)"
+msgstr "AUOptions = {} (2 تنبيه، 3 تنزيل، 4 تثبيت تلقائي، 7 تنبيه وتثبيت)"
+
+msgid "{}: no one"
+msgstr "{}: ولا حدا"
+
+msgid "{}: (no one)"
+msgstr "{}: ولا حدا"
+
+msgid "{} = {} (enabled by default)"
+msgstr "{} = {} (شغّال بالأصل)"
+
+msgid "EnableLUA = 1 (UAC on)"
+msgstr "EnableLUA = 1 (UAC شغّال)"
+
+msgid "EnableLUA = 0 (UAC disabled)"
+msgstr "EnableLUA = 0 (UAC مطفي)"
+
+msgid "AutoAdminLogon = {} (user {})"
+msgstr "AutoAdminLogon = {} (المستخدم {})"
+
+msgid "feature FS-SMB1 installed: {}"
+msgstr "ميزة FS-SMB1 مثبّتة: {}"
+
+msgid "{} (confirm it is required) ({}): {}"
+msgstr "{} (تأكد إنك محتاجه) ({}): {}"
+
+msgid "SEHOP on"
+msgstr "SEHOP شغّال"
+
+msgid "applies to local accounts on member servers; domain accounts follow the domain (or fine-grained) password policy"
+msgstr "هاد للحسابات المحلية. حسابات الدومين بتمشي على سياسة الدومين"
+
+msgid "Guest account status not found"
+msgstr "ما لقينا حالة حساب الضيف"
+
+msgid "built-in Administrator name not found"
+msgstr "ما لقينا اسم حساب المسؤول الأصلي"
+
+msgid "membership data not available"
+msgstr "ما قدرنا نشوف أعضاء المجموعة"
+
+msgid "{}: size unknown"
+msgstr "{}: الحجم مش معروف"
+
+msgid "script block logging requires PowerShell 5.x (install WMF 5.1)"
+msgstr "تسجيل أوامر PowerShell بده PowerShell 5 (ثبّت WMF 5.1)"
+
+msgid "Windows Event Forwarding subscription manager: {}"
+msgstr "السجلات بتنبعت لمدير WEF: {}"
+
+msgid "SMB1 client driver mrxsmb10 Start = {} (4 = disabled)"
+msgstr "مشغّل SMB1 من جهة العميل: Start = {} (4 يعني معطّل)"
+
+msgid "SMB1 is not installed by default on 2019 and later"
+msgstr "SMB1 مش مثبّت بالأصل من 2019 وطالع"
+
+msgid "SMB1 server state could not be determined"
+msgstr "ما قدرنا نعرف حالة SMB1 بالسيرفر"
+
+msgid "NullSessionPipes: {} (member servers: should be empty)"
+msgstr "NullSessionPipes: {} (لازم تكون فاضية إلا على متحكم دومين)"
+
+msgid "could not list shares: {}"
+msgstr "ما قدرنا نشوف المشاركات: {}"
+
+msgid "setting not available before Windows Server 2016"
+msgstr "هالإعداد مش موجود قبل Windows Server 2016"
+
+msgid "hardened UNC paths configured for NETLOGON and SYSVOL"
+msgstr "مسارات NETLOGON و SYSVOL محمية"
+
+msgid "not configured by policy; Windows Server 2016+ hardens SYSVOL/NETLOGON by default"
+msgstr "مش محدد بسياسة، بس من 2016 وطالع ويندوز بيحمي SYSVOL و NETLOGON بالأصل"
+
+msgid "missing hardening for: {}"
+msgstr "مسارات بدون حماية: {}"
+
+msgid "firewall default-block is active: confirm these ports are allowed only from trusted sources (see WFW-04)"
+msgstr "الجدار شغّال وبيمنع بالأصل. تأكد إنه هالمنافذ مسموحة للعناوين الموثوقة بس (شوف البند WFW-04)"
+
+msgid "no ports listening on non-loopback addresses"
+msgstr "ما في منافذ مفتوحة على الشبكة"
+
+msgid "default SNMP communities configured: {}"
+msgstr "SNMP عليه الكلمات الافتراضية: {}"
+
+msgid "SNMP service is running (v1/v2c sends the community string in clear text)"
+msgstr "SNMP شغّال (النسخ v1 و v2c بتبعت كلمة السر مكشوفة)"
+
+msgid "idle timeout {} min"
+msgstr "الجلسة المنسية بتسكّر بعد {} دقيقة"
+
+msgid "disconnected sessions end after 1 min"
+msgstr "الجلسة المقطوعة بتسكّر بعد دقيقة"
+
+msgid "always prompt for password"
+msgstr "بيسأل عن كلمة السر كل مرة"
+
+msgid "not configured: WinRM defaults disallow Basic and unencrypted traffic"
+msgstr "مش محدد، و WinRM بالأصل ما بيقبل Basic ولا اتصال بدون تشفير"
+
+msgid "could not read WinRM listeners: {}"
+msgstr "ما قدرنا نشوف على شو بيستقبل WinRM: {}"
+
+msgid "listeners: {} (HTTP only) - Kerberos encrypts the payload inside the domain; add HTTPS for cross-network management"
+msgstr "بيستقبل على: {} (بدون HTTPS). جوّا الدومين Kerberos بيشفّر المحتوى. ضيف HTTPS إذا بتديره من شبكة ثانية"
+
+msgid "{} not configured (verify: newer builds may disable it by default)"
+msgstr "{} مش محدد (تأكد: النسخ الجديدة ممكن تكون مطفيته بالأصل)"
+
+msgid "{} not disabled (enabled by default before 2016)"
+msgstr "{} مش مطفي (شغّال بالأصل قبل 2016)"
+
+msgid ".NET Framework 4 not found"
+msgstr ".NET Framework 4 مش موجود"
+
+msgid ".NET strong crypto and system default TLS enabled (64- and 32-bit)"
+msgstr "برامج .NET بتستعمل التشفير القوي (64 و 32 بت)"
+
+msgid "AllowEncryptionOracle = 2 (Vulnerable)"
+msgstr "AllowEncryptionOracle = 2 (يعني فيه ثغرة)"
+
+msgid "AllowEncryptionOracle = 0 (Force Updated Clients)"
+msgstr "AllowEncryptionOracle = 0 (بيقبل الأجهزة المحدّثة بس)"
+
+msgid "AllowEncryptionOracle = {} (Mitigated) - CIS recommends 0"
+msgstr "AllowEncryptionOracle = {} (محمي، ومعيار CIS بينصح بـ 0)"
+
+msgid "CIS recommends Administrators, Authenticated Users only"
+msgstr "معيار CIS بينصح بـ Administrators و Authenticated Users بس"
+
+msgid "verify each principal is required (backup software, SQL Server, etc.)"
+msgstr "تأكد إنه كل واحد منهم محتاجها فعلاً (برنامج نسخ احتياطي، SQL Server…)"
+
+msgid "LmCompatibilityLevel = {} (OS default)"
+msgstr "LmCompatibilityLevel = {} (الأصل بويندوز)"
+
+msgid "UseLogonCredential = 1 (clear-text passwords cached)"
+msgstr "UseLogonCredential = 1 (كلمات السر محفوظة بالذاكرة مكشوفة)"
+
+msgid "UseLogonCredential not set (disabled by default on 2012 R2 and later)"
+msgstr "UseLogonCredential مش محدد (مطفي بالأصل من 2012 R2 وطالع)"
+
+msgid "UseLogonCredential not set: Windows Server 2012 caches clear-text passwords by default"
+msgstr "UseLogonCredential مش محدد، و Windows Server 2012 بالأصل بيحفظ كلمات السر مكشوفة"
+
+msgid "LSA protection requires Windows Server 2012 R2 or later"
+msgstr "حماية LSA بدها Windows Server 2012 R2 أو أحدث"
+
+msgid "Credential Guard requires Windows Server 2016 or later"
+msgstr "Credential Guard بده Windows Server 2016 أو أحدث"
+
+msgid "Credential Guard is not supported/recommended on domain controllers"
+msgstr "Credential Guard مش مدعوم على متحكم الدومين"
+
+msgid "domain controller: use Windows LAPS DSRM password backup instead"
+msgstr "متحكم دومين: استعمل Windows LAPS لحفظ كلمة سر DSRM"
+
+msgid "{} (built-in Administrator not in Admin Approval Mode)"
+msgstr "{} (حساب المسؤول الأصلي بيشتغل بدون تأكيد UAC)"
+
+msgid "weak types enabled: {}"
+msgstr "أنواع ضعيفة شغّالة: {}"
+
+msgid "Defender status error: {}"
+msgstr "ما قدرنا نعرف حالة Defender: {}"
+
+msgid "Defender disabled by policy (DisableAntiSpyware = 1)"
+msgstr "Defender مطفي بسياسة (DisableAntiSpyware = 1)"
+
+msgid "real-time monitoring disabled by policy"
+msgstr "الحماية الفورية مطفيّة بسياسة"
+
+msgid "third-party antivirus: verify signature age in its management console"
+msgstr "مضاد فيروسات من شركة ثانية: شوف عمر تعريفاته من لوحة تحكمه"
+
+msgid "PUA blocking on"
+msgstr "منع البرامج غير المرغوبة شغّال"
+
+msgid "{} ASR rule(s) in block mode"
+msgstr "{} قاعدة ASR بتمنع"
+
+msgid "{} path / {} process exclusions"
+msgstr "الاستثناءات: {} مسار و{} برنامج"
+
+msgid "domain controller: see DC-03"
+msgstr "متحكم دومين: شوف البند DC-03"
+
+msgid "Print Spooler service not present"
+msgstr "خدمة الطباعة مش موجودة"
+
+msgid "Print Spooler not present"
+msgstr "خدمة الطباعة مش موجودة"
+
+msgid "Point and Print: RestrictDriverInstallationToAdministrators = 0 (PrintNightmare mitigation disabled)"
+msgstr "Point and Print: RestrictDriverInstallationToAdministrators = 0 (الحماية من PrintNightmare مطفيّة)"
+
+msgid "Spooler is {} / {}"
+msgstr "خدمة الطباعة: {} / {}"
+
+msgid "Spooler is {}/{}"
+msgstr "خدمة الطباعة: {} / {}"
+
+msgid "Spooler is running"
+msgstr "خدمة الطباعة شغّالة"
+
+msgid "Spooler running on a print server (Print-Server role installed)"
+msgstr "خدمة الطباعة شغّالة، والسيرفر دوره طباعة"
+
+msgid "{}: {} (runs as {})"
+msgstr "{}: {} (بيشتغل باسم {})"
+
+msgid "Telnet/TFTP clients not installed"
+msgstr "برامج Telnet و TFTP مش مثبّتة"
+
+msgid "safe DLL search mode on"
+msgstr "البحث الآمن عن ملفات DLL شغّال"
+
+msgid "AutoRun disabled for all drives"
+msgstr "التشغيل التلقائي مطفي لكل الأقراص"
+
+msgid "no BitLocker OS volume found"
+msgstr "ما لقينا قسم نظام محمي بـ BitLocker"
+
+msgid "legal notice configured"
+msgstr "رسالة التحذير موجودة"
+
+msgid "machine inactivity limit {} s"
+msgstr "الشاشة بتنقفل بعد {} ثانية"
+
+msgid "last user name hidden"
+msgstr "آخر اسم دخل مخفي"
+
+msgid "CTRL+ALT+DEL not required (DisableCAD = 1)"
+msgstr "الدخول ما بيطلب CTRL+ALT+DEL (DisableCAD = 1)"
+
+msgid "Windows Time service is not running"
+msgstr "خدمة الوقت مش شغّالة"
+
+msgid "W32Time configuration not found"
+msgstr "ما لقينا إعدادات خدمة الوقت"
+
+msgid "LDAPServerIntegrity = 2 (require signing)"
+msgstr "LDAPServerIntegrity = 2 (التوقيع مطلوب)"
+
+msgid "LdapEnforceChannelBinding = 1 (when supported)"
+msgstr "LdapEnforceChannelBinding = 1 (إذا الطرف الثاني بيدعمه)"
+
+msgid "FullSecureChannelProtection = 0 (enforcement disabled)"
+msgstr "FullSecureChannelProtection = 0 (الحماية مطفيّة)"
+
+msgid "secure RPC enforced (FullSecureChannelProtection default/1)"
+msgstr "الاتصال الآمن إجباري (FullSecureChannelProtection)"
+
+msgid "vulnerable channel allow-list is configured"
+msgstr "في أجهزة مستثناة من الحماية"
+
+msgid "registry subkeys not collected"
+msgstr "مفاتيح الـ Registry ما انقرت"
+
+msgid "client edition of Windows: check the Windows client lifecycle"
+msgstr "هاي نسخة ويندوز للأجهزة الشخصية: شوف موعد انتهاء دعمها من مايكروسوفت"
+
+msgid "build {} is not in the built-in lifecycle table"
+msgstr "رقم البناء {} مش بجدول مواعيد الدعم عنا"
+
+msgid "{} is a Semi-Annual Channel release; support ended {}"
+msgstr "{} نسخة نصف سنوية، ودعمها انتهى بتاريخ {}"
+
+msgid "no firewall profile data"
+msgstr "ما في بيانات عن الجدار"
+
+msgid "data not collected"
+msgstr "البيانات ما انقرت"
+
+msgid "not implemented"
+msgstr "هالبند لسا مش جاهز"
+
+msgid "reading registry"
+msgstr "عم نقرا الـ Registry"
+
+msgid "exporting security policy (secedit)"
+msgstr "عم نقرا سياسة الأمان"
+
+msgid "reading audit policy (auditpol)"
+msgstr "عم نقرا سياسة المراقبة"
+
+msgid "PowerShell queries {}/{}"
+msgstr "استعلامات PowerShell: {} من {}"
