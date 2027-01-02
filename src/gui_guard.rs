@@ -188,7 +188,7 @@ pub fn stop() {
 /// Who ServerGuard will run as: asks for sudo's password where it takes one.
 async fn rights(g: &Guard, c: &Conn, s: &Server, ui: &conn::Ui) -> Result<As, String> {
     let no = |why: String| {
-        let _ = slint::invoke_from_event_loop(move || toast(tr!("sudo مش مسموح لهالمستخدم، فكمّلنا بدونه. {}", why), true));
+        let _ = slint::invoke_from_event_loop(move || toast(tr!("\u{2066}sudo\u{2069} مش مسموح لهالمستخدم، فكمّلنا بدونه. {}", why), true));
         Ok(As::Me)
     };
     match guard::sudo(c, None).await? {
@@ -216,7 +216,7 @@ async fn rights(g: &Guard, c: &Conn, s: &Server, ui: &conn::Ui) -> Result<As, St
             Sudo::Password => {}
         }
     }
-    Err(tx("sudo ما قبل كلمة السر. جرّب كمان مرة، أو شيل علامة sudo وافحص بدونها.").into())
+    Err(tx("\u{2066}sudo\u{2069} ما قبل كلمة السر. جرّب كمان مرة، أو شيل علامة sudo وافحص بدونها.").into())
 }
 
 pub fn start() {

@@ -4344,7 +4344,7 @@ msgid "عم نوقّف الفحص وننظّف السيرفر…"
 msgstr "Stopping the check and clearing up on the server…"
 
 #: src/gui_guard.rs
-msgid "sudo مش مسموح لهالمستخدم، فكمّلنا بدونه. {}"
+msgid "⁦sudo⁩ مش مسموح لهالمستخدم، فكمّلنا بدونه. {}"
 msgstr "This user may not use sudo, so we went on without it. {}"
 
 #: src/gui_guard.rs
@@ -4356,7 +4356,7 @@ msgid "صلاحيات المسؤول على «{}»"
 msgstr "Administrator rights on “{}”"
 
 #: src/gui_guard.rs
-msgid "sudo ما قبل كلمة السر. جرّب كمان مرة، أو شيل علامة sudo وافحص بدونها."
+msgid "⁦sudo⁩ ما قبل كلمة السر. جرّب كمان مرة، أو شيل علامة sudo وافحص بدونها."
 msgstr "sudo did not accept the password. Try again, or untick sudo and check without it."
 
 #: src/gui_guard.rs

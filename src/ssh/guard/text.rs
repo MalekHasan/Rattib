@@ -16,10 +16,14 @@ fn catalog() -> &'static HashMap<&'static str, String> {
     CAT.get_or_init(|| i18n::parse_po(include_str!("../../../serverguard/lang/ar.po")))
 }
 
+/// Arabic runs from right to left, also when its first word is "root" or "SSH". Without this
+/// mark in front, such a sentence is laid out the other way, and its words change places.
+const RTL: char = '\u{200F}';
+
 /// A fixed text of ServerGuard's: a title, an explanation, an area.
 pub fn of(s: &str) -> String {
     match catalog().get(s) {
-        Some(t) if arabic() && !t.is_empty() => t.clone(),
+        Some(t) if arabic() && !t.is_empty() => format!("{RTL}{t}"),
         _ => s.to_string(),
     }
 }
@@ -66,12 +70,12 @@ pub fn line(s: &str) -> String {
         return s.to_string();
     }
     if let Some(t) = catalog().get(s).filter(|t| !t.is_empty()) {
-        return t.clone();
+        return format!("{RTL}{t}");
     }
     for p in patterns() {
         if let Some(g) = gaps(&p.parts, s) {
             let mut g = g.into_iter();
-            let mut out = String::new();
+            let mut out = String::from(RTL);
             for (i, part) in p.to.split("{}").enumerate() {
                 if i > 0 {
                     out.push_str(&format!("\u{2068}{}\u{2069}", g.next().unwrap_or("")));
@@ -280,6 +284,11 @@ mod tests {
             assert!(translated(s), "{s}");
         }
         assert!(!translated("permitrootlogin yes (/etc/ssh/sshd_config)"));
+        // right to left from the first letter on, whatever language that is in
+        for s in [of("SSH does not allow empty passwords"), line("Docker daemon is not running"), line("ufw installed but NOT active")] {
+            assert!(s.starts_with(RTL) && s.chars().any(|c| ('\u{600}'..'\u{700}').contains(&c)), "{s}");
+        }
+        assert!(line("permitrootlogin yes").starts_with('\u{2066}'));
     }
 
     fn report(details: &[&str]) -> Report {
