@@ -224,7 +224,8 @@ fn startup(h: &Host) -> Option<String> {
     Some(cmd)
 }
 
-async fn ask(ui: &Ui, title: String, prompt: String, echo: bool, save: bool) -> Option<(String, bool)> {
+/// Asks the person for one line (None: they would rather not).
+pub async fn ask(ui: &Ui, title: String, prompt: String, echo: bool, save: bool) -> Option<(String, bool)> {
     let (reply, wait) = oneshot::channel();
     ui(Ev::Secret { title, prompt, echo, save, reply });
     wait.await.ok().flatten()

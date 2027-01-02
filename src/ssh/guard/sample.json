@@ -1,0 +1,783 @@
+{
+  "tool": "ServerGuard",
+  "version": "1.2.0",
+  "host": {
+    "hostname": "web01",
+    "os": {
+      "id": "ubuntu",
+      "name": "Ubuntu",
+      "pretty_name": "Ubuntu 24.04.1 LTS",
+      "version_id": "24.04",
+      "family": "debian"
+    },
+    "kernel": "6.8.0-45-generic",
+    "run_as_root": true,
+    "in_container": false,
+    "audit_root": "/",
+    "platform": "linux"
+  },
+  "started_at": "2027-01-02T08:22:33.123456789+02:00",
+  "duration_ms": 18920,
+  "summary": {
+    "total": 42,
+    "passed": 14,
+    "failed": 19,
+    "warnings": 4,
+    "skipped": 4,
+    "info": 1,
+    "errors": 0,
+    "score": 49.7,
+    "grade": "F",
+    "failed_by_severity": {
+      "CRITICAL": 2,
+      "HIGH": 9,
+      "LOW": 2,
+      "MEDIUM": 6
+    },
+    "enterprise_baseline_met": false,
+    "enterprise_baseline_reason": "2 critical control(s) failing"
+  },
+  "findings": [
+    {
+      "id": "FW-01",
+      "category": "firewall",
+      "category_name": "Firewall",
+      "title": "A host-based firewall is active",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "details": [
+        "ufw installed but NOT active"
+      ],
+      "rationale": "Without a host firewall every listening service is reachable from the network. Defence-in-depth requires host filtering even behind perimeter/cloud firewalls.",
+      "remediation": "apt-get install -y ufw\nufw default deny incoming\nufw default allow outgoing\nufw allow 22/tcp   # SSH: keep remote access BEFORE enabling!\nufw enable",
+      "references": [
+        "CIS 3.4/4.x Configure Host Based Firewall",
+        "NIST 800-53 SC-7"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "FW-02",
+      "category": "firewall",
+      "category_name": "Firewall",
+      "title": "Firewall default inbound policy is deny/drop",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": [
+        "no active firewall (see FW-01)"
+      ],
+      "rationale": "A default-deny policy ensures only explicitly allowed services are reachable (allow-list model).",
+      "remediation": "apt-get install -y ufw\nufw default deny incoming\nufw default allow outgoing\nufw allow 22/tcp   # SSH: keep remote access BEFORE enabling!\nufw enable",
+      "references": [
+        "CIS 3.5.x Ensure default deny firewall policy"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SSH-01",
+      "category": "ssh",
+      "category_name": "SSH Server",
+      "title": "Direct root login over SSH is disabled",
+      "severity": "CRITICAL",
+      "status": "WARN",
+      "details": [
+        "permitrootlogin without-password (effective, sshd -T)",
+        "root can still log in with a key; enterprise baselines require 'no'"
+      ],
+      "rationale": "Admins must log in as named users and escalate with sudo, giving accountability and removing the most-attacked account name.",
+      "remediation": "# 00- prefix: sshd uses the FIRST value it reads, so this file must sort first\nF=/etc/ssh/sshd_config.d/00-hardening.conf; [ -e $F ] || install -m 0600 /dev/null $F\necho 'PermitRootLogin no' >> /etc/ssh/sshd_config.d/00-hardening.conf\nsshd -t && systemctl reload ssh   # validate before reloading",
+      "references": [
+        "CIS 5.2.x Ensure SSH root login is disabled",
+        "STIG V-238218"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SSH-02",
+      "category": "ssh",
+      "category_name": "SSH Server",
+      "title": "SSH password authentication is disabled (keys only)",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": [
+        "passwordauthentication yes (effective, sshd -T)"
+      ],
+      "rationale": "Password logins are exposed to brute-force and credential-stuffing; public-key (or certificate/MFA) authentication is the enterprise standard.",
+      "remediation": "# 00- prefix: sshd uses the FIRST value it reads, so this file must sort first\nF=/etc/ssh/sshd_config.d/00-hardening.conf; [ -e $F ] || install -m 0600 /dev/null $F\n# FIRST make sure every admin can log in with a key (~/.ssh/authorized_keys)\necho 'PasswordAuthentication no' >> /etc/ssh/sshd_config.d/00-hardening.conf\nsshd -t && systemctl reload ssh   # validate before reloading",
+      "references": [
+        "CIS 5.2.x",
+        "NIST 800-53 IA-2"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SSH-04",
+      "category": "ssh",
+      "category_name": "SSH Server",
+      "title": "SSH does not allow empty passwords",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "details": [
+        "permitemptypasswords no (effective, sshd -T)"
+      ],
+      "rationale": "Accounts with empty passwords would be reachable remotely without any credential.",
+      "references": [
+        "CIS 5.2.x Ensure SSH PermitEmptyPasswords is disabled"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SSH-06",
+      "category": "ssh",
+      "category_name": "SSH Server",
+      "title": "SSH X11 forwarding is disabled",
+      "severity": "LOW",
+      "status": "FAIL",
+      "details": [
+        "x11forwarding yes (/etc/ssh/sshd_config)"
+      ],
+      "rationale": "X11 forwarding lets a compromised server attack the admin's desktop session; servers do not need it.",
+      "remediation": "# 00- prefix: sshd uses the FIRST value it reads, so this file must sort first\nF=/etc/ssh/sshd_config.d/00-hardening.conf; [ -e $F ] || install -m 0600 /dev/null $F\necho 'X11Forwarding no' >> /etc/ssh/sshd_config.d/00-hardening.conf\nsshd -t && systemctl reload ssh   # validate before reloading",
+      "references": [
+        "CIS 5.2.x Ensure SSH X11 forwarding is disabled"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SSH-07",
+      "category": "ssh",
+      "category_name": "SSH Server",
+      "title": "SSH TCP/agent forwarding and tunnelling are disabled",
+      "severity": "LOW",
+      "status": "WARN",
+      "details": [
+        "allowtcpforwarding yes (effective, sshd -T)",
+        "allowagentforwarding yes (effective, sshd -T)",
+        "permittunnel no (effective, sshd -T)",
+        "gatewayports no (effective, sshd -T)"
+      ],
+      "rationale": "Forwarding turns the server into a pivot point into internal networks.",
+      "remediation": "# 00- prefix: sshd uses the FIRST value it reads, so this file must sort first\nF=/etc/ssh/sshd_config.d/00-hardening.conf; [ -e $F ] || install -m 0600 /dev/null $F\necho 'AllowTcpForwarding no' >> /etc/ssh/sshd_config.d/00-hardening.conf\necho 'AllowAgentForwarding no' >> /etc/ssh/sshd_config.d/00-hardening.conf\nsshd -t && systemctl reload ssh   # validate before reloading",
+      "references": [
+        "CIS 5.2.x Ensure SSH AllowTcpForwarding is disabled (L2)"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SSH-08",
+      "category": "ssh",
+      "category_name": "SSH Server",
+      "title": "Idle SSH sessions are terminated",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "details": [
+        "clientaliveinterval 0 (effective, sshd -T)",
+        "clientalivecountmax 3 (effective, sshd -T)"
+      ],
+      "rationale": "Abandoned sessions on unlocked admin workstations are a common takeover vector. CIS: ClientAliveInterval ≤ 900 (15 min) with ClientAliveCountMax ≤ 3.",
+      "remediation": "# 00- prefix: sshd uses the FIRST value it reads, so this file must sort first\nF=/etc/ssh/sshd_config.d/00-hardening.conf; [ -e $F ] || install -m 0600 /dev/null $F\necho 'ClientAliveInterval 300' >> /etc/ssh/sshd_config.d/00-hardening.conf\necho 'ClientAliveCountMax 3' >> /etc/ssh/sshd_config.d/00-hardening.conf\nsshd -t && systemctl reload ssh   # validate before reloading",
+      "references": [
+        "CIS 5.2.x Ensure SSH Idle Timeout Interval is configured"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SSH-10",
+      "category": "ssh",
+      "category_name": "SSH Server",
+      "title": "Weak SSH ciphers, MACs and key-exchange algorithms are disabled",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": [
+        "ciphers: no weak algorithms",
+        "macs weak: umac-64-etm@openssh.com, hmac-sha1-etm@openssh.com, umac-64@openssh.com, hmac-sha1",
+        "kexalgorithms: no weak algorithms"
+      ],
+      "rationale": "CBC ciphers, MD5/SHA-1 MACs and SHA-1 Diffie-Hellman are deprecated and flagged by every compliance scanner (PCI-DSS, ssh-audit, Qualys).",
+      "remediation": "# 00- prefix: sshd uses the FIRST value it reads, so this file must sort first\nF=/etc/ssh/sshd_config.d/00-hardening.conf; [ -e $F ] || install -m 0600 /dev/null $F\necho 'MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256' >> /etc/ssh/sshd_config.d/00-hardening.conf\nsshd -t && systemctl reload ssh   # validate before reloading",
+      "references": [
+        "CIS 5.2.x Ensure only strong Ciphers/MACs/KEX are used",
+        "NIST SP 800-131A"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SSH-11",
+      "category": "ssh",
+      "category_name": "SSH Server",
+      "title": "SSH access is limited to specific users or groups",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "details": [
+        "no AllowUsers / AllowGroups / DenyUsers / DenyGroups directive"
+      ],
+      "rationale": "AllowGroups/AllowUsers ensures only intended administrators can log in, even if another account gets a key or password.",
+      "remediation": "# 00- prefix: sshd uses the FIRST value it reads, so this file must sort first\nF=/etc/ssh/sshd_config.d/00-hardening.conf; [ -e $F ] || install -m 0600 /dev/null $F\n# FIRST add your admins, or you will be locked out:\ngroupadd -f sshusers && usermod -aG sshusers <admin-user>\necho 'AllowGroups sshusers' >> /etc/ssh/sshd_config.d/00-hardening.conf\nsshd -t && systemctl reload ssh   # validate before reloading",
+      "references": [
+        "CIS 5.2.x Ensure SSH access is limited"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SSH-18",
+      "category": "ssh",
+      "category_name": "SSH Server",
+      "title": "SSH daemon config and host private keys are protected",
+      "severity": "HIGH",
+      "status": "PASS",
+      "details": [
+        "/etc/ssh/sshd_config: 0600 root:root"
+      ],
+      "rationale": "Readable host private keys allow server impersonation (MITM); a writable sshd_config allows backdoors.",
+      "references": [
+        "CIS 5.2.1-5.2.3 Ensure permissions on SSH files"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "ACC-01",
+      "category": "accounts",
+      "category_name": "Accounts & Authentication",
+      "title": "Only root has UID 0",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "details": [
+        "root is the only UID 0 account"
+      ],
+      "rationale": "Any additional UID 0 account is a full root backdoor that bypasses sudo logging.",
+      "references": [
+        "CIS 6.2.x Ensure root is the only UID 0 account"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "ACC-02",
+      "category": "accounts",
+      "category_name": "Accounts & Authentication",
+      "title": "No account has an empty password",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "details": [
+        "all accounts have a password hash or are locked"
+      ],
+      "rationale": "An empty password lets anyone log in on the console or via su.",
+      "references": [
+        "CIS 6.2.x Ensure password fields are not empty"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "ACC-07",
+      "category": "accounts",
+      "category_name": "Accounts & Authentication",
+      "title": "Password complexity is enforced (pwquality, min length ≥ 14)",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": [
+        "pam_pwquality is not used in the PAM password stack"
+      ],
+      "rationale": "Enterprise password policies (CIS, NIST 800-63B) require long passwords and dictionary checks.",
+      "remediation": "apt-get install -y libpam-pwquality\n# pam-auth-update adds pam_pwquality to common-password automatically\nsed -ri 's/^#?\\s*minlen.*/minlen = 14/' /etc/security/pwquality.conf",
+      "references": [
+        "CIS 5.4.1/5.3.3.2 Ensure password creation requirements are configured",
+        "NIST 800-63B"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "ACC-08",
+      "category": "accounts",
+      "category_name": "Accounts & Authentication",
+      "title": "Accounts are locked after repeated failed logins",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": [
+        "neither pam_faillock nor pam_tally2 is in the PAM auth stack"
+      ],
+      "rationale": "pam_faillock stops online password guessing against local accounts (CIS: deny ≤ 5, unlock_time ≥ 900s).",
+      "remediation": "# Ubuntu 22.04+/Debian 12: add to /etc/pam.d/common-auth (see CIS 5.3.3.1):\n#   auth required pam_faillock.so preauth\n#   auth [default=die] pam_faillock.so authfail\n#   auth sufficient pam_faillock.so authsucc\n# and 'account required pam_faillock.so' in common-account\nprintf 'deny = 5\\nunlock_time = 900\\n' >> /etc/security/faillock.conf",
+      "references": [
+        "CIS 5.4.2/5.3.3.1 Ensure lockout for failed password attempts is configured",
+        "STIG V-238234"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "ACC-14",
+      "category": "accounts",
+      "category_name": "Accounts & Authentication",
+      "title": "sudo always requires re-authentication (no NOPASSWD / !authenticate)",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "details": [
+        "/etc/sudoers.d/90-cloud-init-users: ubuntu ALL=(ALL) NOPASSWD:ALL"
+      ],
+      "rationale": "Password-less sudo turns any stolen session or SSH key directly into root.",
+      "remediation": "visudo -f <file>   # remove NOPASSWD / !authenticate except for tightly-scoped automation commands",
+      "references": [
+        "CIS 5.3.4/5.3.5 Ensure users must provide password for privilege escalation",
+        "STIG V-238208"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "FILE-02",
+      "category": "files",
+      "category_name": "File Permissions",
+      "title": "/etc/shadow and /etc/gshadow are not readable by users",
+      "severity": "CRITICAL",
+      "status": "PASS",
+      "details": [
+        "/etc/shadow: 0640 root:shadow",
+        "/etc/gshadow: 0640 root:shadow",
+        "/etc/shadow-: 0640 root:shadow",
+        "/etc/gshadow-: 0640 root:shadow",
+        "/etc/security/opasswd: 0600 root:root"
+      ],
+      "rationale": "Readable password hashes can be cracked offline.",
+      "references": [
+        "CIS 6.1.x Ensure permissions on /etc/shadow, /etc/gshadow are configured"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "FILE-04",
+      "category": "files",
+      "category_name": "File Permissions",
+      "title": "No world-writable files",
+      "severity": "HIGH",
+      "status": "PASS",
+      "details": [
+        "scanned 284363 entries in 2.173s"
+      ],
+      "rationale": "Any user can modify world-writable files — a classic path to privilege escalation (e.g. writable scripts run by root).",
+      "references": [
+        "CIS 6.1.x Ensure no world writable files exist"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "FILE-07",
+      "category": "files",
+      "category_name": "File Permissions",
+      "title": "No unexpected SUID/SGID executables",
+      "severity": "HIGH",
+      "status": "PASS",
+      "details": [
+        "18 SUID/SGID files found",
+        "scanned 284363 entries in 2.173s"
+      ],
+      "rationale": "SUID binaries run as their owner (usually root). Shells, interpreters or editors with SUID are instant root backdoors (GTFOBins).",
+      "references": [
+        "CIS 6.1.x Audit SUID/SGID executables",
+        "GTFOBins"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "KRN-01",
+      "category": "kernel",
+      "category_name": "Kernel Hardening",
+      "title": "Full address-space layout randomisation (ASLR) is enabled",
+      "severity": "HIGH",
+      "status": "PASS",
+      "details": [
+        "kernel.randomize_va_space = 2"
+      ],
+      "rationale": "ASLR makes memory-corruption exploits unreliable; value 2 also randomises the heap.",
+      "references": [
+        "CIS 1.5.x Ensure address space layout randomization is enabled"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "KRN-03",
+      "category": "kernel",
+      "category_name": "Kernel Hardening",
+      "title": "Kernel pointers and kernel log are hidden from unprivileged users",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "details": [
+        "kernel.kptr_restrict = 0 (expected 1 or 2)",
+        "kernel.dmesg_restrict = 1"
+      ],
+      "rationale": "Leaked kernel addresses (kptr_restrict) and dmesg output help attackers defeat KASLR and craft kernel exploits.",
+      "remediation": "cat >> /etc/sysctl.d/60-hardening.conf <<'EOF'\nkernel.kptr_restrict = 1\nEOF\nsysctl --system",
+      "references": [
+        "KSPP recommended settings",
+        "CIS L2"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "NET-02",
+      "category": "network",
+      "category_name": "Network Stack & Exposure",
+      "title": "ICMP redirects are not accepted",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "details": [
+        "net.ipv4.conf.default.accept_redirects = 1 (expected 0)",
+        "net.ipv4.conf.all.secure_redirects = 1 (expected 0)",
+        "net.ipv4.conf.default.secure_redirects = 1 (expected 0)",
+        "net.ipv4.conf.all.accept_redirects = 0"
+      ],
+      "rationale": "Forged ICMP redirects let an attacker on the LAN reroute the server's traffic through themselves (MITM).",
+      "remediation": "cat >> /etc/sysctl.d/60-hardening.conf <<'EOF'\nnet.ipv4.conf.default.accept_redirects = 0\nnet.ipv4.conf.all.secure_redirects = 0\nnet.ipv4.conf.default.secure_redirects = 0\nEOF\nsysctl --system",
+      "references": [
+        "CIS 3.2.x/3.3.x Ensure ICMP redirects are not accepted"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "NET-06",
+      "category": "network",
+      "category_name": "Network Stack & Exposure",
+      "title": "TCP SYN cookies are enabled",
+      "severity": "HIGH",
+      "status": "PASS",
+      "details": [
+        "net.ipv4.tcp_syncookies = 1"
+      ],
+      "rationale": "Keeps the server reachable during SYN-flood denial-of-service attacks.",
+      "references": [
+        "CIS 3.2.x/3.3.x Ensure TCP SYN Cookies is enabled"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "NET-10",
+      "category": "network",
+      "category_name": "Network Stack & Exposure",
+      "title": "Inventory: services listening on network interfaces",
+      "severity": "INFO",
+      "status": "INFO",
+      "details": [
+        "tcp  0.0.0.0:22 (sshd)",
+        "tcp  0.0.0.0:80 (nginx)",
+        "tcp  0.0.0.0:443 (nginx)",
+        "tcp  0.0.0.0:3306 (mysqld)"
+      ],
+      "rationale": "Every listening port is attack surface. Review that each one is required and restricted by the firewall.",
+      "references": [
+        "CIS 2.x Ensure only approved services are listening on a network interface"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "NET-11",
+      "category": "network",
+      "category_name": "Network Stack & Exposure",
+      "title": "Databases, caches and admin APIs are not exposed on all interfaces",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": [
+        "tcp  0.0.0.0:3306 (mysqld) → MySQL/MariaDB",
+        "no default-deny firewall protects these ports"
+      ],
+      "rationale": "Redis, MongoDB, Elasticsearch, Docker API, etcd, etc. listening on 0.0.0.0 are the #1 cause of mass data breaches and ransomware on Linux servers. Bind them to localhost or a private interface.",
+      "references": [
+        "CIS Controls v8 4.4/12.2",
+        "NIST 800-53 CM-7"
+      ],
+      "duration_ms": 0,
+      "remediation": "# bind the service to 127.0.0.1 or a private IP (mysql: bind-address = 127.0.0.1)\n# and allow only trusted sources in the firewall, e.g.: ufw allow from 10.0.0.0/8 to any port 3306 proto tcp"
+    },
+    {
+      "id": "FS-02",
+      "category": "filesystem",
+      "category_name": "Filesystems & Partitions",
+      "title": "/tmp is mounted nodev,nosuid,noexec",
+      "severity": "MEDIUM",
+      "status": "SKIP",
+      "details": [
+        "/tmp is not a separate mount"
+      ],
+      "rationale": "Attackers commonly drop and execute payloads in /tmp; noexec/nosuid stop many of them.",
+      "references": [
+        "CIS 1.1.2.2-1.1.2.4 Ensure nodev/nosuid/noexec on /tmp"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "UPD-01",
+      "category": "updates",
+      "category_name": "Patch Management",
+      "title": "No pending security updates",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "details": [
+        "7 security update(s), 23 update(s) in total",
+        "security: openssl, libssl3, curl, libcurl4, sudo, nginx, nginx-common"
+      ],
+      "rationale": "Unpatched known vulnerabilities are the most common way servers are compromised. Enterprises patch critical CVEs within days (often 7–14 days SLA).",
+      "remediation": "apt-get update && apt-get -y upgrade   # or: unattended-upgrade -v (security only)",
+      "references": [
+        "CIS 1.9 Ensure updates, patches, and additional security software are installed",
+        "PCI-DSS 6.3.3",
+        "NIST 800-53 SI-2"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "UPD-02",
+      "category": "updates",
+      "category_name": "Patch Management",
+      "title": "Security updates are applied automatically or by a patch-management agent",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "details": [
+        "no automatic update mechanism or patch-management agent detected"
+      ],
+      "rationale": "Manual patching does not scale; enterprises use unattended-upgrades/dnf-automatic or central tools (Satellite, Landscape, SUSE Manager, AWS SSM, Azure Update Manager).",
+      "remediation": "apt-get install -y unattended-upgrades\ndpkg-reconfigure -plow unattended-upgrades",
+      "references": [
+        "CIS 1.2.x",
+        "NIST 800-53 SI-2(2)"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "UPD-05",
+      "category": "updates",
+      "category_name": "Patch Management",
+      "title": "The operating system release is still supported by its vendor",
+      "severity": "HIGH",
+      "status": "PASS",
+      "details": [
+        "ubuntu 24.04: standard security support ends 2029-04-30"
+      ],
+      "rationale": "End-of-life releases no longer receive security fixes; every new CVE stays open forever.",
+      "references": [
+        "PCI-DSS 6.3.3",
+        "NIST 800-53 SA-22 Unsupported System Components"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "LOG-01",
+      "category": "logging",
+      "category_name": "Logging, Auditing & Time",
+      "title": "auditd is installed and running",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": [
+        "installed: false, running: false, enabled at boot: false"
+      ],
+      "rationale": "The Linux audit framework records security-relevant events (logins, privilege use, file tampering) needed for forensics and compliance (PCI-DSS 10, SOX, ISO 27001).",
+      "remediation": "apt-get install -y auditd audispd-plugins\nsystemctl enable --now auditd",
+      "references": [
+        "CIS 4.1.1.x Ensure auditd is installed and enabled",
+        "NIST 800-53 AU-2/AU-12"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "LOG-06",
+      "category": "logging",
+      "category_name": "Logging, Auditing & Time",
+      "title": "Logs are forwarded to a central log server / SIEM",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "details": [
+        "no remote syslog target or log-shipping agent found"
+      ],
+      "rationale": "Attackers with root delete local logs. Enterprises ship logs in near real-time to a SIEM (Splunk, Elastic, Sentinel, QRadar, Wazuh) for detection and tamper-proof retention.",
+      "remediation": "# rsyslog over TCP (use TLS/RELP in production):\necho '*.* @@siem.example.com:514' > /etc/rsyslog.d/90-remote.conf && systemctl restart rsyslog\n# or deploy your SIEM agent (Wazuh, Splunk UF, Elastic Agent, Fluent Bit, Azure Monitor Agent, ...)",
+      "references": [
+        "CIS 4.2.1.x Ensure rsyslog is configured to send logs to a remote log host",
+        "PCI-DSS 10.3.3",
+        "NIST 800-53 AU-4(1)/AU-9(2)"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "LOG-09",
+      "category": "logging",
+      "category_name": "Logging, Auditing & Time",
+      "title": "Time is synchronised (chrony / timesyncd / ntpd)",
+      "severity": "MEDIUM",
+      "status": "PASS",
+      "details": [
+        "systemd-timesyncd is running",
+        "clock is synchronised"
+      ],
+      "rationale": "Accurate time is essential for log correlation across systems, Kerberos and TLS certificate validation.",
+      "references": [
+        "CIS 2.1.x Ensure time synchronization is in use",
+        "PCI-DSS 10.6"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "MAC-01",
+      "category": "mac",
+      "category_name": "Mandatory Access Control",
+      "title": "A mandatory access control system (SELinux/AppArmor) is enforcing",
+      "severity": "HIGH",
+      "status": "PASS",
+      "details": [
+        "AppArmor is enabled: 34 profiles enforcing, 2 complain"
+      ],
+      "rationale": "MAC confines services so that a compromised web server or database cannot read the rest of the system — a standard control in RHEL/Ubuntu enterprise baselines.",
+      "references": [
+        "CIS 1.6.x Mandatory Access Control",
+        "NIST 800-53 AC-3(3)"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SRV-01",
+      "category": "services",
+      "category_name": "Services",
+      "title": "Legacy clear-text services are not running (telnet, rsh, tftp, NIS, xinetd)",
+      "severity": "HIGH",
+      "status": "PASS",
+      "details": [
+        "no telnet, rsh/rlogin, tftp, NIS, talk or inetd services"
+      ],
+      "rationale": "These protocols send credentials in clear text and have no modern authentication; they are banned by every enterprise baseline.",
+      "references": [
+        "CIS 2.1.x/2.2.x Ensure telnet/rsh/tftp/NIS/xinetd server is not installed"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "SRV-03",
+      "category": "services",
+      "category_name": "Services",
+      "title": "Insecure client tools are not installed (telnet, rsh, talk, tftp)",
+      "severity": "LOW",
+      "status": "PASS",
+      "details": [
+        "no clear-text client tools found"
+      ],
+      "rationale": "Clear-text clients encourage insecure habits and are used by attackers for lateral movement.",
+      "references": [
+        "CIS 2.3.x Ensure telnet/rsh/talk/ldap/ftp client is not installed"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "INT-01",
+      "category": "integrity",
+      "category_name": "Intrusion Detection & Integrity",
+      "title": "File integrity monitoring (AIDE/Tripwire/Wazuh) is installed and initialised",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": [
+        "no file integrity monitoring tool found"
+      ],
+      "rationale": "FIM detects tampering with binaries and configuration (rootkits, backdoored sshd). Required by PCI-DSS 11.5 and most enterprise baselines.",
+      "remediation": "apt-get install -y aide\naideinit && cp /var/lib/aide/aide.db.new /var/lib/aide/aide.db",
+      "references": [
+        "CIS 1.3.1 Ensure AIDE is installed",
+        "PCI-DSS 11.5.2"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "INT-03",
+      "category": "integrity",
+      "category_name": "Intrusion Detection & Integrity",
+      "title": "Brute-force protection (fail2ban / CrowdSec / sshguard) is active",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "details": [
+        "no fail2ban, CrowdSec or sshguard running"
+      ],
+      "rationale": "Automatically bans IPs that repeatedly fail authentication, stopping the constant SSH/HTTP password spraying every Internet-facing host receives.",
+      "remediation": "apt-get install -y fail2ban   # RHEL: from EPEL\nprintf '[sshd]\\nenabled = true\\nport = 22\\nmaxretry = 5\\nbantime = 1h\\n' > /etc/fail2ban/jail.d/sshd.local\nsystemctl enable --now fail2ban",
+      "references": [
+        "NIST 800-53 AC-7",
+        "CIS Controls v8 13.x"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "BOOT-01",
+      "category": "boot",
+      "category_name": "Boot Security",
+      "title": "Bootloader (GRUB) is password protected",
+      "severity": "MEDIUM",
+      "status": "SKIP",
+      "details": [
+        "GRUB configuration not found (other bootloader or direct kernel boot)"
+      ],
+      "rationale": "Without a GRUB password anyone with console access (physical, iLO/iDRAC, hypervisor console) can edit boot parameters and get a root shell (init=/bin/bash).",
+      "references": [
+        "CIS 1.4.1 Ensure bootloader password is set"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "CRON-01",
+      "category": "cron",
+      "category_name": "Scheduled Jobs",
+      "title": "cron configuration files and directories are root-only",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "details": [
+        "/etc/cron.daily: 0755 root:root (expected ≤0700 root:root)",
+        "/etc/cron.d: 0755 root:root (expected ≤0700 root:root)"
+      ],
+      "rationale": "Writable cron files let a user schedule commands that run as root (persistence and privilege escalation).",
+      "remediation": "chmod 0700 /etc/cron.daily\nchmod 0700 /etc/cron.d",
+      "references": [
+        "CIS 5.1.2-5.1.7 Ensure permissions on /etc/crontab and cron directories"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "CTR-01",
+      "category": "containers",
+      "category_name": "Containers",
+      "title": "Docker API is not exposed over TCP without TLS",
+      "severity": "CRITICAL",
+      "status": "SKIP",
+      "details": [
+        "Docker is not installed"
+      ],
+      "rationale": "An unauthenticated Docker API is equivalent to giving root on the host to anyone who can reach the port; it is mass-scanned by crypto-mining botnets.",
+      "references": [
+        "CIS Docker Benchmark 2.6 / 3.x",
+        "OWASP Docker Top 10"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "CTR-03",
+      "category": "containers",
+      "category_name": "Containers",
+      "title": "Membership of the docker group is limited",
+      "severity": "MEDIUM",
+      "status": "SKIP",
+      "details": [
+        "Docker is not installed"
+      ],
+      "rationale": "Every member of the docker group is effectively root on the host without sudo logging; prefer rootless Docker/Podman or sudo.",
+      "references": [
+        "CIS Docker Benchmark 1.1.2"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "id": "MISC-01",
+      "category": "misc",
+      "category_name": "Crypto, Banners & Misc",
+      "title": "Login banners exist and do not disclose OS details",
+      "severity": "LOW",
+      "status": "FAIL",
+      "details": [
+        "/etc/issue discloses OS information: Ubuntu 24.04.5 LTS \\n \\l",
+        "/etc/issue.net discloses OS information: Ubuntu 24.04.5 LTS"
+      ],
+      "rationale": "A legal warning banner is required by policy; banners showing OS/kernel versions help attackers pick exploits.",
+      "remediation": "echo 'Authorized use only. All activity may be monitored and reported.' > /etc/issue\necho 'Authorized use only. All activity may be monitored and reported.' > /etc/issue.net\n",
+      "references": [
+        "CIS 1.7.x Configure Command Line Warning Banners"
+      ],
+      "duration_ms": 0
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 //! The SSH page: servers, tabs with terminals, and the questions a connection asks.
 
+#[path = "gui_guard.rs"]
+pub mod guard;
+
 use super::*;
 use crate::ssh::conn::{self, Ev, Session, Status};
 use crate::ssh::keys::{self, Mods};
@@ -137,6 +140,7 @@ pub fn open() {
     snips_list();
     sync_view();
     tabs();
+    guard::refresh();
     if ACTIVE.with(|a| a.get()) != 0 {
         draw();
     }
@@ -185,6 +189,7 @@ fn tabs() {
             list.push(SshTab { id: f.id as i32, title: ss(tr!("ملفات {}", f.host.title())), state: *f.state.lock().unwrap() });
         }
     });
+    guard::tabs_into(&mut list);
     list.sort_by_key(|t| t.id);
     // (right to left: the newest tab furthest from "Servers")
     if crate::i18n::rtl() {
@@ -195,7 +200,7 @@ fn tabs() {
     let id = ACTIVE.with(|a| a.get());
     s.set_ssh_active(id as i32);
     let is_files = FILES.with(|v| v.borrow().iter().any(|f| f.id == id));
-    s.set_ssh_kind(if is_files { 1 } else { 0 });
+    s.set_ssh_kind(if is_files { 1 } else if guard::is(id) { 2 } else { 0 });
     s.set_ssh_split(second().is_some());
     s.set_ssh_pane(PANE.with(|p| p.get()) as i32);
     if let Some(x) = target() {
@@ -312,6 +317,7 @@ pub fn tab(id: i32) {
     if id != 0 {
         draw();
         files_ui();
+        guard::refresh();
     }
 }
 
@@ -342,6 +348,9 @@ pub fn close(id: i32) {
         if ACTIVE.with(|a| a.get()) == id {
             ACTIVE.with(|a| a.set(0));
         }
+    }
+    if guard::close(id) && ACTIVE.with(|a| a.get()) == id {
+        ACTIVE.with(|a| a.set(0));
     }
     if let Some(sec) = SPLIT.with(|v| v.borrow_mut().remove(&id)) {
         sec.close();

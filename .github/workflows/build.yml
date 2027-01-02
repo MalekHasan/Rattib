@@ -38,10 +38,16 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - uses: ilammy/setup-nasm@v1
+      # (the security check, serverguard/, is written in Go: build.rs builds it into Rattib)
+      - uses: actions/setup-go@v6
+        with: { go-version: stable, cache: false }
       # (the end-to-end remote tests need the made-up screen of the other systems)
       - run: cargo test --release -- --skip end_to_end_local
       # deleted files on real drives (virtual disks with NTFS, exFAT and FAT32): deleted, overwritten, partition gone
       - run: ./tools/recover_check.ps1
+        shell: pwsh
+      # the security check, over the OpenSSH server of Windows: with cmd.exe, PowerShell, and a user without rights
+      - run: ./tools/guard_check.ps1
         shell: pwsh
       - run: cargo build --release
       # Claude Code and other models talk to this binary: check both protocol versions and the JSON commands
@@ -79,10 +85,16 @@ jobs:
           git checkout -q --detach FETCH_HEAD
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - run: sudo apt-get update && sudo apt-get install -y nasm libfontconfig1-dev xvfb ntfs-3g dosfstools exfatprogs
+      # (the security check, serverguard/, is written in Go: build.rs builds it into Rattib)
+      - uses: actions/setup-go@v6
+        with: { go-version: stable, cache: false }
+      - run: sudo apt-get update && sudo apt-get install -y nasm libfontconfig1-dev xvfb ntfs-3g dosfstools exfatprogs openssh-server
+      - run: make -C serverguard test
       - run: cargo test --release
       # deleted files on real file systems (disk images): NTFS, FAT32, ext4 (exFAT cannot be mounted here: see Windows)
       - run: bash tools/recover_check.sh
+      # the security check against a real SSH server: as root, with sudo and without
+      - run: bash tools/guard_check.sh
       # screen capture and input against a real X server
       # (-noreset: it starts over when its last program leaves, and takes nobody in for that moment)
       - run: xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" cargo test --release x11_live -- --ignored
@@ -131,6 +143,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: brew install nasm
+      # (the security check, serverguard/, is written in Go: build.rs builds it into Rattib)
+      - uses: actions/setup-go@v6
+        with: { go-version: stable, cache: false }
       - run: cargo test --release
       - run: cargo build --release
         env: { MACOSX_DEPLOYMENT_TARGET: "11.0" }

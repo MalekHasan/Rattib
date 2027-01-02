@@ -4195,3 +4195,479 @@ msgstr "In the computer, but not mounted right now"
 msgid "ما قدرنا ندوّر هون. السبب مكتوب فوق."
 msgstr "We could not search here. The reason is above."
 
+#: ui/app.slint
+msgid "فحص أمان"
+msgstr "Security check"
+
+#: ui/app.slint
+msgid "فحص أمان السيرفر"
+msgstr "Security check of the server"
+
+#: ui/app.slint
+msgid "بنقارن إعدادات السيرفر مع معايير التحصين المعروفة (CIS و STIG و NIST و PCI-DSS)، وبتطلعلك علامة من 100، وشو ناقص مرتب حسب الخطورة، وكيف تصلّح كل بند."
+msgstr "The server's settings are compared with the known hardening standards (CIS, STIG, NIST, PCI-DSS). You get a score out of 100, what is missing with the most dangerous first, and how to fix each item."
+
+#: ui/app.slint
+msgid "داخل بصلاحيات المسؤول"
+msgstr "Signed in with administrator rights"
+
+#: ui/app.slint
+msgid "مستخدم معه sudo"
+msgstr "User with sudo"
+
+#: ui/app.slint
+msgid "مستخدم عادي"
+msgstr "Ordinary user"
+
+#: ui/app.slint
+msgid "هالمستخدم مش مسؤول على السيرفر، فرح ينفحص جزء بس. الأحسن تدخل بحساب من مجموعة Administrators."
+msgstr "This user is no administrator of the server, so only a part can be checked. Better sign in with an account from the Administrators group."
+
+#: ui/app.slint
+msgid "هالمستخدم ما معه sudo، فرح ينفحص جزء بس: كثير من الإعدادات ما بيقدر يقراها إلا root."
+msgstr "This user has no sudo, so only a part can be checked: many settings can only be read by root."
+
+#: ui/app.slint
+msgid "شو رح يصير عالسيرفر"
+msgstr "What happens on the server"
+
+#: ui/app.slint
+msgid "«رتّب» بينسخ برنامج الفحص (ServerGuard، حوالي 2 MB) لمجلد مؤقت ما بيقدر يفتحه غيرك."
+msgstr "Rattib copies the checking program (ServerGuard, about 2 MB) to a temporary folder that only you can open."
+
+#: ui/app.slint
+msgid "البرنامج بيقرا الإعدادات بس: ما بيغيّر أي إعداد، والنتيجة بتوصل لعندك هون وما بتروح لأي مكان ثاني."
+msgstr "It only reads settings and changes none of them. The result comes to you here and goes nowhere else."
+
+#: ui/app.slint
+msgid "أول ما يخلص أو توقّفه، بينمسح من السيرفر."
+msgstr "As soon as it is done, or you stop it, it is removed from the server."
+
+#: ui/app.slint
+msgid "استعمل صلاحيات المسؤول (sudo)"
+msgstr "Use administrator rights (sudo)"
+
+#: ui/app.slint
+msgid "بدونها بينفحص جزء بس. إذا sudo بده كلمة سر بنسألك عنها، وبتروح للسيرفر مشفّرة وما بتنحفظ."
+msgstr "Without them only a part is checked. If sudo wants a password you are asked for it; it goes to the server encrypted and is not saved."
+
+#: ui/app.slint
+msgid "افحص ملفات السيرفر كمان"
+msgstr "Look through the server's files too"
+
+#: ui/app.slint
+msgid "بيدوّر على ملفات أي حدا بيقدر يعدّلها، وبرامج بتشتغل بصلاحيات root. بياخد لحد دقيقتين."
+msgstr "Finds files that anybody can change, and programs that run with root's rights. Takes up to two minutes."
+
+#: ui/app.slint
+msgid "دوّر على تحديثات ويندوز الناقصة"
+msgstr "Look for missing Windows updates"
+
+#: ui/app.slint
+msgid "بيسأل Windows Update أو WSUS بدون ما ينزّل شي. بياخد لحد 5 دقايق."
+msgstr "Asks Windows Update or WSUS and downloads nothing. Takes up to 5 minutes."
+
+#: ui/app.slint
+msgid "عادة بيخلص بأقل من دقيقة."
+msgstr "Usually done in less than a minute."
+
+#: ui/app.slint
+msgid "ما زبط الفحص"
+msgstr "The check did not work"
+
+#: ui/app.slint
+msgid "جرّب كمان مرة"
+msgstr "Try again"
+
+#: ui/app.slint
+msgid "فحص أمان «{}»"
+msgstr "Security check of “{}”"
+
+#: ui/app.slint
+msgid "درجة {}"
+msgstr "Grade {}"
+
+#: ui/app.slint
+msgid "افحص من جديد"
+msgstr "Check again"
+
+#: ui/app.slint
+msgid "سكربت الحلول"
+msgstr "Fixes as a script"
+
+#: ui/app.slint
+msgid "احفظ التقرير"
+msgstr "Save the report"
+
+#: ui/app.slint
+msgid "نصائح قبل ما تبلّش"
+msgstr "Before you begin"
+
+#: ui/app.slint
+msgid "حسب المجال"
+msgstr "By area"
+
+#: ui/app.slint
+msgid "ليش مهم"
+msgstr "Why it matters"
+
+#: ui/app.slint
+msgid "شو لقينا"
+msgstr "What we found"
+
+#: ui/app.slint
+msgid "كيف تصلّحه"
+msgstr "How to fix it"
+
+#: ui/app.slint
+msgid "انفحص بدون صلاحيات المسؤول، فجزء من الفحوصات ما انعمل: بتلاقيها تحت «ما انفحص»."
+msgstr "It was checked without administrator rights, so some of it could not be done: see “Not checked”."
+
+#: ui/app.slint
+msgid "ما في شي ناقص هون ✓"
+msgstr "Nothing is missing here ✓"
+
+#: ui/app.slint
+msgid "ما في شي هون"
+msgstr "Nothing here"
+
+#: src/gui_guard.rs
+msgid "فحص {}"
+msgstr "Check {}"
+
+#: src/gui_guard.rs
+msgid "عم نتطلّع على {}…"
+msgstr "Having a look at {}…"
+
+#: src/gui_guard.rs
+msgid "عم نوقّف الفحص وننظّف السيرفر…"
+msgstr "Stopping the check and clearing up on the server…"
+
+#: src/gui_guard.rs
+msgid "sudo مش مسموح لهالمستخدم، فكمّلنا بدونه. {}"
+msgstr "This user may not use sudo, so we went on without it. {}"
+
+#: src/gui_guard.rs
+msgid "كلمة سر ⁦{}⁩ لـ sudo"
+msgstr "Password of {} for sudo"
+
+#: src/gui_guard.rs
+msgid "صلاحيات المسؤول على «{}»"
+msgstr "Administrator rights on “{}”"
+
+#: src/gui_guard.rs
+msgid "sudo ما قبل كلمة السر. جرّب كمان مرة، أو شيل علامة sudo وافحص بدونها."
+msgstr "sudo did not accept the password. Try again, or untick sudo and check without it."
+
+#: src/gui_guard.rs
+msgid "عم نفحص «{}»…"
+msgstr "Checking “{}”…"
+
+#: src/gui_guard.rs
+msgid "عم نجهّز السيرفر…"
+msgstr "Getting the server ready…"
+
+#: src/gui_guard.rs
+msgid "عم ننسخ برنامج الفحص للسيرفر…"
+msgstr "Copying the checking program to the server…"
+
+#: src/gui_guard.rs
+msgid "عم نقرا النتيجة…"
+msgstr "Reading the result…"
+
+#: src/gui_guard.rs
+msgid "كل المجالات"
+msgstr "All areas"
+
+#: src/gui_guard.rs
+msgid "خطة العمل"
+msgstr "To do"
+
+#: src/gui_guard.rs
+msgid "مطبّق"
+msgstr "In place"
+
+#: src/gui_guard.rs
+msgid "للعلم"
+msgstr "For information"
+
+#: src/gui_guard.rs
+msgid "ما انفحص"
+msgstr "Not checked"
+
+#: src/gui_guard.rs
+msgid "وين نحفظ التقرير؟"
+msgstr "Where should the report be saved?"
+
+#: src/gui_guard.rs
+msgid "انحفظ: {}. كل أمر فيه معطّل بـ #: اقراه، وشيلها عن اللي بدك ينفّذ."
+msgstr "Saved: {}. Every command in it is switched off with a #: read it, and take that away from what you want to run."
+
+#: src/gui_guard.rs
+msgid "انحفظ التقرير: {}"
+msgstr "The report is saved: {}"
+
+#: src/ssh/guard/export.rs
+msgid "فحص أمان {}"
+msgstr "Security check of {}"
+
+#: src/ssh/guard/export.rs
+msgid "انفحص بدون صلاحيات المسؤول، فجزء من الفحوصات ما انعمل."
+msgstr "It was checked without administrator rights, so some of it could not be done."
+
+#: src/ssh/guard/export.rs
+msgid "بده مراجعة"
+msgstr "To review"
+
+#: src/ssh/guard/export.rs
+msgid "قبل ما تبلّش"
+msgstr "Before you begin"
+
+#: src/ssh/guard/export.rs
+msgid "المجال"
+msgstr "Area"
+
+#: src/ssh/guard/export.rs
+msgid "خطة العمل: {} بند، الأهم أول"
+msgstr "To do: {} items, the most important first"
+
+#: src/ssh/guard/export.rs
+msgid "كل الفحوصات"
+msgstr "All checks"
+
+#: src/ssh/guard/export.rs
+msgid "دوّر…"
+msgstr "Search…"
+
+#: src/ssh/guard/export.rs
+msgid "انعمل بـ «رتّب» مع ServerGuard {}. الفحص للقراءة بس: ما غيّر شي عالسيرفر. هالملف فيه نقاط ضعف سيرفرك، فلا تبعته إلا للي بتثق فيه."
+msgstr "Made by Rattib with ServerGuard {}. The check only reads: it changed nothing on the server. This file lists your server's weak spots, so send it only to people you trust."
+
+#: src/ssh/guard/mod.rs
+msgid "السيرفر ما سمح بجلسة ثانية على نفس الاتصال: {}"
+msgstr "The server did not allow a second session on the same connection: {}"
+
+#: src/ssh/guard/mod.rs
+msgid "السيرفر طوّل كثير وما خلّص."
+msgstr "The server took too long and did not finish."
+
+#: src/ssh/guard/mod.rs
+msgid "السيرفر رجّع شي مش مفهوم."
+msgstr "The server sent back something that makes no sense."
+
+#: src/ssh/guard/mod.rs
+msgid "السيرفر ما بيسمح بتشغيل أوامر على هالاتصال."
+msgstr "The server does not allow commands on this connection."
+
+#: src/ssh/guard/mod.rs
+msgid "ما قدرنا نشغّل أوامر على هالسيرفر، فما منقدر نفحصه. {}"
+msgstr "We could not run commands on this server, so it cannot be checked. {}"
+
+#: src/ssh/guard/mod.rs
+msgid "الفحص بيدعم سيرفرات Linux و Windows بس، وهاد ⁦{}⁩."
+msgstr "The check works on Linux and Windows servers only, and this one is {}."
+
+#: src/ssh/guard/mod.rs
+msgid "معالج هالسيرفر (⁦{}⁩) مش مدعوم: الفحص بيشتغل على ⁦x86-64⁩ و⁦ARM64⁩."
+msgstr "This server's processor ({}) is not supported: the check works on x86-64 and ARM64."
+
+#: src/ssh/guard/mod.rs
+msgid "هالنسخة من «رتّب» انبنت بدون برنامج الفحص: بده Go وقت البناء."
+msgstr "This copy of Rattib was built without the checking program: building it needs Go."
+
+#: src/ssh/guard/mod.rs
+msgid "ما لقينا مكان عالسيرفر بيسمح نشغّل منه برنامج الفحص. {}"
+msgstr "We found no place on the server that lets the checking program run. {}"
+
+#: src/ssh/guard/mod.rs
+msgid "برنامج الفحص ما اشتغل عالسيرفر. {}"
+msgstr "The checking program did not run on the server. {}"
+
+#: src/ssh/guard/text.rs
+msgid "حرج"
+msgstr "Critical"
+
+#: src/ssh/guard/text.rs
+msgid "عالي"
+msgstr "High"
+
+#: src/ssh/guard/text.rs
+msgid "متوسط"
+msgstr "Medium"
+
+#: src/ssh/guard/text.rs
+msgid "منخفض"
+msgstr "Low"
+
+#: src/ssh/guard/text.rs
+msgid "الفحص نفسه خرب"
+msgstr "The check failed"
+
+#: src/ssh/guard/text.rs
+msgid "{} حرج"
+msgstr "{} critical"
+
+#: src/ssh/guard/text.rs
+msgid "{} عالي"
+msgstr "{} high"
+
+#: src/ssh/guard/text.rs
+msgid "{} حرج و{} عالي"
+msgstr "{} critical and {} high"
+
+#: src/ssh/guard/text.rs
+msgid "بيحقق الحد الأدنى اللي بتطلبه الشركات: ما في شي حرج أو عالي ناقص."
+msgstr "It meets the minimum companies ask for: nothing critical or high is missing."
+
+#: src/ssh/guard/text.rs
+msgid "تحت الحد الأدنى اللي بتطلبه الشركات. ناقص عليه: {}."
+msgstr "Below the minimum companies ask for. Missing: {}."
+
+#: src/ssh/guard/text.rs
+msgid "ما في شي حرج ولا عالي ناقص، بس العلامة لسا تحت 85."
+msgstr "Nothing critical or high is missing, but the score is still under 85."
+
+#: src/ssh/guard/text.rs
+msgid "إنت داخل على المنفذ {}: تأكد إنه مسموح قبل ما تشغّل الجدار، وإلا بينقطع السيرفر عنك."
+msgstr "You are signed in through port {}: make sure it is allowed before you switch the firewall on, or you lose the server."
+
+#: src/ssh/guard/text.rs
+msgid "وهالسيرفر بيستقبل كمان على {}: اسمح للي لازم الناس توصله، وإلا بيوقف."
+msgstr "This server also takes connections on {}: allow the ones people need, or they stop working."
+
+#: src/ssh/guard/text.rs
+msgid "خذ نسخة احتياطية أو snapshot قبل التحديث، واحسب حساب إعادة التشغيل بعده."
+msgstr "Take a backup or a snapshot before updating, and plan for a restart after it."
+
+#: src/ssh/guard/text.rs
+msgid "اختار وقت هادي: السيرفر بيوقف كم دقيقة وهو عم يعيد التشغيل."
+msgstr "Pick a quiet time: the server is away for a few minutes while it restarts."
+
+#: src/ssh/guard/text.rs
+msgid "أجهزة وبرامج قديمة ممكن تبطّل تتصل بعد هالتغيير: جرّبه على سيرفر واحد أول."
+msgstr "Old devices and programs may no longer connect after this change: try it on one server first."
+
+#: src/ssh/guard/text.rs
+msgid "تأكد إنك بتقدر تدخل بحساب ثاني قبل ما تمنع الحسابات المحلية، وإلا بتنقفل برّا."
+msgstr "Make sure you can sign in with another account before you shut out the local ones, or you lock yourself out."
+
+#: src/ssh/guard/text.rs
+msgid "لا تسكّر الاتصالات الطالعة قبل ما تعرف شو بيحتاج السيرفر: التحديثات وأسماء المواقع (DNS) والوقت بيوقفوا بدونها."
+msgstr "Do not close outgoing connections before you know what the server needs: updates, names (DNS) and the clock stop working without them."
+
+#: src/ssh/guard/text.rs
+msgid "إنت داخل هلق باسم root. اعمل مستخدم باسمك معه sudo، وجرّب تدخل فيه من جلسة ثانية، وبعدها سكّر دخول root."
+msgstr "You are signed in as root right now. Make a user of your own with sudo, try signing in with it from a second session, and only then close root's sign-in."
+
+#: src/ssh/guard/text.rs
+msgid "تأكد إنه المستخدم {} بيقدر يستعمل sudo قبل ما تسكّر دخول root."
+msgstr "Make sure the user {} can use sudo before you close root's sign-in."
+
+#: src/ssh/guard/text.rs
+msgid "جرّب أول تدخل بمفتاح من جلسة ثانية. ما عندك مفتاح؟ من «المفاتيح» بصفحة SSH هون بتعمل واحد وبتنسخ نصّه العام للسيرفر."
+msgstr "First try signing in with a key from a second session. No key yet? “Keys” on the SSH page here makes one and copies its public text for the server."
+
+#: src/ssh/guard/text.rs
+msgid "هاد بيوقّف الأنفاق (Port forwarding) على هالسيرفر، من «رتّب» ومن غيره. اتركه إذا بتستعملها."
+msgstr "This stops tunnels (port forwarding) on this server, Rattib's and everybody else's. Leave it if you use them."
+
+#: src/ssh/guard/text.rs
+msgid "برامج SSH قديمة ممكن تبطّل تتصل بعد هالتغيير: جرّب من جلسة ثانية قبل ما تسكّر هاي."
+msgstr "Old SSH programs may no longer connect after this change: try from a second session before you close this one."
+
+#: src/ssh/guard/text.rs
+msgid "ضيف المستخدم {} للمجموعة أول، وإلا ما بترجع تقدر تدخل السيرفر."
+msgstr "Add the user {} to the group first, or you will not get into the server again."
+
+#: src/ssh/guard/text.rs
+msgid "اللي كلمة سره أقدم من سنة رح ينطلب منه يغيّرها بأول دخول، وهاد بيوقّف الحسابات اللي بتستعملها برامج."
+msgstr "Whoever has a password older than a year must change it at the next sign-in, and that stops accounts used by programs."
+
+#: src/ssh/guard/text.rs
+msgid "خلّي جلسة root مفتوحة وإنت بتعدّل ملفات PAM: غلطة وحدة فيها بتمنع الكل من الدخول."
+msgstr "Keep a root session open while you change PAM files: one mistake in them keeps everybody out."
+
+#: src/ssh/guard/text.rs
+msgid "مستخدمين الكلاود (متل ubuntu و ec2-user) ما إلهم كلمة سر. حط لمستخدمك وحدة بالأمر passwd قبل ما تشيل NOPASSWD، وإلا بتخسر sudo."
+msgstr "Cloud users (like ubuntu and ec2-user) have no password. Give yours one with passwd before you take NOPASSWD away, or you lose sudo."
+
+#: src/ssh/guard/text.rs
+msgid "إذا في موقع بينعرض من مجلد مستخدم، خادم الويب بيبطّل يقدر يقراه بعد هالتغيير."
+msgstr "If a website is served from a user's folder, the web server can no longer read it after this change."
+
+#: src/ssh/guard/text.rs
+msgid "في برامج تثبيت بتشتغل من هالمجلد: إذا وقف شي بعد noexec، رجّعه مؤقتاً لحد ما يخلص التثبيت."
+msgstr "Some installers run from this folder: if something stops working after noexec, allow it again until the installation is done."
+
+#: src/ssh/guard/text.rs
+msgid "سيرفرات الكلاود كثير منها بتاخد عنوان IPv6 من هون: تأكد إنه عنوانك ثابت قبل ما تسكّرها."
+msgstr "Many cloud servers get their IPv6 address this way: make sure yours is fixed before you switch it off."
+
+#: src/ssh/guard/text.rs
+msgid "ترقية النظام خطوة كبيرة: خذ snapshot كامل، وجرّبها على نسخة من السيرفر أول."
+msgstr "Upgrading the system is a big step: take a full snapshot, and try it on a copy of the server first."
+
+#: src/ssh/guard/text.rs
+msgid "انتبه لكلمة single بهالإعداد: إذا امتلأ القرص، السيرفر بينزل لوضع الصيانة وبتوقف خدماته."
+msgstr "Mind the word “single” in this setting: when the disk is full, the server drops to maintenance mode and its services stop."
+
+#: src/ssh/guard/text.rs
+msgid "أول إقلاع بعد تفعيل SELinux بيطوّل. ابدأ بوضع permissive وراقب السجلات كم يوم قبل enforcing."
+msgstr "The first start after switching SELinux on takes long. Begin with permissive mode and watch the logs for a few days before enforcing."
+
+#: src/ssh/guard/text.rs
+msgid "احفظ كلمة سر GRUB بمكان آمن: بدونها ما بتقدر تدخل وضع الطوارئ."
+msgstr "Keep the GRUB password somewhere safe: without it you cannot get into rescue mode."
+
+#: src/ssh/guard/text.rs
+msgid "بعدها بس اللي أسماءهم بالملف بيقدروا يشغّلوا مهام: ضيف اللي عندهم مهام أول."
+msgstr "After this only people named in the file can run jobs: add those who have some first."
+
+#: src/ssh/guard/text.rs
+msgid "تغيير إعدادات Docker بيعيد تشغيله، والحاويات بتوقف معه لحظات."
+msgstr "Changing Docker's settings restarts it, and the containers stop with it for a moment."
+
+#: src/ssh/guard/text.rs
+msgid "لا توقّف خدمة إلا وإنت متأكد إنه السيرفر مش محتاجها."
+msgstr "Do not stop a service unless you are sure that the server does not need it."
+
+#: src/ssh/guard/text.rs
+msgid "ابدأ من فوق: البنود مرتبة من الأخطر للأقل."
+msgstr "Start at the top: the most dangerous comes first."
+
+#: src/ssh/guard/text.rs
+msgid "إذا السيرفر منضم لدومين، طبّق التغيير من Group Policy: التعديل المحلي ممكن ينمسح مع أول تحديث للسياسات."
+msgstr "If the server belongs to a domain, make the change in Group Policy: a local one may be undone by the next policy refresh."
+
+#: src/ssh/guard/text.rs
+msgid "جرّب على سيرفر واحد أول، وخلّي عندك طريقة ثانية للدخول (الكونسول أو iLO) قبل ما تعدّل الجدار الناري أو RDP."
+msgstr "Try it on one server first, and have another way in (the console or iLO) before you change the firewall or RDP."
+
+#: src/ssh/guard/text.rs
+msgid "بعض البنود بتعتمد على دور السيرفر: مثلاً خدمة الطباعة طبيعية على سيرفر طباعة."
+msgstr "Some items depend on what the server is for: a print service is normal on a print server."
+
+#: src/ssh/guard/text.rs
+msgid "خذ نسخة احتياطية أو snapshot قبل ما تبلّش."
+msgstr "Take a backup or a snapshot before you begin."
+
+#: src/ssh/guard/text.rs
+msgid "خلّي جلسة SSH ثانية مفتوحة وإنت بتعدّل إعدادات SSH أو PAM أو الجدار الناري: إذا صار غلط بترجّعه منها."
+msgstr "Keep a second SSH session open while you change SSH, PAM or firewall settings: if something goes wrong, you undo it from there."
+
+#: src/ssh/guard/text.rs
+msgid "صلّح بند واحد وجرّب، وبعده اللي بعده. ولما تخلّص افحص من جديد لتشوف الفرق."
+msgstr "Fix one item and try it, then the next. When you are done, check again to see the difference."
+
+#: src/ssh/guard/mod.rs
+msgid "الفحص بيشتغل على Windows Server 2016 وأحدث، وهاد ⁦{}⁩: مايكروسوفت ما عادت تبعتله تحديثات أمنية، فأهم خطوة لأمانه إنك ترقّيه."
+msgstr "The check works on Windows Server 2016 and newer, and this is {}: Microsoft no longer sends it security updates, so the most important step for its security is to upgrade it."
+
+#: src/ssh/guard/export.rs
+msgid "مش مطبّق"
+msgstr "Missing"
+
+#: ui/app.slint
+msgid "عادة بياخد من نص دقيقة لثلاث دقايق."
+msgstr "Usually takes between half a minute and three minutes."
+
