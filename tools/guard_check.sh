@@ -63,7 +63,7 @@ sudo "$(command -v sshd || echo /usr/sbin/sshd)" -f "$work/conf" -E "$work/log"
 # user, whether it should end up with root's rights (1) or not (0), and the files too (1)
 check() {
   echo "::group::as $1"
-  RATTIB_GUARD_SSH=$1@127.0.0.1:$port RATTIB_GUARD_KEY=$work/key RATTIB_GUARD_SUDO=$pass RATTIB_GUARD_ROOT=$2 RATTIB_GUARD_DEEP=$3 \
+  RATTIB_GUARD_SSH=$1@127.0.0.1:$port RATTIB_GUARD_KEY=$work/key RATTIB_GUARD_PASSWORD=$pass RATTIB_GUARD_ROOT=$2 RATTIB_GUARD_DEEP=$3 \
     "$tests" guard_live --ignored --nocapture --test-threads=1 | tee /dev/stderr | grep "3 passed" >/dev/null
   echo "::endgroup::"
 }

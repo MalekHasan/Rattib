@@ -2,9 +2,11 @@
 //! Each of them takes the server from the environment:
 //!   RATTIB_GUARD_SSH   user@host:port
 //!   RATTIB_GUARD_KEY   file with the private key that gets in
-//!   RATTIB_GUARD_SUDO  this user's password, if sudo asks for one
+//!   RATTIB_GUARD_PASSWORD  this user's: for sudo, and to sign in where the key does not do
 //!   RATTIB_GUARD_ROOT  "1" if the check should end up with root's rights, "0" if not
 //!   RATTIB_GUARD_DEEP  "1" for the slow part too (all files; on Windows its updates)
+//! What they print in the end are the lines a report shows in English: most are facts, to be
+//! read as they are, but a sentence among them is missing in serverguard/lang/ar.po.
 
 use super::super::conn::{self, Ev, Ui};
 use super::super::vault::{self, Host, Key};
@@ -30,7 +32,7 @@ fn host() -> Host {
     let at = env("RATTIB_GUARD_SSH");
     let (user, addr) = at.split_once('@').expect("RATTIB_GUARD_SSH=user@host:port");
     let (addr, port) = addr.rsplit_once(':').unwrap();
-    Host { addr: addr.into(), port: port.parse().unwrap(), user: user.into(), key: key.clone(), ..Default::default() }
+    Host { addr: addr.into(), port: port.parse().unwrap(), user: user.into(), key: key.clone(), secret: vault::seal(&env("RATTIB_GUARD_PASSWORD")), ..Default::default() }
 }
 
 async fn connect() -> Conn {
@@ -46,7 +48,7 @@ async fn rights(c: &Conn, s: &Server) -> As {
     if s.root || s.windows || !s.sudo {
         return As::Me;
     }
-    let pass = env("RATTIB_GUARD_SUDO");
+    let pass = env("RATTIB_GUARD_PASSWORD");
     match sudo(c, None).await.unwrap() {
         Sudo::Yes => As::Sudo,
         Sudo::Password if !pass.is_empty() => {
@@ -115,6 +117,9 @@ fn guard_live_report() {
         assert!(done.len() > 10 && done.windows(2).all(|w| w[0].0 <= w[1].0 && w[0].1 >= w[1].1), "{done:?}");
         assert_eq!(done.last().map(|(d, t)| d == t), Some(true));
         assert_eq!(left_behind(&c, &s).await, "");
+        for f in &r.findings {
+            f.details.iter().filter(|d| !text::translated(d)).for_each(|d| eprintln!("  {}: {d}", f.id));
+        }
         if let Ok(dir) = std::env::var("RATTIB_GUARD_OUT") {
             let me = text::Me { host: "web01".into(), user: host().user, port: host().port };
             for lang in ["ar", "en"] {

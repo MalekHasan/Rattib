@@ -84,6 +84,11 @@ pub fn line(s: &str) -> String {
     format!("\u{2066}{s}\u{2069}")
 }
 
+#[cfg(test)]
+pub fn translated(s: &str) -> bool {
+    catalog().get(s).is_some_and(|t| !t.is_empty()) || patterns().iter().any(|p| gaps(&p.parts, s).is_some())
+}
+
 pub fn severity(s: Severity) -> &'static str {
     match s {
         Severity::Critical => tx("حرج"),
@@ -267,17 +272,14 @@ mod tests {
     /// Every line that is a sentence is translated; the rest are facts to read as they are.
     #[test]
     fn a_report_in_arabic() {
-        let r = Report::sample();
-        let cat = catalog();
-        let say = |s: &str| cat.get(s).is_some_and(|t| !t.is_empty());
-        for f in &r.findings {
+        let say = |s: &str| catalog().get(s).is_some_and(|t| !t.is_empty());
+        for f in &Report::sample().findings {
             assert!(say(&f.title) && say(&f.rationale) && say(&f.category_name), "{}", f.id);
         }
-        let known = |s: &str| say(s) || patterns().iter().any(|p| gaps(&p.parts, s).is_some());
         for s in ["ufw installed but NOT active", "7 security update(s), 23 update(s) in total", "kernel.kptr_restrict = 0 (expected 1 or 2)", "AppArmor is enabled: 34 profiles enforcing, 2 complain", "no default-deny firewall protects these ports"] {
-            assert!(known(s), "{s}");
+            assert!(translated(s), "{s}");
         }
-        assert!(!known("permitrootlogin yes (/etc/ssh/sshd_config)"));
+        assert!(!translated("permitrootlogin yes (/etc/ssh/sshd_config)"));
     }
 
     fn report(details: &[&str]) -> Report {
