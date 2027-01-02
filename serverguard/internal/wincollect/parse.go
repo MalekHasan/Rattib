@@ -64,6 +64,23 @@ func ParseSecEdit(text string) map[string]map[string]string {
 	return out
 }
 
+// MergeSecPol puts what Group Policy sets (merged) over the computer's own
+// settings. A right that a policy gives to nobody is there, with no value.
+func MergeSecPol(own, merged map[string]map[string]string) map[string]map[string]string {
+	out := map[string]map[string]string{}
+	for _, from := range []map[string]map[string]string{own, merged} {
+		for sec, kv := range from {
+			if out[sec] == nil {
+				out[sec] = map[string]string{}
+			}
+			for k, v := range kv {
+				out[sec][k] = v
+			}
+		}
+	}
+	return out
+}
+
 var guidRe = regexp.MustCompile(`^\{?([0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})\}?$`)
 
 // ParseAuditCSV parses `auditpol /backup` CSV into GUID -> setting value.

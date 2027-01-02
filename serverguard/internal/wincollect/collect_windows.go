@@ -202,16 +202,26 @@ func runQuiet(timeout time.Duration, exe string, args ...string) (string, error)
 	return DecodeText(out.Bytes()), err
 }
 
+// exportSecPol reads the security policy. It takes two exports to get all of
+// it: the merged one has what Group Policy sets, and next to nothing on a
+// server that no policy reaches. No user rights in it does not mean that nobody
+// has any: the computer's own settings are in the plain one.
 func exportSecPol() (map[string]map[string]string, error) {
+	own, err := secedit()
+	merged, merr := secedit("/mergedpolicy")
+	if err != nil && merr != nil {
+		return nil, err
+	}
+	return MergeSecPol(own, merged), nil
+}
+
+func secedit(how ...string) (map[string]map[string]string, error) {
 	cfg, logf := tempPath(".inf"), tempPath(".log")
 	defer os.Remove(cfg)
 	defer os.Remove(logf)
 	exe := filepath.Join(systemRoot(), `System32\secedit.exe`)
-	out, err := runQuiet(90*time.Second, exe, "/export", "/mergedpolicy", "/cfg", cfg, "/areas", "SECURITYPOLICY", "USER_RIGHTS", "/log", logf, "/quiet")
-	if _, serr := os.Stat(cfg); serr != nil {
-		// some systems reject /mergedpolicy: retry with the local policy only
-		out, err = runQuiet(90*time.Second, exe, "/export", "/cfg", cfg, "/areas", "SECURITYPOLICY", "USER_RIGHTS", "/log", logf, "/quiet")
-	}
+	args := append(append([]string{"/export"}, how...), "/cfg", cfg, "/areas", "SECURITYPOLICY", "USER_RIGHTS", "/log", logf, "/quiet")
+	out, err := runQuiet(90*time.Second, exe, args...)
 	b, rerr := os.ReadFile(cfg)
 	if rerr != nil {
 		if err != nil {

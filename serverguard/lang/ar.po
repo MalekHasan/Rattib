@@ -2849,6 +2849,39 @@ msgstr "الشاشة ما بتنقفل خلال 15 دقيقة"
 msgid "last signed-in user name is displayed"
 msgstr "آخر اسم دخل بيبيّن على الشاشة"
 
+msgid "current OS build {}"
+msgstr "رقم بناء النظام {}"
+
+msgid "AUOptions = {} (2 notify, 3 download, 4 auto-install, 7 notify+install)"
+msgstr "AUOptions = {} (2 تنبيه، 3 تنزيل، 4 تثبيت تلقائي، 7 تنبيه وتثبيت)"
+
+msgid "{}: no one"
+msgstr "{}: ولا حدا"
+
+msgid "{}: (no one)"
+msgstr "{}: ولا حدا"
+
+msgid "{} = {} (enabled by default)"
+msgstr "{} = {} (شغّال بالأصل)"
+
+msgid "EnableLUA = 1 (UAC on)"
+msgstr "EnableLUA = 1 (UAC شغّال)"
+
+msgid "EnableLUA = 0 (UAC disabled)"
+msgstr "EnableLUA = 0 (UAC مطفي)"
+
+msgid "AutoAdminLogon = {} (user {})"
+msgstr "AutoAdminLogon = {} (المستخدم {})"
+
+msgid "feature FS-SMB1 installed: {}"
+msgstr "ميزة FS-SMB1 مثبّتة: {}"
+
+msgid "{} (confirm it is required) ({}): {}"
+msgstr "{} (تأكد إنك محتاجه) ({}): {}"
+
+msgid "SEHOP on"
+msgstr "SEHOP شغّال"
+
 msgid "applies to local accounts on member servers; domain accounts follow the domain (or fine-grained) password policy"
 msgstr "هاد للحسابات المحلية. حسابات الدومين بتمشي على سياسة الدومين"
 

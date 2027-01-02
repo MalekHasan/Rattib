@@ -136,3 +136,23 @@ func TestPowerShellHygiene(t *testing.T) {
 		}
 	}
 }
+
+// A server outside a domain has its rights in its own settings only, and a
+// policy from the domain counts for more than they do.
+func TestMergeSecPol(t *testing.T) {
+	own := ParseSecEdit("[System Access]\r\nMinimumPasswordLength = 0\r\nLockoutBadCount = 5\r\n[Privilege Rights]\r\nSeDebugPrivilege = *S-1-5-32-544\r\nSeNetworkLogonRight = *S-1-1-0,*S-1-5-32-544\r\n")
+	alone := MergeSecPol(own, ParseSecEdit("[Unicode]\r\nUnicode=yes\r\n[Version]\r\nRevision=1\r\n"))
+	if alone["privilege rights"]["senetworklogonright"] != "*S-1-1-0,*S-1-5-32-544" || alone["system access"]["lockoutbadcount"] != "5" {
+		t.Errorf("without a domain: %v", alone)
+	}
+	joined := MergeSecPol(own, ParseSecEdit("[System Access]\r\nMinimumPasswordLength = 14\r\n[Privilege Rights]\r\nSeDebugPrivilege =\r\n"))
+	if joined["system access"]["minimumpasswordlength"] != "14" || joined["system access"]["lockoutbadcount"] != "5" {
+		t.Errorf("with a policy from the domain: %v", joined)
+	}
+	if v, ok := joined["privilege rights"]["sedebugprivilege"]; !ok || v != "" {
+		t.Errorf("a right that the policy gives to nobody: %q, %v", v, ok)
+	}
+	if got := MergeSecPol(nil, own); len(got) != len(own) {
+		t.Errorf("only one of them could be read: %v", got)
+	}
+}
