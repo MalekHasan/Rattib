@@ -2426,6 +2426,33 @@ msgstr "شيلهم، أو خلّي root بس يشغّلهم: chmod 0750 <compile
 msgid "no compilers found"
 msgstr "ما في أدوات برمجة"
 
+msgid "{} (should be ≤ 15 minutes)"
+msgstr "{} (لازم 15 دقيقة أو أقل)"
+
+msgid "SSH user certificates via TrustedUserCAKeys {}"
+msgstr "شهادات SSH للمستخدمين عن طريق TrustedUserCAKeys {}"
+
+msgid "daemon.json hosts: {} without tlsverify"
+msgstr "Docker بيستقبل أوامر على {} بدون tlsverify (ملف daemon.json)"
+
+msgid "dockerd started with: {}"
+msgstr "Docker شغّال بهالأمر: {}"
+
+msgid "DEFAULT_INPUT_POLICY={} (from /etc/default/ufw; run as root for live state)"
+msgstr "DEFAULT_INPUT_POLICY={} (من ملف /etc/default/ufw. بصلاحيات root بتطلع الحالة الفعلية)"
+
+msgid "num_logs = {} (rotation keeps few files — ship logs off-host)"
+msgstr "num_logs = {} (بيحتفظ بملفات قليلة، فابعت السجلات لبرّا السيرفر)"
+
+msgid "live process list required"
+msgstr "هالبند بده قائمة البرامج الشغّالة"
+
+msgid "openssl.cnf CipherString lowers SECLEVEL to {}"
+msgstr "ملف openssl.cnf منزّل SECLEVEL لـ {}"
+
+msgid "relative/empty entry {}"
+msgstr "مسار فاضي أو مش كامل: {}"
+
 msgid "Run from an elevated prompt (Run as administrator) to evaluate this control ({})."
 msgstr "هالبند بده صلاحيات المسؤول ({})."
 
@@ -2821,6 +2848,255 @@ msgstr "الشاشة ما بتنقفل خلال 15 دقيقة"
 
 msgid "last signed-in user name is displayed"
 msgstr "آخر اسم دخل بيبيّن على الشاشة"
+
+msgid "applies to local accounts on member servers; domain accounts follow the domain (or fine-grained) password policy"
+msgstr "هاد للحسابات المحلية. حسابات الدومين بتمشي على سياسة الدومين"
+
+msgid "Guest account status not found"
+msgstr "ما لقينا حالة حساب الضيف"
+
+msgid "built-in Administrator name not found"
+msgstr "ما لقينا اسم حساب المسؤول الأصلي"
+
+msgid "membership data not available"
+msgstr "ما قدرنا نشوف أعضاء المجموعة"
+
+msgid "{}: size unknown"
+msgstr "{}: الحجم مش معروف"
+
+msgid "script block logging requires PowerShell 5.x (install WMF 5.1)"
+msgstr "تسجيل أوامر PowerShell بده PowerShell 5 (ثبّت WMF 5.1)"
+
+msgid "Windows Event Forwarding subscription manager: {}"
+msgstr "السجلات بتنبعت لمدير WEF: {}"
+
+msgid "SMB1 client driver mrxsmb10 Start = {} (4 = disabled)"
+msgstr "مشغّل SMB1 من جهة العميل: Start = {} (4 يعني معطّل)"
+
+msgid "SMB1 is not installed by default on 2019 and later"
+msgstr "SMB1 مش مثبّت بالأصل من 2019 وطالع"
+
+msgid "SMB1 server state could not be determined"
+msgstr "ما قدرنا نعرف حالة SMB1 بالسيرفر"
+
+msgid "NullSessionPipes: {} (member servers: should be empty)"
+msgstr "NullSessionPipes: {} (لازم تكون فاضية إلا على متحكم دومين)"
+
+msgid "could not list shares: {}"
+msgstr "ما قدرنا نشوف المشاركات: {}"
+
+msgid "setting not available before Windows Server 2016"
+msgstr "هالإعداد مش موجود قبل Windows Server 2016"
+
+msgid "hardened UNC paths configured for NETLOGON and SYSVOL"
+msgstr "مسارات NETLOGON و SYSVOL محمية"
+
+msgid "not configured by policy; Windows Server 2016+ hardens SYSVOL/NETLOGON by default"
+msgstr "مش محدد بسياسة، بس من 2016 وطالع ويندوز بيحمي SYSVOL و NETLOGON بالأصل"
+
+msgid "missing hardening for: {}"
+msgstr "مسارات بدون حماية: {}"
+
+msgid "firewall default-block is active: confirm these ports are allowed only from trusted sources (see WFW-04)"
+msgstr "الجدار شغّال وبيمنع بالأصل. تأكد إنه هالمنافذ مسموحة للعناوين الموثوقة بس (شوف البند WFW-04)"
+
+msgid "no ports listening on non-loopback addresses"
+msgstr "ما في منافذ مفتوحة على الشبكة"
+
+msgid "default SNMP communities configured: {}"
+msgstr "SNMP عليه الكلمات الافتراضية: {}"
+
+msgid "SNMP service is running (v1/v2c sends the community string in clear text)"
+msgstr "SNMP شغّال (النسخ v1 و v2c بتبعت كلمة السر مكشوفة)"
+
+msgid "idle timeout {} min"
+msgstr "الجلسة المنسية بتسكّر بعد {} دقيقة"
+
+msgid "disconnected sessions end after 1 min"
+msgstr "الجلسة المقطوعة بتسكّر بعد دقيقة"
+
+msgid "always prompt for password"
+msgstr "بيسأل عن كلمة السر كل مرة"
+
+msgid "not configured: WinRM defaults disallow Basic and unencrypted traffic"
+msgstr "مش محدد، و WinRM بالأصل ما بيقبل Basic ولا اتصال بدون تشفير"
+
+msgid "could not read WinRM listeners: {}"
+msgstr "ما قدرنا نشوف على شو بيستقبل WinRM: {}"
+
+msgid "listeners: {} (HTTP only) - Kerberos encrypts the payload inside the domain; add HTTPS for cross-network management"
+msgstr "بيستقبل على: {} (بدون HTTPS). جوّا الدومين Kerberos بيشفّر المحتوى. ضيف HTTPS إذا بتديره من شبكة ثانية"
+
+msgid "{} not configured (verify: newer builds may disable it by default)"
+msgstr "{} مش محدد (تأكد: النسخ الجديدة ممكن تكون مطفيته بالأصل)"
+
+msgid "{} not disabled (enabled by default before 2016)"
+msgstr "{} مش مطفي (شغّال بالأصل قبل 2016)"
+
+msgid ".NET Framework 4 not found"
+msgstr ".NET Framework 4 مش موجود"
+
+msgid ".NET strong crypto and system default TLS enabled (64- and 32-bit)"
+msgstr "برامج .NET بتستعمل التشفير القوي (64 و 32 بت)"
+
+msgid "AllowEncryptionOracle = 2 (Vulnerable)"
+msgstr "AllowEncryptionOracle = 2 (يعني فيه ثغرة)"
+
+msgid "AllowEncryptionOracle = 0 (Force Updated Clients)"
+msgstr "AllowEncryptionOracle = 0 (بيقبل الأجهزة المحدّثة بس)"
+
+msgid "AllowEncryptionOracle = {} (Mitigated) - CIS recommends 0"
+msgstr "AllowEncryptionOracle = {} (محمي، ومعيار CIS بينصح بـ 0)"
+
+msgid "CIS recommends Administrators, Authenticated Users only"
+msgstr "معيار CIS بينصح بـ Administrators و Authenticated Users بس"
+
+msgid "verify each principal is required (backup software, SQL Server, etc.)"
+msgstr "تأكد إنه كل واحد منهم محتاجها فعلاً (برنامج نسخ احتياطي، SQL Server…)"
+
+msgid "LmCompatibilityLevel = {} (OS default)"
+msgstr "LmCompatibilityLevel = {} (الأصل بويندوز)"
+
+msgid "UseLogonCredential = 1 (clear-text passwords cached)"
+msgstr "UseLogonCredential = 1 (كلمات السر محفوظة بالذاكرة مكشوفة)"
+
+msgid "UseLogonCredential not set (disabled by default on 2012 R2 and later)"
+msgstr "UseLogonCredential مش محدد (مطفي بالأصل من 2012 R2 وطالع)"
+
+msgid "UseLogonCredential not set: Windows Server 2012 caches clear-text passwords by default"
+msgstr "UseLogonCredential مش محدد، و Windows Server 2012 بالأصل بيحفظ كلمات السر مكشوفة"
+
+msgid "LSA protection requires Windows Server 2012 R2 or later"
+msgstr "حماية LSA بدها Windows Server 2012 R2 أو أحدث"
+
+msgid "Credential Guard requires Windows Server 2016 or later"
+msgstr "Credential Guard بده Windows Server 2016 أو أحدث"
+
+msgid "Credential Guard is not supported/recommended on domain controllers"
+msgstr "Credential Guard مش مدعوم على متحكم الدومين"
+
+msgid "domain controller: use Windows LAPS DSRM password backup instead"
+msgstr "متحكم دومين: استعمل Windows LAPS لحفظ كلمة سر DSRM"
+
+msgid "{} (built-in Administrator not in Admin Approval Mode)"
+msgstr "{} (حساب المسؤول الأصلي بيشتغل بدون تأكيد UAC)"
+
+msgid "weak types enabled: {}"
+msgstr "أنواع ضعيفة شغّالة: {}"
+
+msgid "Defender status error: {}"
+msgstr "ما قدرنا نعرف حالة Defender: {}"
+
+msgid "Defender disabled by policy (DisableAntiSpyware = 1)"
+msgstr "Defender مطفي بسياسة (DisableAntiSpyware = 1)"
+
+msgid "real-time monitoring disabled by policy"
+msgstr "الحماية الفورية مطفيّة بسياسة"
+
+msgid "third-party antivirus: verify signature age in its management console"
+msgstr "مضاد فيروسات من شركة ثانية: شوف عمر تعريفاته من لوحة تحكمه"
+
+msgid "PUA blocking on"
+msgstr "منع البرامج غير المرغوبة شغّال"
+
+msgid "{} ASR rule(s) in block mode"
+msgstr "{} قاعدة ASR بتمنع"
+
+msgid "{} path / {} process exclusions"
+msgstr "الاستثناءات: {} مسار و{} برنامج"
+
+msgid "domain controller: see DC-03"
+msgstr "متحكم دومين: شوف البند DC-03"
+
+msgid "Print Spooler service not present"
+msgstr "خدمة الطباعة مش موجودة"
+
+msgid "Print Spooler not present"
+msgstr "خدمة الطباعة مش موجودة"
+
+msgid "Point and Print: RestrictDriverInstallationToAdministrators = 0 (PrintNightmare mitigation disabled)"
+msgstr "Point and Print: RestrictDriverInstallationToAdministrators = 0 (الحماية من PrintNightmare مطفيّة)"
+
+msgid "Spooler is {} / {}"
+msgstr "خدمة الطباعة: {} / {}"
+
+msgid "Spooler is {}/{}"
+msgstr "خدمة الطباعة: {} / {}"
+
+msgid "Spooler is running"
+msgstr "خدمة الطباعة شغّالة"
+
+msgid "Spooler running on a print server (Print-Server role installed)"
+msgstr "خدمة الطباعة شغّالة، والسيرفر دوره طباعة"
+
+msgid "{}: {} (runs as {})"
+msgstr "{}: {} (بيشتغل باسم {})"
+
+msgid "Telnet/TFTP clients not installed"
+msgstr "برامج Telnet و TFTP مش مثبّتة"
+
+msgid "safe DLL search mode on"
+msgstr "البحث الآمن عن ملفات DLL شغّال"
+
+msgid "AutoRun disabled for all drives"
+msgstr "التشغيل التلقائي مطفي لكل الأقراص"
+
+msgid "no BitLocker OS volume found"
+msgstr "ما لقينا قسم نظام محمي بـ BitLocker"
+
+msgid "legal notice configured"
+msgstr "رسالة التحذير موجودة"
+
+msgid "machine inactivity limit {} s"
+msgstr "الشاشة بتنقفل بعد {} ثانية"
+
+msgid "last user name hidden"
+msgstr "آخر اسم دخل مخفي"
+
+msgid "CTRL+ALT+DEL not required (DisableCAD = 1)"
+msgstr "الدخول ما بيطلب CTRL+ALT+DEL (DisableCAD = 1)"
+
+msgid "Windows Time service is not running"
+msgstr "خدمة الوقت مش شغّالة"
+
+msgid "W32Time configuration not found"
+msgstr "ما لقينا إعدادات خدمة الوقت"
+
+msgid "LDAPServerIntegrity = 2 (require signing)"
+msgstr "LDAPServerIntegrity = 2 (التوقيع مطلوب)"
+
+msgid "LdapEnforceChannelBinding = 1 (when supported)"
+msgstr "LdapEnforceChannelBinding = 1 (إذا الطرف الثاني بيدعمه)"
+
+msgid "FullSecureChannelProtection = 0 (enforcement disabled)"
+msgstr "FullSecureChannelProtection = 0 (الحماية مطفيّة)"
+
+msgid "secure RPC enforced (FullSecureChannelProtection default/1)"
+msgstr "الاتصال الآمن إجباري (FullSecureChannelProtection)"
+
+msgid "vulnerable channel allow-list is configured"
+msgstr "في أجهزة مستثناة من الحماية"
+
+msgid "registry subkeys not collected"
+msgstr "مفاتيح الـ Registry ما انقرت"
+
+msgid "client edition of Windows: check the Windows client lifecycle"
+msgstr "هاي نسخة ويندوز للأجهزة الشخصية: شوف موعد انتهاء دعمها من مايكروسوفت"
+
+msgid "build {} is not in the built-in lifecycle table"
+msgstr "رقم البناء {} مش بجدول مواعيد الدعم عنا"
+
+msgid "{} is a Semi-Annual Channel release; support ended {}"
+msgstr "{} نسخة نصف سنوية، ودعمها انتهى بتاريخ {}"
+
+msgid "no firewall profile data"
+msgstr "ما في بيانات عن الجدار"
+
+msgid "data not collected"
+msgstr "البيانات ما انقرت"
+
+msgid "not implemented"
+msgstr "هالبند لسا مش جاهز"
 
 msgid "reading registry"
 msgstr "عم نقرا الـ Registry"
