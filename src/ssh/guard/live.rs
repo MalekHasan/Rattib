@@ -32,13 +32,16 @@ fn host() -> Host {
     let at = env("RATTIB_GUARD_SSH");
     let (user, addr) = at.split_once('@').expect("RATTIB_GUARD_SSH=user@host:port");
     let (addr, port) = addr.rsplit_once(':').unwrap();
-    Host { addr: addr.into(), port: port.parse().unwrap(), user: user.into(), key: key.clone(), secret: vault::seal(&env("RATTIB_GUARD_PASSWORD")), ..Default::default() }
+    Host { addr: addr.into(), port: port.parse().unwrap(), user: user.into(), key: key.clone(), ..Default::default() }
 }
 
 async fn connect() -> Conn {
     let ui: Ui = Arc::new(|ev| match ev {
         Ev::HostKey { reply, .. } => drop(reply.send(true)),
-        Ev::Secret { prompt, .. } => panic!("asked for: {prompt}"),
+        Ev::Secret { prompt, reply, .. } => match env("RATTIB_GUARD_PASSWORD") {
+            p if p.is_empty() => panic!("asked for: {prompt}"),
+            p => drop(reply.send(Some((p, false)))),
+        },
         Ev::Changed(_) => {}
     });
     Arc::new(conn::connect(&host(), &ui, &|_| {}).await.expect("connect").0)
