@@ -23,11 +23,11 @@ $tests = cargo test --release --no-run --message-format=json | ForEach-Object { 
     Where-Object { $_.executable -and $_.target.name -eq 'rattib' -and $_.profile.test } | Select-Object -Last 1 -ExpandProperty executable
 if (-not $tests) { throw 'the tests could not be built' }
 
-# whether the check should end up with administrator rights (1) or not (0)
-function Test-Server([string]$what, [string]$user, [string]$password, [string]$root) {
+# whether the check should end up with administrator rights (1) or not (0), and look for missing updates too (1)
+function Test-Server([string]$what, [string]$user, [string]$password, [string]$root, [string]$deep) {
     Write-Host "::group::$what"
     $env:RATTIB_GUARD_SSH = "$user@127.0.0.1:22"; $env:RATTIB_GUARD_KEY = "$work\key"; $env:RATTIB_GUARD_PASSWORD = $password
-    $env:RATTIB_GUARD_ROOT = $root; $env:RATTIB_GUARD_DEEP = '0'
+    $env:RATTIB_GUARD_ROOT = $root; $env:RATTIB_GUARD_DEEP = $deep
     & $tests guard_live --ignored --nocapture --test-threads=1 | Tee-Object -Variable said | Out-Host
     if ($LASTEXITCODE -or -not ($said -match '3 passed')) {
         Get-WinEvent -LogName OpenSSH/Operational -MaxEvents 30 -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "sshd: $($_.Message)" }
@@ -50,11 +50,11 @@ try {
     Copy-Item "$work\key.pub" $keys
     icacls $keys /inheritance:r /grant '*S-1-5-32-544:F' '*S-1-5-18:F' | Out-Null
     if ($LASTEXITCODE) { throw 'icacls failed' }
-    Test-Server 'administrator, cmd.exe' $env:USERNAME '' 1
+    Test-Server 'administrator, cmd.exe' $env:USERNAME '' 1 1
 
     if (-not (Test-Path $shell)) { New-Item $shell | Out-Null }
     New-ItemProperty $shell DefaultShell -Value "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" | Out-Null
-    Test-Server 'administrator, PowerShell' $env:USERNAME '' 1
+    Test-Server 'administrator, PowerShell' $env:USERNAME '' 1 0
     Remove-ItemProperty $shell DefaultShell
 
     $password = -join ((1..24 | ForEach-Object { [char](Get-Random -Minimum 97 -Maximum 122) }) + 'A9!')
@@ -62,7 +62,7 @@ try {
     Add-LocalGroupMember -SID 'S-1-5-32-545' -Member $plain
     # (since Windows Server 2025, SSH is for administrators and for this group)
     if (Get-LocalGroup 'OpenSSH Users' -ErrorAction SilentlyContinue) { Add-LocalGroupMember 'OpenSSH Users' -Member $plain }
-    Test-Server 'ordinary user' $plain $password 0
+    Test-Server 'ordinary user' $plain $password 0 1
 
     # (that user cannot look into the folder that all users share)
     $left = Get-ChildItem "$env:SystemRoot\Temp", "$env:SystemDrive\Users\*\AppData\Local\Temp" -ErrorAction SilentlyContinue |
