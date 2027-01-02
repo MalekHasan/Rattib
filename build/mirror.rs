@@ -12,9 +12,11 @@
 
 use std::collections::HashSet;
 
-/// Components that lay their children out in a row (through `@children`):
-/// where they are used, the children are reversed like in a `HorizontalLayout`.
-const ROWS: [&str; 1] = ["HScroll"];
+/// Components that lay their children out in a row (through `@children`): where they are
+/// used, or inherited from, the children are reversed like in a `HorizontalLayout`.
+const ROWS: [&str; 2] = ["HScroll", "SshRow"];
+/// Where those children go: it changes sides with the elements around it.
+const SLOT: &str = "@children";
 pub const SUFFIX: &str = "Ltr";
 
 struct Comp {
@@ -248,7 +250,11 @@ fn body(src: &str, open: usize, close: usize, hbox: bool, needs: &HashSet<String
         if i >= close {
             break;
         }
-        if let Some(e) = element_at(s, i) {
+        if s[i..].starts_with(SLOT.as_bytes()) {
+            order.push((true, elems.len()));
+            elems.push(SLOT.into());
+            i += SLOT.len();
+        } else if let Some(e) = element_at(s, i) {
             let ty = &src[e.ty.0..e.ty.1];
             let mut out = String::new();
             out.push_str(&src[i..e.ty.0]);
@@ -358,7 +364,9 @@ fn used_types(src: &str, open: usize, close: usize, acc: &mut HashSet<String>) {
         if i >= close {
             break;
         }
-        if let Some(e) = element_at(s, i) {
+        if s[i..].starts_with(SLOT.as_bytes()) {
+            i += SLOT.len();
+        } else if let Some(e) = element_at(s, i) {
             acc.insert(src[e.ty.0..e.ty.1].to_string());
             used_types(src, e.open, e.close, acc);
             i = e.close + 1;
@@ -415,7 +423,7 @@ pub fn generate(src: &str, needs: &mut HashSet<String>) -> String {
             Some(b) => format!(" inherits {b}"),
             None => String::new(),
         };
-        let hbox = c.base.as_deref() == Some("HorizontalLayout");
+        let hbox = c.base.as_deref().is_some_and(|b| b == "HorizontalLayout" || ROWS.contains(&b));
         out.push_str(&format!(
             "{}component {}{SUFFIX}{base} {{{}}}\n\n",
             if c.exported { "export " } else { "" },

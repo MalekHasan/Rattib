@@ -145,7 +145,7 @@ fn unquote(s: &str) -> String {
 }
 
 /// Minimal gettext .po reader: msgid / msgstr pairs, multi-line strings, no plurals.
-fn parse_po(src: &'static str) -> HashMap<&'static str, String> {
+pub(crate) fn parse_po(src: &'static str) -> HashMap<&'static str, String> {
     let mut map = HashMap::new();
     let (mut id, mut st, mut in_id) = (String::new(), String::new(), None::<bool>);
     let mut flush = |id: &mut String, st: &mut String| {

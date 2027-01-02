@@ -807,8 +807,10 @@ async fn serve(conn: Connection, st: Arc<HostState>) {
             let mut shown = view0;
             let mut screen = (w, h);
             let mut next = Instant::now();
+            // the encoder has to be made anew, for another size or screen (remembered until that
+            // is done: a turn that waits for the link does not get that far)
+            let mut rebuild = false;
             while !stop.load(Relaxed) {
-                let mut rebuild = false;
                 if let Some(m) = switch_to.lock().unwrap().take() {
                     if let Some(c) = capture::Capturer::new(&m) {
                         cap = c;
@@ -846,7 +848,7 @@ async fn serve(conn: Connection, st: Arc<HostState>) {
                         rebuild = true;
                     }
                 }
-                if rebuild {
+                if std::mem::take(&mut rebuild) {
                     video_enc = make(screen.0, screen.1, shown);
                     let (low, top) = limits(&video_enc);
                     link.limits(low, top);
@@ -1384,6 +1386,8 @@ pub fn connect(target: &str, password: &str, ui: Ui) -> Result<(), Fail> {
                 }
                 let id = CANVAS.lock().unwrap().as_mut().and_then(|c| c.apply_any(kind, &p));
                 let Some(id) = id else { continue };
+                #[cfg(test)]
+                tests::slow_link();
                 // (acknowledge first: the host times this to learn what the link carries)
                 let _ = tx.send(proto::ack(id));
                 publish(&ui2);
@@ -1443,6 +1447,14 @@ pub fn disconnect() {
 mod tests {
     use super::*;
     use std::sync::mpsc as smpsc;
+
+    /// The link is slow: what the viewer got is not acknowledged while this is set.
+    static SLOW: AtomicBool = AtomicBool::new(false);
+    pub(super) fn slow_link() {
+        while SLOW.load(Relaxed) {
+            std::thread::sleep(Duration::from_millis(5));
+        }
+    }
 
     fn wait(rx: &smpsc::Receiver<String>, what: &str) -> String {
         let t0 = Instant::now();
@@ -1530,8 +1542,12 @@ mod tests {
         assert!(p[2] > p[0], "{p:?}");
 
         // a smaller window: the picture fits it at once, and soon the host sends that size itself
-        // (the pointer still refers to the real 1280x720 screen)
+        // (the pointer still refers to the real 1280x720 screen). The wish reaches the host while
+        // it waits for the link and sends nothing: it must not forget it over that.
+        SLOW.store(true, Relaxed);
         set_view(640, 360, ui.clone());
+        std::thread::sleep(Duration::from_millis(800));
+        SLOW.store(false, Relaxed);
         let t0 = Instant::now();
         loop {
             let pic = next_frame(&crx);

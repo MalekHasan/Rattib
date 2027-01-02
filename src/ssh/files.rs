@@ -158,6 +158,29 @@ impl Remote {
         Ok(None)
     }
 
+    /// Writes a file from memory; `sent` hears how many bytes are there.
+    pub async fn put(&self, path: &str, bytes: &[u8], sent: &(dyn Fn(usize) + Send + Sync), cancel: &AtomicBool) -> Result<(), String> {
+        let mut f = self.sftp.create(path).await.map_err(err)?;
+        let mut n = 0;
+        for part in bytes.chunks(128 * 1024) {
+            if cancel.load(Relaxed) {
+                let _ = f.shutdown().await;
+                return Err("cancelled".into());
+            }
+            f.write_all(part).await.map_err(err)?;
+            n += part.len();
+            sent(n);
+        }
+        f.shutdown().await.map_err(err)
+    }
+
+    /// A file's contents, at most `max` bytes of them.
+    pub async fn read(&self, path: &str, max: u64) -> Result<Vec<u8>, String> {
+        let mut v = Vec::new();
+        self.sftp.open(path).await.map_err(err)?.take(max).read_to_end(&mut v).await.map_err(err)?;
+        Ok(v)
+    }
+
     pub async fn rename(&self, from: &str, to: &str) -> Result<(), String> {
         if self.exists(to).await {
             return Err(crate::i18n::tx("في شي بهالاسم هناك.").into());
