@@ -18,11 +18,13 @@ fn env(k: &str) -> String {
 fn host() -> Host {
     static KEY: std::sync::OnceLock<String> = std::sync::OnceLock::new();
     let key = KEY.get_or_init(|| {
-        // (servers trusted here are none of this computer's business)
-        let dir = std::env::temp_dir().join(format!("rattib-guard-{}", std::process::id()));
+        // (servers trusted here are none of this computer's business: that stays beside the key,
+        // in the folder that whoever runs this throws away)
+        let file = std::path::PathBuf::from(env("RATTIB_GUARD_KEY"));
+        let pem = std::fs::read_to_string(&file).expect("RATTIB_GUARD_KEY");
+        let dir = file.with_file_name("data");
         std::fs::create_dir_all(&dir).unwrap();
         std::env::set_var("RATTIB_DATA", &dir);
-        let pem = std::fs::read_to_string(env("RATTIB_GUARD_KEY")).expect("RATTIB_GUARD_KEY");
         vault::get().put_key(Key { label: "test".into(), secret: vault::seal(&pem), ..Default::default() })
     });
     let at = env("RATTIB_GUARD_SSH");
