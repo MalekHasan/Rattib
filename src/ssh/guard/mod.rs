@@ -196,7 +196,7 @@ impl Ran {
     /// What the command complained about, in one line.
     fn why(&self) -> String {
         let said = String::from_utf8_lossy(&self.err);
-        let line = said.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(MARK)).next_back().unwrap_or("");
+        let line = said.lines().map(str::trim).rfind(|l| !l.is_empty() && !l.starts_with(MARK)).unwrap_or("");
         plain(line, 300, false)
     }
 }

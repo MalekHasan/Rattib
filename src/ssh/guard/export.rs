@@ -239,9 +239,9 @@ pub fn html(r: &Report, me: &Me) -> String {
         }
         h.push_str("</details>\n");
     }
-    let _ = write!(
+    let _ = writeln!(
         h,
-        "</div><div class=\"foot\">{}</div></div><script>{SCRIPT}</script></body></html>\n",
+        "</div><div class=\"foot\">{}</div></div><script>{SCRIPT}</script></body></html>",
         esc(&tr!("انعمل بـ «رتّب» مع ServerGuard {}. الفحص للقراءة بس: ما غيّر شي عالسيرفر. هالملف فيه نقاط ضعف سيرفرك، فلا تبعته إلا للي بتثق فيه.", r.version))
     );
     h
