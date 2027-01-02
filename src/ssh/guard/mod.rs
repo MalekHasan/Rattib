@@ -143,7 +143,8 @@ impl Report {
     /// it is plain text, of a sensible length, and nothing in it can pass for something else.
     fn read(out: &[u8]) -> Option<Report> {
         // (a server can print a greeting of its own before every command)
-        let at = find(out, b"{\n  \"tool\"")?;
+        let tool = find(out, b"\"tool\"")?;
+        let at = out[..tool].iter().rposition(|b| !b.is_ascii_whitespace()).filter(|i| out[*i] == b'{')?;
         let mut r: Report = serde_json::Deserializer::from_slice(&out[at..]).into_iter().next()?.ok()?;
         if r.findings.is_empty() {
             return None;
@@ -690,6 +691,7 @@ mod tests {
         assert_eq!(f("SSH-06").remediation, "echo one\necho two");
         assert_eq!(f("FILE-07").details, ["/tmp/<img src=x onerror=alert(1)> gnp.exe", "/tmp/a rm -rf / [2J"]);
 
+        assert!(Report::read(SAMPLE.replace('\n', "\r\n").as_bytes()).is_some());
         assert!(Report::read(b"").is_none());
         assert!(Report::read(b"bash: serverguard: cannot execute").is_none());
         assert!(Report::read(&SAMPLE.as_bytes()[..SAMPLE.len() / 2]).is_none(), "half a report is none");
